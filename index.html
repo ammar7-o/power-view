@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power View - مشروع تخرج</title>
+<link rel="stylesheet" href="dist/reset.css">
+<link rel="stylesheet" href="dist/reveal.css">
+<link rel="stylesheet" href="dist/theme/black.css">
+<link rel="stylesheet" href="libs/font-awesome/css/all.min.css">
+<style>
+
+
+/* ══ GLOBAL ══════════════════════════════════════ */
+* { box-sizing: border-box; }
+.reveal, .reveal .slides { font-family: 'Tajawal', sans-serif; }
+.reveal h1,.reveal h2,.reveal h3,.reveal h4 { text-transform: none !important; font-family: 'Tajawal', sans-serif !important; }
+
+.reveal .slides section {
+  padding: 0; margin: 0;
+  width: 100% !important; height: 100% !important;
+  top: 0 !important; left: 0 !important;
+  display: flex; justify-content: center; align-items: center;
+  overflow: hidden; text-align: right;
+
+}
+
+/* Reveal progress bar color */
+.reveal .progress { color: #a78bfa; }
+.reveal .progress span { background: linear-gradient(90deg, #a78bfa, #4facfe); }
+
+/* Slide numbers styling */
+.reveal .slide-number {
+  background: rgba(167,139,250,0.15);
+  border: 1px solid rgba(167,139,250,0.3);
+  border-radius: 8px; color: #a78bfa;
+  font-family: 'Tajawal', sans-serif !important;
+  padding: 4px 10px; font-size: 0.8rem;
+}
+
+/* ══ SHARED BASE ══════════════════════════════════ */
+.slide-container {
+  width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center;
+  position: relative; overflow: hidden;
+}
+
+/* ══ FRAGMENT CUSTOM STYLES ══════════════════════ */
+/* fade-up is built-in, but we enhance visibility */
+.reveal .fragment { opacity: 0; transition: all 0.5s ease; }
+.reveal .fragment.visible { opacity: 1; }
+.reveal .fragment.fade-up { transform: translateY(30px); }
+.reveal .fragment.fade-up.visible { transform: translateY(0); }
+.reveal .fragment.zoom-in { transform: scale(0.5); }
+.reveal .fragment.zoom-in.visible { transform: scale(1); }
+.reveal .fragment.slide-right { transform: translateX(-60px); }
+.reveal .fragment.slide-right.visible { transform: translateX(0); }
+.reveal .fragment.slide-left { transform: translateX(60px); }
+.reveal .fragment.slide-left.visible { transform: translateX(0); }
+
+/* ══ SLIDE 1 ══════════════════════════════════════ */
+.s1 {
+  flex-direction: column; text-align: center;
+  background: radial-gradient(ellipse at 20% 50%, #1a0533 0%, #000 50%),
+              radial-gradient(ellipse at 80% 50%, #001a33 0%, #000 50%);
+}
+.s1 .grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(79,172,254,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,172,254,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridMove 20s linear infinite;
+}
+@keyframes gridMove { to { transform: translateY(60px); } }
+
+.s1 .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.s1 .orb-1 { width:500px;height:500px;background:rgba(120,40,255,0.25);top:-100px;left:-100px;animation:orbFloat 8s ease-in-out infinite; }
+.s1 .orb-2 { width:400px;height:400px;background:rgba(0,120,255,0.2);bottom:-80px;right:-80px;animation:orbFloat 10s ease-in-out infinite reverse; }
+.s1 .orb-3 { width:300px;height:300px;background:rgba(0,200,150,0.15);top:50%;left:50%;transform:translate(-50%,-50%);animation:orbPulse 4s ease-in-out infinite; }
+@keyframes orbFloat { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,-30px)} }
+@keyframes orbPulse { 0%,100%{opacity:0.6;transform:translate(-50%,-50%) scale(1)} 50%{opacity:1;transform:translate(-50%,-50%) scale(1.2)} }
+
+.s1 .particle { position:absolute; border-radius:50%; animation:particleFloat linear infinite; }
+@keyframes particleFloat {
+  0%{transform:translateY(100vh) rotate(0deg);opacity:0}
+  10%{opacity:1} 90%{opacity:0.8}
+  100%{transform:translateY(-10vh) rotate(720deg);opacity:0}
+}
+
+.s1 .content { position:relative; z-index:10; }
+.s1 .version-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(79,172,254,0.12); border:1px solid rgba(79,172,254,0.35);
+  border-radius:50px; padding:8px 20px;
+  color:#4facfe; font-size:0.85rem; letter-spacing:3px; text-transform:uppercase;
+  margin-bottom:2rem;
+}
+.s1 .version-badge i { animation:blinkAnim 1.5s ease-in-out infinite; }
+@keyframes blinkAnim { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.s1 .main-title {
+  font-size:7rem; font-weight:900; line-height:1;
+  background:linear-gradient(135deg, #fff 0%, #a78bfa 40%, #4facfe 70%, #34d399 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  filter:drop-shadow(0 0 40px rgba(167,139,250,0.4));
+  margin-bottom:0.8rem;
+}
+.s1 .tagline { font-size:1.5rem; color:rgba(255,255,255,0.55); font-weight:300; letter-spacing:0.1em; margin-bottom:2.5rem; }
+.s1 .tags { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-bottom:3rem; }
+.s1 .tag {
+  display:flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.85); padding:10px 20px; border-radius:50px; font-size:0.95rem;
+}
+.s1 .tag i { color:#4facfe; }
+.s1 .scroll-hint {
+  position:absolute; bottom:40px; left:50%; transform:translateX(-50%);
+  color:rgba(255,255,255,0.3); font-size:0.8rem; letter-spacing:2px;
+  display:flex; flex-direction:column; align-items:center; gap:8px; z-index:10;
+}
+.s1 .scroll-hint i { animation:bounceAnim 2s ease-in-out infinite; font-size:1.2rem; }
+@keyframes bounceAnim { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+.s1 .dot-row { display:flex; gap:8px; justify-content:center; }
+.s1 .dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.2); }
+.s1 .dot.active { background:#a78bfa; width:28px; border-radius:4px; }
+
+/* ══ SLIDE 2 ══════════════════════════════════════ */
+.s2 {
+  flex-direction:column; text-align:center;
+  background:linear-gradient(160deg, #0a0a1a 0%, #1a0a2e 50%, #0a1a2e 100%);
+}
+.s2 .stripe-bg { position:absolute; inset:0; background:repeating-linear-gradient(-45deg,transparent,transparent 40px,rgba(255,255,255,0.015) 40px,rgba(255,255,255,0.015) 41px); }
+.s2 .section-label {
+  font-size:0.75rem; letter-spacing:4px; text-transform:uppercase;
+  color:#a78bfa; margin-bottom:1rem; display:flex; align-items:center; gap:12px;
+  position:relative; z-index:2;
+}
+.s2 .section-label::before,.s2 .section-label::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,#a78bfa); }
+.s2 .section-label::after { background:linear-gradient(90deg,#a78bfa,transparent); }
+.s2 .slide-title { font-size:3.8rem; font-weight:900; color:#fff; margin-bottom:3.5rem; line-height:1.1; text-shadow:0 0 60px rgba(167,139,250,0.3); position:relative; z-index:2; }
+.s2 .slide-title span { color:#a78bfa; }
+.s2 .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; max-width:960px; width:100%; position:relative; z-index:2; }
+.s2 .card {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1);
+  border-radius:24px; padding:2.5rem 2rem; position:relative; overflow:hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.s2 .card:hover { transform:translateY(-8px); border-color:rgba(255,255,255,0.25); }
+.s2 .card-icon-wrap { width:72px; height:72px; border-radius:20px; margin:0 auto 1.5rem; display:flex; align-items:center; justify-content:center; font-size:2rem; background:var(--icon-bg); border:1px solid var(--icon-border); }
+.s2 .card-icon-wrap i { color:var(--icon-color); }
+.s2 .card-number { position:absolute; top:16px; left:18px; font-size:0.75rem; color:rgba(255,255,255,0.2); font-weight:700; }
+.s2 .card-title { font-size:1.3rem; font-weight:700; color:#fff; margin-bottom:0.8rem; }
+.s2 .card-text { font-size:0.95rem; color:rgba(255,255,255,0.6); line-height:1.7; }
+.s2 .card-1{--icon-bg:rgba(167,139,250,0.12);--icon-border:rgba(167,139,250,0.25);--icon-color:#a78bfa}
+.s2 .card-2{--icon-bg:rgba(79,172,254,0.12);--icon-border:rgba(79,172,254,0.25);--icon-color:#4facfe}
+.s2 .card-3{--icon-bg:rgba(52,211,153,0.12);--icon-border:rgba(52,211,153,0.25);--icon-color:#34d399}
+.s2 .bottom-bar { margin-top:3rem; display:flex; align-items:center; gap:1.5rem; color:rgba(255,255,255,0.3); font-size:0.9rem; position:relative; z-index:2; }
+.s2 .bottom-bar i { color:#fbbf24; }
+.s2 .bottom-bar span { color:rgba(255,255,255,0.7); }
+.s2 .content2 { display:flex; flex-direction:column; align-items:center; position:relative; z-index:2; width:100%; max-width:1000px; padding:40px; }
+
+/* ══ SLIDE 3 ══════════════════════════════════════ */
+.s3 { flex-direction:row; gap:5rem; padding:60px; background:linear-gradient(135deg, #0d1117 0%, #161b22 100%); }
+.s3 .bg-pattern { position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,0.04) 1px,transparent 1px); background-size:32px 32px; }
+.s3 .left { flex:1; text-align:right; position:relative; z-index:2; }
+.s3 .eyebrow { display:inline-flex; align-items:center; gap:8px; background:rgba(34,197,94,0.12); border:1px solid rgba(34,197,94,0.3); border-radius:50px; padding:6px 16px; color:#22c55e; font-size:0.8rem; letter-spacing:2px; text-transform:uppercase; margin-bottom:1.5rem; }
+.s3 .slide-title { font-size:3.2rem; font-weight:900; color:#fff; line-height:1.15; margin-bottom:1rem; }
+.s3 .slide-title .accent { color:#22c55e; }
+.s3 .slide-sub { font-size:1.05rem; color:rgba(255,255,255,0.5); line-height:1.9; margin-bottom:2rem; }
+.s3 .stats { display:flex; gap:2rem; }
+.s3 .stat { text-align:right; }
+.s3 .stat-num { font-size:2.2rem; font-weight:900; color:#22c55e; }
+.s3 .stat-label { font-size:0.8rem; color:rgba(255,255,255,0.4); letter-spacing:1px; }
+.s3 .right { flex:1; position:relative; z-index:2; }
+.s3 .terminal { background:#0d1117; border:1px solid #30363d; border-radius:16px; overflow:hidden; box-shadow:0 25px 60px rgba(0,0,0,0.6); }
+.s3 .terminal-bar { background:#161b22; padding:12px 16px; display:flex; align-items:center; gap:8px; border-bottom:1px solid #30363d; }
+.s3 .dot-r { width:12px; height:12px; border-radius:50%; }
+.s3 .dot-r.red{background:#ff5f57}.s3 .dot-r.yellow{background:#febc2e}.s3 .dot-r.green{background:#28c840}
+.s3 .terminal-title { flex:1; text-align:center; color:rgba(255,255,255,0.3); font-size:0.8rem; direction:ltr; }
+.s3 .tree { padding:1.5rem 2rem; font-family:'Courier New',monospace; font-size:0.95rem; line-height:2.1; direction:ltr; }
+.s3 .folder{color:#79c0ff}.s3 .file-html{color:#f97316}.s3 .file-css{color:#a78bfa}.s3 .file-js{color:#facc15}.s3 .file-other{color:#9ca3af}
+.s3 .tree-indent{padding-left:1.4rem;display:block}.s3 .tree-line{display:flex;align-items:center;gap:8px}.s3 .connector{color:#30363d}
+.s3 .file-badge{font-size:0.65rem;padding:1px 7px;border-radius:10px}.s3 .badge-new{background:rgba(34,197,94,0.2);color:#22c55e;border:1px solid rgba(34,197,94,0.3)}
+
+/* ══ SLIDE 4 ══════════════════════════════════════ */
+.s4 { flex-direction:column; padding:40px; background:linear-gradient(135deg, #064e3b 0%, #065f46 30%, #0a2a1a 100%); }
+.s4 .hex-bg { position:absolute; inset:0; opacity:0.08; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 34L0 84V50l28 16 28-16v34L28 100z' fill='none' stroke='%2334d399' stroke-width='1'/%3E%3C/svg%3E"); }
+.s4 .top-label{font-size:0.75rem;color:#34d399;letter-spacing:4px;text-transform:uppercase;margin-bottom:0.8rem;display:flex;align-items:center;gap:10px;position:relative;z-index:2}
+.s4 .slide-title{font-size:3.5rem;font-weight:900;color:#fff;text-align:center;margin-bottom:0.4rem;position:relative;z-index:2}
+.s4 .slide-sub{color:rgba(255,255,255,0.6);font-size:1.1rem;margin-bottom:2.5rem;text-align:center;position:relative;z-index:2}
+.s4 .slide-sub code{background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.3);color:#34d399;padding:2px 10px;border-radius:6px;font-family:monospace}
+.s4 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;max-width:1000px;width:100%;margin-bottom:1.5rem;position:relative;z-index:2}
+.s4 .item{background:rgba(0,0,0,0.3);border:1px solid rgba(52,211,153,0.2);border-radius:16px;padding:1.4rem 1.2rem;display:flex;flex-direction:column;align-items:flex-end;gap:0.8rem;text-align:right;position:relative;overflow:hidden;transition:all 0.3s}
+.s4 .item::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--item-accent);transform:scaleX(0);transform-origin:right;transition:transform 0.3s}
+.s4 .item:hover{border-color:var(--item-accent);transform:translateY(-4px)}.s4 .item:hover::after{transform:scaleX(1)}
+.s4 .item-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;background:var(--icon-bg);color:var(--item-accent);align-self:flex-end}
+.s4 .item-name{font-size:1rem;font-weight:700;color:#fff}.s4 .item-desc{font-size:0.8rem;color:rgba(255,255,255,0.55);line-height:1.5}.s4 .item-key{font-size:0.75rem;color:var(--item-accent);font-family:monospace;margin-top:2px}
+.s4 .item-1{--item-accent:#a78bfa;--icon-bg:rgba(167,139,250,0.15)}.s4 .item-2{--item-accent:#4facfe;--icon-bg:rgba(79,172,254,0.15)}.s4 .item-3{--item-accent:#fb923c;--icon-bg:rgba(251,146,60,0.15)}.s4 .item-4{--item-accent:#34d399;--icon-bg:rgba(52,211,153,0.15)}.s4 .item-5{--item-accent:#f472b6;--icon-bg:rgba(244,114,182,0.15)}.s4 .item-6{--item-accent:#fbbf24;--icon-bg:rgba(251,191,36,0.15)}.s4 .item-7{--item-accent:#60a5fa;--icon-bg:rgba(96,165,250,0.15)}.s4 .item-8{--item-accent:#e879f9;--icon-bg:rgba(232,121,249,0.15)}
+.s4 .bottom-note{display:flex;align-items:center;gap:10px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.25);border-radius:50px;padding:10px 24px;color:rgba(255,255,255,0.7);font-size:0.9rem;position:relative;z-index:2}
+.s4 .bottom-note i{color:#34d399}
+
+/* ══ SLIDE 5 ══════════════════════════════════════ */
+.s5{flex-direction:column;padding:40px;background:linear-gradient(160deg, #1e0a3c 0%, #2d0f5e 40%, #0f1a4e 100%)}
+.s5 .beam{position:absolute;width:2px;height:100vh;background:linear-gradient(transparent,rgba(167,139,250,0.4),transparent);animation:beamScan 6s ease-in-out infinite}
+@keyframes beamScan{0%,100%{left:-5%;opacity:0}20%{opacity:1}80%{opacity:1}50%{left:105%;opacity:1}}
+.s5 .slide-title{font-size:3.5rem;font-weight:900;color:#fff;text-align:center;margin-bottom:3rem;text-shadow:0 0 40px rgba(167,139,250,0.5);position:relative;z-index:2}
+.s5 .slide-title i{color:#a78bfa}
+.s5 .methods{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;max-width:960px;width:100%;margin-bottom:2.5rem;position:relative;z-index:2}
+.s5 .method{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:2rem 1.5rem;text-align:center;transition:all 0.4s cubic-bezier(0.175,0.885,0.32,1.275)}
+.s5 .method:hover{transform:translateY(-10px) scale(1.02);border-color:var(--m-color)}
+.s5 .method-icon-circle{width:80px;height:80px;border-radius:50%;background:var(--m-bg);border:2px solid var(--m-color);display:flex;align-items:center;justify-content:center;margin:0 auto 1.2rem;font-size:2rem;color:var(--m-color);position:relative}
+.s5 .method-icon-circle::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px dashed var(--m-color);opacity:0.3;animation:spinAnim 8s linear infinite}
+@keyframes spinAnim{to{transform:rotate(360deg)}}
+.s5 .method-title{font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.6rem}
+.s5 .method-desc{font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.6;margin-bottom:1rem}
+.s5 .keys{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.s5 .key{background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.8);padding:3px 10px;border-radius:6px;font-size:0.8rem;font-family:monospace}
+.s5 .method-1{--m-color:#a78bfa;--m-bg:rgba(167,139,250,0.1)}.s5 .method-2{--m-color:#fb923c;--m-bg:rgba(251,146,60,0.1)}.s5 .method-3{--m-color:#4facfe;--m-bg:rgba(79,172,254,0.1)}.s5 .method-4{--m-color:#34d399;--m-bg:rgba(52,211,153,0.1)}
+.s5 .feature-row{display:flex;gap:1.5rem;align-items:center;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:50px;padding:12px 28px;position:relative;z-index:2}
+.s5 .feature-item{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,0.6);font-size:0.9rem}
+.s5 .feature-item i{color:#a78bfa}.s5 .sep{color:rgba(255,255,255,0.15)}
+
+/* ══ SLIDE 6 ══════════════════════════════════════ */
+.s6{flex-direction:row;align-items:stretch;background:linear-gradient(135deg, #0c1445, #1a237e, #283593)}
+.s6 .side{flex:1;display:flex;flex-direction:column;justify-content:center;padding:5rem 4rem;position:relative}
+.s6 .side-left{border-left:1px solid rgba(255,255,255,0.08)}
+.s6 .circle-bg{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,0.06);animation:expandCircle 6s ease-out infinite}
+@keyframes expandCircle{0%{transform:translate(-50%,-50%) scale(0.5);opacity:1}100%{transform:translate(-50%,-50%) scale(2);opacity:0}}
+.s6 .side-icon{width:90px;height:90px;border-radius:28px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin-bottom:2rem}
+.s6 .side-label{font-size:0.75rem;letter-spacing:4px;text-transform:uppercase;margin-bottom:0.8rem}
+.s6 .side-title{font-size:2.5rem;font-weight:900;color:#fff;margin-bottom:1.5rem;line-height:1.2}
+.s6 .feature-list{display:flex;flex-direction:column;gap:1rem}
+.s6 .feature{display:flex;align-items:flex-start;gap:1rem;background:rgba(255,255,255,0.05);border-radius:14px;padding:1rem 1.2rem;border:1px solid rgba(255,255,255,0.08);transition:all 0.3s}
+.s6 .feature:hover{background:rgba(255,255,255,0.09)}
+.s6 .feature-dot{width:36px;height:36px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1rem}
+.s6 .feature-title{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:2px}
+.s6 .feature-desc{font-size:0.8rem;color:rgba(255,255,255,0.5)}
+.s6 .side-left .side-icon{background:rgba(251,191,36,0.12);color:#fbbf24;border:1px solid rgba(251,191,36,0.25)}
+.s6 .side-left .side-label{color:#fbbf24}
+.s6 .side-left .feature-dot{background:rgba(251,191,36,0.12);color:#fbbf24}
+.s6 .side-right .side-icon{background:rgba(96,165,250,0.12);color:#60a5fa;border:1px solid rgba(96,165,250,0.25)}
+.s6 .side-right .side-label{color:#60a5fa}
+.s6 .side-right .feature-dot{background:rgba(96,165,250,0.12);color:#60a5fa}
+.s6 .center-divider{width:1px;background:linear-gradient(to bottom,transparent,rgba(255,255,255,0.2),transparent);margin:60px 0;flex-shrink:0}
+
+/* ══ SLIDE 7 ══════════════════════════════════════ */
+.s7{flex-direction:column;padding:40px;background:linear-gradient(135deg, #0f2027, #203a43, #2c5364)}
+.s7 .scanlines{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.08) 2px,rgba(0,0,0,0.08) 4px)}
+.s7 .header{text-align:center;margin-bottom:2.5rem;position:relative;z-index:2}
+.s7 .label{font-size:0.75rem;color:#60a5fa;letter-spacing:4px;text-transform:uppercase;margin-bottom:0.5rem}
+.s7 .slide-title{font-size:3.5rem;font-weight:900;color:#fff;margin-bottom:0.3rem}
+.s7 .slide-sub{color:rgba(255,255,255,0.5);font-size:1rem}
+.s7 .layout{display:flex;gap:2rem;max-width:1000px;width:100%;position:relative;z-index:2}
+.s7 .options-col{flex:1.2}.s7 .options-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.s7 .opt-item{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:1rem 1.2rem;text-align:right}
+.s7 .opt-key{font-family:monospace;color:#60a5fa;font-size:0.8rem;margin-bottom:4px}
+.s7 .opt-value{font-size:0.95rem;font-weight:700;color:#fff;font-family:monospace;margin-bottom:4px}
+.s7 .opt-alt{font-size:0.75rem;color:rgba(255,255,255,0.35)}
+.s7 .preview-col{flex:0.9;display:flex;flex-direction:column;gap:1rem}
+.s7 .preview-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.2rem 1.5rem}
+.s7 .preview-title{font-size:0.75rem;color:rgba(255,255,255,0.4);margin-bottom:0.8rem;letter-spacing:1px;text-transform:uppercase}
+.s7 .color-palette{display:flex;gap:8px;flex-wrap:wrap}
+.s7 .color-swatch{width:32px;height:32px;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:transform 0.2s;position:relative}
+.s7 .color-swatch:hover{transform:scale(1.2)}
+.s7 .color-swatch.active::after{content:'✓';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.8rem;font-weight:700}
+.s7 .pos-btns{display:flex;gap:8px}
+.s7 .pos-btn{flex:1;padding:8px 0;border-radius:10px;text-align:center;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);font-size:0.85rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.s7 .pos-btn:hover,.s7 .pos-btn.active{background:rgba(96,165,250,0.15);border-color:#60a5fa;color:#60a5fa}
+.s7 .style-btns{display:flex;gap:8px}
+.s7 .style-btn{flex:1;padding:10px 8px;border-radius:12px;text-align:center;font-size:0.8rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px}
+.s7 .style-btn.minimal{background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7)}
+.s7 .style-btn.glass{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.9)}
+.s7 .style-btn.solid{background:#1a1a1a;border:1px solid #444;color:rgba(255,255,255,0.8)}
+.s7 .style-btn i{font-size:1.2rem}
+
+/* ══ SLIDE 8 ══════════════════════════════════════ */
+.s8{flex-direction:row;gap:4rem;padding:50px;background:linear-gradient(135deg, #1a0a00, #2d1600, #1a0a20)}
+.s8 .glow-fire{position:absolute;bottom:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(251,146,60,0.2) 0%,transparent 70%);animation:fireGlow 3s ease-in-out infinite}
+@keyframes fireGlow{0%,100%{opacity:0.6;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.1)}}
+.s8 .left{flex:1;text-align:right;position:relative;z-index:2}
+.s8 .right{flex:1.2;position:relative;z-index:2}
+.s8 .eyebrow{font-size:0.75rem;color:#fb923c;letter-spacing:4px;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.s8 .slide-title{font-size:3rem;font-weight:900;color:#fff;line-height:1.2;margin-bottom:0.8rem}
+.s8 .slide-title .hl{color:#fb923c}
+.s8 .slide-sub{color:rgba(255,255,255,0.5);font-size:0.95rem;line-height:1.8;margin-bottom:2rem}
+.s8 .rules{display:flex;flex-direction:column;gap:0.8rem}
+.s8 .rule{display:flex;align-items:flex-start;gap:1rem;text-align:right;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:1rem 1.2rem;border-right:3px solid var(--r-color)}
+.s8 .rule-icon{font-size:1.2rem;color:var(--r-color);flex-shrink:0;margin-top:2px}
+.s8 .rule-title{font-size:0.95rem;font-weight:700;color:#fff}
+.s8 .rule-desc{font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:2px}
+.s8 .code-panel{background:#111;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,0.1);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.s8 .code-bar{background:#1a1a1a;padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.s8 .code-dot{width:10px;height:10px;border-radius:50%}
+.s8 .code-title{flex:1;text-align:center;font-size:0.75rem;color:rgba(255,255,255,0.3);font-family:monospace}
+.s8 pre{padding:1.5rem;font-family:'Courier New',monospace;font-size:0.82rem;line-height:1.9;overflow:hidden;direction:ltr;text-align:left}
+.s8 .cm{color:#6b7280}.s8 .ck{color:#a78bfa}.s8 .cv{color:#fbbf24}.s8 .cs{color:#34d399}.s8 .cn{color:#fb923c}.s8 .cp{color:#60a5fa}
+.s8 .anim-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:1.5rem}
+.s8 .atag{background:rgba(251,146,60,0.1);border:1px solid rgba(251,146,60,0.25);color:#fb923c;padding:4px 12px;border-radius:50px;font-size:0.75rem;font-family:monospace}
+
+/* ══ SLIDE 9 ══════════════════════════════════════ */
+.s9{flex-direction:column;padding:40px;background:linear-gradient(160deg, #1f1c2c 0%, #262040 50%, #1a1a2e 100%)}
+.s9 .matrix-line{position:absolute;width:1px;top:0;bottom:0;background:linear-gradient(to bottom,transparent,rgba(52,211,153,0.15),transparent);animation:matrixDrop linear infinite}
+@keyframes matrixDrop{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.s9 .header{text-align:center;margin-bottom:2rem;position:relative;z-index:2}
+.s9 .status-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.3);border-radius:50px;padding:6px 18px;color:#34d399;font-size:0.8rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:1rem}
+.s9 .status-badge i{font-size:0.7rem;animation:blinkAnim 1s infinite}
+.s9 .slide-title{font-size:3.2rem;font-weight:900;color:#fff}
+.s9 .slide-title span{color:#34d399}
+.s9 .bugs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:880px;width:100%;margin-bottom:1.5rem;position:relative;z-index:2}
+.s9 .bug-item{display:flex;align-items:flex-start;gap:1rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:1.2rem 1.5rem;text-align:right;position:relative;overflow:hidden}
+.s9 .bug-item::before{content:'';position:absolute;top:0;right:0;bottom:0;width:3px;background:#34d399;border-radius:0 16px 16px 0}
+.s9 .bug-status{width:40px;height:40px;border-radius:12px;flex-shrink:0;background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.3);display:flex;align-items:center;justify-content:center;color:#34d399;font-size:1rem}
+.s9 .bug-num{position:absolute;top:10px;left:14px;font-size:0.65rem;color:rgba(255,255,255,0.2);font-weight:700}
+.s9 .bug-title{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:3px}
+.s9 .bug-code{font-size:0.78rem;color:#fb923c;font-family:monospace;margin-bottom:4px}
+.s9 .bug-desc{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.5}
+.s9 .summary-row{display:flex;gap:1.5rem;align-items:center;position:relative;z-index:2}
+.s9 .sum-stat{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px 18px;color:rgba(255,255,255,0.7);font-size:0.9rem}
+.s9 .sum-stat i{color:#34d399}
+.s9 .sum-num{font-size:1.4rem;font-weight:900;color:#34d399}
+
+/* ══ SLIDE 10 ══════════════════════════════════════ */
+.s10{flex-direction:column;padding:40px;background:linear-gradient(135deg, #1a1200 0%, #2d2000 40%, #0d0d1a 100%)}
+.s10 .ring{position:absolute;border-radius:50%;border:1px solid rgba(251,191,36,0.08)}
+.s10 .ring-1{width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);animation:rotate2 30s linear infinite}
+.s10 .ring-2{width:900px;height:900px;top:50%;left:50%;transform:translate(-50%,-50%);animation:rotate2 50s linear infinite reverse}
+@keyframes rotate2{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.s10 .slide-title{font-size:3.2rem;font-weight:900;color:#fff;text-align:center;margin-bottom:3rem;position:relative;z-index:2}
+.s10 .slide-title i{color:#fbbf24}
+.s10 .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;max-width:800px;width:100%;margin-bottom:2rem;position:relative;z-index:2}
+.s10 .tech{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:1.8rem 1.5rem;text-align:center;transition:all 0.4s;position:relative;overflow:hidden}
+.s10 .tech::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--t-color);transform:scaleX(0);transition:transform 0.3s}
+.s10 .tech:hover{transform:translateY(-8px) scale(1.02);border-color:var(--t-color)}.s10 .tech:hover::after{transform:scaleX(1)}
+.s10 .tech-icon-wrap{width:64px;height:64px;border-radius:18px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:2rem;background:rgba(var(--t-rgb),0.1);border:1px solid rgba(var(--t-rgb),0.2);color:var(--t-color)}
+.s10 .tech-name{font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:4px}
+.s10 .tech-desc{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.5}
+.s10 .tech-level{margin-top:0.8rem;height:3px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden}
+.s10 .tech-level-fill{height:100%;border-radius:3px;background:var(--t-color)}
+.s10 .t1{--t-color:#f97316;--t-rgb:249,115,22}.s10 .t2{--t-color:#a78bfa;--t-rgb:167,139,250}.s10 .t3{--t-color:#fbbf24;--t-rgb:251,191,36}.s10 .t4{--t-color:#34d399;--t-rgb:52,211,153}.s10 .t5{--t-color:#60a5fa;--t-rgb:96,165,250}.s10 .t6{--t-color:#f472b6;--t-rgb:244,114,182}
+.s10 .no-fw{display:flex;align-items:center;gap:12px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);border-radius:50px;padding:10px 24px;color:rgba(255,255,255,0.6);font-size:0.9rem;position:relative;z-index:2}
+.s10 .no-fw i{color:#ef4444;font-size:1.1rem}.s10 .no-fw strong{color:#fff}
+
+/* ══ SLIDE 11 ══════════════════════════════════════ */
+.s11{flex-direction:column;padding:40px;background:linear-gradient(160deg, #0a0f1e 0%, #0d1f35 50%, #0a1f1a 100%)}
+.s11 .data-line{position:absolute;height:1px;left:0;right:0;background:linear-gradient(to right,transparent,rgba(79,172,254,0.2),transparent);animation:dataFlow 4s linear infinite}
+@keyframes dataFlow{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.s11 .slide-title{font-size:3rem;font-weight:900;color:#fff;text-align:center;margin-bottom:2.5rem;position:relative;z-index:2}
+.s11 .slide-title span{color:#4facfe}
+.s11 .arch{display:flex;align-items:center;max-width:960px;width:100%;margin-bottom:2rem;position:relative;z-index:2}
+.s11 .arch-block{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:1.5rem 1.2rem;text-align:center;flex:1;transition:all 0.3s}
+.s11 .arch-block:hover{transform:translateY(-6px);border-color:var(--ab-color)}
+.s11 .ab-icon{width:60px;height:60px;border-radius:16px;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:rgba(var(--ab-rgb),0.12);border:1px solid rgba(var(--ab-rgb),0.25);color:var(--ab-color)}
+.s11 .ab-name{font-size:1rem;font-weight:700;color:#fff;margin-bottom:4px}
+.s11 .ab-file{font-size:0.75rem;font-family:monospace;color:var(--ab-color);margin-bottom:8px}
+.s11 .ab-desc{font-size:0.78rem;color:rgba(255,255,255,0.45);line-height:1.5}
+.s11 .arch-arrow{flex-shrink:0;width:50px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.s11 .arrow-line{height:2px;width:100%;background:linear-gradient(to left,var(--ar-color2),var(--ar-color1));position:relative}
+.s11 .arrow-line::after{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);border:6px solid transparent;border-right-color:var(--ar-color1)}
+.s11 .arrow-label{font-size:0.65rem;color:rgba(255,255,255,0.3);text-align:center}
+.s11 .ab-1{--ab-color:#4facfe;--ab-rgb:79,172,254}.s11 .ab-2{--ab-color:#a78bfa;--ab-rgb:167,139,250}.s11 .ab-3{--ab-color:#34d399;--ab-rgb:52,211,153}.s11 .ab-4{--ab-color:#fb923c;--ab-rgb:251,146,60}
+.s11 .flow-steps{display:flex;gap:1rem;max-width:960px;width:100%;position:relative;z-index:2}
+.s11 .flow-step{flex:1;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:0.8rem 1rem;text-align:center;display:flex;align-items:center;gap:10px}
+.s11 .step-num{width:28px;height:28px;border-radius:8px;flex-shrink:0;background:rgba(79,172,254,0.12);color:#4facfe;font-size:0.8rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.s11 .step-text{font-size:0.82rem;color:rgba(255,255,255,0.6);text-align:right}
+
+/* ══ SLIDE 12 ══════════════════════════════════════ */
+.s12{flex-direction:row;align-items:center;background:linear-gradient(135deg, #0f0a2a 0%, #1a0f3a 50%, #0a1520 100%)}
+.s12 .noise{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:0.4}
+.s12 .panel-left{width:42%;padding:5rem;display:flex;flex-direction:column;justify-content:center;border-left:1px solid rgba(255,255,255,0.06);position:relative;z-index:2}
+.s12 .panel-right{flex:1;padding:4rem;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;position:relative;z-index:2}
+.s12 .big-num{font-size:9rem;font-weight:900;line-height:1;background:linear-gradient(135deg,#e879f9,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:0.5rem}
+.s12 .big-label{font-size:1.8rem;font-weight:700;color:#fff;margin-bottom:1rem}
+.s12 .big-desc{color:rgba(255,255,255,0.5);line-height:1.8;font-size:1rem;margin-bottom:2rem}
+.s12 .highlight-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(232,121,249,0.1);border:1px solid rgba(232,121,249,0.25);color:#e879f9;padding:8px 18px;border-radius:50px;font-size:0.85rem}
+.s12 .use-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:1.4rem 1.6rem;display:flex;align-items:flex-start;gap:1.2rem;text-align:right;transition:all 0.3s;position:relative}
+.s12 .use-card::before{content:'';position:absolute;right:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--uc-color)}
+.s12 .use-card:hover{background:rgba(255,255,255,0.07);transform:translateX(-6px)}
+.s12 .use-icon{width:48px;height:48px;border-radius:14px;flex-shrink:0;background:rgba(var(--uc-rgb),0.12);color:var(--uc-color);display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:1px solid rgba(var(--uc-rgb),0.2)}
+.s12 .use-title{font-size:1rem;font-weight:700;color:#fff;margin-bottom:3px}
+.s12 .use-desc{font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.5}
+.s12 .use-files{font-size:0.75rem;font-family:monospace;color:var(--uc-color);margin-top:4px}
+.s12 .uc1{--uc-color:#e879f9;--uc-rgb:232,121,249}.s12 .uc2{--uc-color:#4facfe;--uc-rgb:79,172,254}.s12 .uc3{--uc-color:#34d399;--uc-rgb:52,211,153}.s12 .uc4{--uc-color:#fbbf24;--uc-rgb:251,191,36}
+
+/* ══ SLIDE 13 ══════════════════════════════════════ */
+.s13{flex-direction:column;padding:40px;background:radial-gradient(ellipse at top, #0d1f0d 0%, #000 60%)}
+.s13 .pulse-ring{position:absolute;border-radius:50%;border:1px solid rgba(52,211,153,0.12);animation:pulseExpand 4s ease-out infinite}
+@keyframes pulseExpand{0%{transform:translate(-50%,-50%) scale(0.3);opacity:1}100%{transform:translate(-50%,-50%) scale(2);opacity:0}}
+.s13 .slide-title{font-size:3.2rem;font-weight:900;color:#fff;text-align:center;margin-bottom:3rem;position:relative;z-index:2}
+.s13 .slide-title span{color:#34d399}
+.s13 .layout{display:flex;gap:3rem;max-width:1000px;width:100%;position:relative;z-index:2}
+.s13 .devices-col{flex:1;display:flex;flex-direction:column;gap:1rem}
+.s13 .device{display:flex;align-items:center;gap:1.2rem;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:1.2rem 1.5rem;transition:all 0.3s}
+.s13 .device:hover{border-color:#34d399;transform:translateX(-6px)}
+.s13 .device-icon{width:52px;height:52px;border-radius:14px;flex-shrink:0;background:rgba(52,211,153,0.1);border:1px solid rgba(52,211,153,0.2);display:flex;align-items:center;justify-content:center;color:#34d399;font-size:1.4rem}
+.s13 .device-info{flex:1;text-align:right}
+.s13 .device-name{font-size:1rem;font-weight:700;color:#fff}
+.s13 .device-desc{font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:2px}
+.s13 .device-score{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0}
+.s13 .score-ring{width:46px;height:46px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:conic-gradient(#34d399 var(--score-pct), rgba(255,255,255,0.06) 0)}
+.s13 .score-ring::before{content:'';position:absolute;inset:5px;background:#111;border-radius:50%}
+.s13 .score-num{position:relative;font-size:0.75rem;font-weight:700;color:#34d399;z-index:1}
+.s13 .score-label{font-size:0.65rem;color:rgba(255,255,255,0.35)}
+.s13 .metrics-col{flex:1;display:flex;flex-direction:column;gap:1rem}
+.s13 .metric{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:1.2rem 1.5rem}
+.s13 .metric-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem}
+.s13 .metric-name{font-size:0.9rem;color:rgba(255,255,255,0.7);display:flex;align-items:center;gap:8px}
+.s13 .metric-name i{color:var(--m-color)}
+.s13 .metric-value{font-size:1.4rem;font-weight:900;color:var(--m-color)}
+.s13 .metric-bar{height:6px;background:rgba(255,255,255,0.06);border-radius:6px;overflow:hidden}
+.s13 .metric-fill{height:100%;border-radius:6px;background:linear-gradient(to left,var(--m-color),rgba(var(--m-rgb),0.4))}
+.s13 .metric-note{font-size:0.75rem;color:rgba(255,255,255,0.35);margin-top:6px}
+.s13 .m1{--m-color:#34d399;--m-rgb:52,211,153}.s13 .m2{--m-color:#4facfe;--m-rgb:79,172,254}.s13 .m3{--m-color:#fbbf24;--m-rgb:251,191,36}.s13 .m4{--m-color:#a78bfa;--m-rgb:167,139,250}
+
+/* ══ SLIDE 14 ══════════════════════════════════════ */
+.s14{flex-direction:column;padding:40px;background:linear-gradient(135deg, #1a0000 0%, #2d0d0d 40%, #1a1a0d 100%)}
+.s14 .zz-bg{position:absolute;inset:0;background:repeating-linear-gradient(-60deg,transparent 0px,transparent 50px,rgba(239,68,68,0.03) 50px,rgba(239,68,68,0.03) 51px)}
+.s14 .slide-title{font-size:3.2rem;font-weight:900;color:#fff;text-align:center;margin-bottom:0.5rem;position:relative;z-index:2}
+.s14 .slide-subtitle{color:rgba(255,255,255,0.5);text-align:center;font-size:1rem;margin-bottom:2.5rem;position:relative;z-index:2}
+.s14 .dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;max-width:960px;width:100%;margin-bottom:2rem;align-items:start;position:relative;z-index:2}
+.s14 .col-label{font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.s14 .challenge-item{display:flex;gap:1rem;text-align:right;margin-bottom:1rem;padding:1rem 1.2rem;background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.1);border-radius:14px}
+.s14 .ch-icon{color:#ef4444;font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.s14 .ch-title{font-size:0.9rem;font-weight:700;color:#fff;margin-bottom:3px}
+.s14 .ch-detail{font-size:0.78rem;color:rgba(255,255,255,0.5);line-height:1.5}
+.s14 .learning-item{display:flex;gap:1rem;text-align:right;margin-bottom:1rem;padding:1rem 1.2rem;background:rgba(251,191,36,0.05);border:1px solid rgba(251,191,36,0.1);border-radius:14px}
+.s14 .le-icon{color:#fbbf24;font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.s14 .conclusion{display:flex;align-items:center;gap:1rem;max-width:700px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:1.2rem 2rem;text-align:right;position:relative;z-index:2}
+.s14 .conclusion-icon{font-size:2rem;flex-shrink:0}
+.s14 .conclusion-text{color:rgba(255,255,255,0.75);font-size:0.95rem;line-height:1.7}
+.s14 .conclusion-text strong{color:#fbbf24}
+
+/* ══ SLIDE 15 ══════════════════════════════════════ */
+.s15{flex-direction:column;text-align:center;padding:40px;background:linear-gradient(160deg, #0f0c29 0%, #302b63 50%, #24243e 100%)}
+.s15 .bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,0.05) 1px,transparent 1px);background-size:80px 80px}
+.s15 .spin-ring{position:absolute;width:800px;height:800px;top:50%;left:50%;border-radius:50%;background:conic-gradient(transparent 60%,rgba(167,139,250,0.15) 70%,transparent 80%);animation:spinRing 12s linear infinite}
+@keyframes spinRing{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.s15 .star{position:absolute;border-radius:50%;animation:starFall linear infinite}
+@keyframes starFall{0%{transform:translateY(110vh);opacity:0}5%,95%{opacity:1}100%{transform:translateY(-10vh);opacity:0}}
+.s15 .content{position:relative;z-index:10;max-width:760px}
+.s15 .trophy-circle{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:flex;align-items:center;justify-content:center;font-size:3rem;margin:0 auto 1.5rem;box-shadow:0 0 0 15px rgba(251,191,36,0.08),0 0 0 30px rgba(251,191,36,0.04);animation:trophyPulse 2s ease-in-out infinite}
+@keyframes trophyPulse{0%,100%{box-shadow:0 0 0 15px rgba(251,191,36,0.08),0 0 0 30px rgba(251,191,36,0.04)}50%{box-shadow:0 0 0 20px rgba(251,191,36,0.12),0 0 0 40px rgba(251,191,36,0.06)}}
+.s15 .main-title{font-size:5.5rem;font-weight:900;line-height:1;background:linear-gradient(135deg,#fff 0%,#a78bfa 40%,#60a5fa 70%,#34d399 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 40px rgba(167,139,250,0.5));margin-bottom:0.8rem}
+.s15 .sub-text{font-size:1.3rem;color:rgba(255,255,255,0.6);margin-bottom:2.5rem;line-height:1.8}
+.s15 .stats-row{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.s15 .stat-box{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:20px;padding:1.2rem 2rem;min-width:130px;transition:all 0.3s}
+.s15 .stat-box:hover{transform:translateY(-6px);background:rgba(255,255,255,0.1)}
+.s15 .stat-val{font-size:2.8rem;font-weight:900;background:linear-gradient(135deg,var(--sv-c1),var(--sv-c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.s15 .stat-lbl{font-size:0.8rem;color:rgba(255,255,255,0.45);margin-top:2px}
+.s15 .stat-box:nth-child(1){--sv-c1:#a78bfa;--sv-c2:#60a5fa}.s15 .stat-box:nth-child(2){--sv-c1:#34d399;--sv-c2:#4facfe}.s15 .stat-box:nth-child(3){--sv-c1:#fbbf24;--sv-c2:#fb923c}.s15 .stat-box:nth-child(4){--sv-c1:#f472b6;--sv-c2:#e879f9}
+.s15 .credit{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:1.5rem}
+.s15 .credit-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:50px;padding:8px 20px;color:rgba(255,255,255,0.7);font-size:0.9rem}
+.s15 .credit-badge i{color:#a78bfa}
+.s15 .built-bar{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:rgba(255,255,255,0.25);font-size:0.8rem;z-index:10}
+.s15 .built-bar i{color:#ef4444;animation:heartbeat 1.2s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+/* ══ SPEAKER NOTES STYLING ══════════════════════════ */
+.reveal aside.notes { font-size: 1rem; }
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════════════ SLIDE 1 — Zoom in, no fragments (all at once) ═══════════════ -->
+<section data-transition="zoom" data-transition-speed="slow" data-background-transition="zoom">
+<div class="slide-container s1">
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="particle" style="left:8%;width:4px;height:4px;background:#a78bfa;animation-duration:9s;animation-delay:0s;"></div>
+  <div class="particle" style="left:20%;width:3px;height:3px;background:#4facfe;animation-duration:7s;animation-delay:1s;"></div>
+  <div class="particle" style="left:40%;width:5px;height:5px;background:#34d399;animation-duration:11s;animation-delay:2s;"></div>
+  <div class="particle" style="left:60%;width:3px;height:3px;background:#fbbf24;animation-duration:8s;animation-delay:0.5s;"></div>
+  <div class="particle" style="left:75%;width:4px;height:4px;background:#f472b6;animation-duration:6s;animation-delay:3s;"></div>
+  <div class="particle" style="left:90%;width:3px;height:3px;background:#a78bfa;animation-duration:10s;animation-delay:1.5s;"></div>
+  <div class="content">
+    <div class="version-badge fragment fade-down"><i class="fas fa-circle"></i> الإصدار 2.0 — مشروع تخرج</div>
+    <h1 class="main-title fragment fade-up" data-fragment-index="1">Power View</h1>
+    <p class="tagline fragment fade-up" data-fragment-index="2">نظام عروض تقديمية تفاعلي من الجيل القادم</p>
+    <div class="tags fragment fade-up" data-fragment-index="3">
+      <div class="tag"><i class="fas fa-bolt"></i> سريع وخفيف</div>
+      <div class="tag"><i class="fas fa-palette"></i> قابل للتخصيص</div>
+      <div class="tag"><i class="fas fa-mobile-alt"></i> متجاوب</div>
+      <div class="tag"><i class="fas fa-code"></i> HTML خالص</div>
+      <div class="tag"><i class="fas fa-infinity"></i> لا حدود</div>
+    </div>
+    <div class="dot-row fragment fade-up" data-fragment-index="4">
+      <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+  <div class="scroll-hint fragment fade-up" data-fragment-index="5"><span>اضغط للمتابعة</span><i class="fas fa-chevron-down"></i></div>
+</div>
+<aside class="notes">الشريحة الأولى — شريحة العنوان. اضغط → لكشف العناصر تباعاً.</aside>
+</section>
+
+<!-- ═══════════════ SLIDE 2 — Slide transition, cards appear one by one ═══════════════ -->
+<section data-transition="slide" data-transition-speed="default">
+<div class="slide-container s2">
+  <div class="stripe-bg"></div>
+  <div class="content2">
+    <div class="section-label fragment fade-down">ما هو المشروع</div>
+    <h1 class="slide-title fragment fade-up" data-fragment-index="1">ما هو <span>Power View</span>؟</h1>
+    <div class="cards">
+      <div class="card card-1 fragment fade-up" data-fragment-index="1">
+        <div class="card-number">01</div>
+        <div class="card-icon-wrap"><i class="fas fa-file-code"></i></div>
+        <div class="card-title">عروض HTML</div>
+        <div class="card-text">كل شريحة ملف HTML مستقل — حرية كاملة في التصميم والمحتوى</div>
+      </div>
+      <div class="card card-2 fragment fade-up" data-fragment-index="2">
+        <div class="card-number">02</div>
+        <div class="card-icon-wrap"><i class="fas fa-sliders-h"></i></div>
+        <div class="card-title">إعدادات مرنة</div>
+        <div class="card-text">تحكم كامل في المظهر والسلوك من ملف settings.js واحد</div>
+      </div>
+      <div class="card card-3 fragment fade-up" data-fragment-index="3">
+        <div class="card-number">03</div>
+        <div class="card-icon-wrap"><i class="fas fa-feather-alt"></i></div>
+        <div class="card-title">بدون مكتبات</div>
+        <div class="card-text">يعمل بـ HTML وCSS وJavaScript خالص — خفيف وسريع جداً</div>
+      </div>
+    </div>
+    <div class="bottom-bar fragment fade-up" data-fragment-index="4">
+      <i class="fas fa-star"></i>
+      <span>مشروع تخرج متكامل يُثبت أن الأدوات البسيطة تصنع نتائج احترافية</span>
+      <i class="fas fa-star"></i>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 3 — Fade transition, left/right fragments ═══════════════ -->
+<section data-transition="fade">
+<div class="slide-container s3">
+  <div class="bg-pattern"></div>
+  <div class="left">
+    <div class="eyebrow fragment slide-right"><i class="fas fa-folder-open"></i> هيكل المشروع</div>
+    <h1 class="slide-title fragment slide-right" data-fragment-index="1">ملفات <span class="accent">منظمة</span><br/>وواضحة</h1>
+    <p class="slide-sub fragment slide-right" data-fragment-index="2">كل مجلد له وظيفة محددة —<br/>التعديل سهل والتوسعة أسهل.<br/>لا تعقيد، لا ضياع.</p>
+    <div class="stats fragment slide-right" data-fragment-index="3">
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">ملفات رئيسية</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-label">مجلدات</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label">تعقيد</div></div>
+    </div>
+  </div>
+  <div class="right fragment slide-left" data-fragment-index="1">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot-r red"></div><div class="dot-r yellow"></div><div class="dot-r green"></div>
+        <div class="terminal-title">PowerView / project structure</div>
+      </div>
+      <div class="tree">
+        <div class="tree-line"><i class="fas fa-folder folder" style="color:#ffd700"></i> <span class="folder">PowerView/</span></div>
+        <span class="tree-indent">
+          <div class="tree-line"><span class="connector">├──</span> <i class="fab fa-html5 file-html"></i> <span class="file-html">index.html</span> <span class="file-badge badge-new">entry</span></div>
+          <div class="tree-line"><span class="connector">├──</span> <i class="fas fa-folder" style="color:#79c0ff"></i> <span class="folder">main/</span></div>
+          <span class="tree-indent">
+            <div class="tree-line"><span class="connector">│  ├──</span> <i class="fab fa-css3-alt file-css"></i> <span class="file-css">style.css</span></div>
+            <div class="tree-line"><span class="connector">│  ├──</span> <i class="fab fa-css3-alt file-css"></i> <span class="file-css">slide.css</span></div>
+            <div class="tree-line"><span class="connector">│  ├──</span> <i class="fab fa-js-square file-js"></i> <span class="file-js">app.js</span></div>
+            <div class="tree-line"><span class="connector">│  └──</span> <i class="fab fa-js-square file-js"></i> <span class="file-js">settings.js</span></div>
+          </span>
+          <div class="tree-line"><span class="connector">├──</span> <i class="fas fa-folder" style="color:#79c0ff"></i> <span class="folder">slides/</span></div>
+          <span class="tree-indent"><div class="tree-line"><span class="connector">│  ├──</span> <i class="fab fa-html5 file-html"></i> <span class="file-html">slide1.html … slide15.html</span></div></span>
+          <div class="tree-line"><span class="connector">└──</span> <i class="fas fa-folder" style="color:#79c0ff"></i> <span class="folder">libs/</span></div>
+          <span class="tree-indent">
+            <div class="tree-line"><span class="connector">   ├──</span> <i class="fas fa-icons file-other"></i> <span class="file-other">font-awesome/</span></div>
+            <div class="tree-line"><span class="connector">   └──</span> <i class="fas fa-magic file-other"></i> <span class="file-other">animations/</span></div>
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 4 — Convex, grid items zoom in ═══════════════ -->
+<section data-transition="convex">
+<div class="slide-container s4">
+  <div class="hex-bg"></div>
+  <div class="top-label fragment fade-down"><i class="fas fa-cog fa-spin"></i> نظام الإعدادات</div>
+  <h1 class="slide-title fragment fade-up" data-fragment-index="1">تحكم شامل من ملف واحد</h1>
+  <p class="slide-sub fragment fade-up">كل شيء يُضبط من <code>settings.js</code> — بدون لمس الكود الأساسي</p>
+  <div class="grid">
+    <div class="item item-1 fragment zoom-in" data-fragment-index="1"><div class="item-icon"><i class="fas fa-palette"></i></div><div class="item-name">theme</div><div class="item-desc">ألوان وأنماط الواجهة</div><div class="item-key">color · style · size</div></div>
+    <div class="item item-2 fragment zoom-in" data-fragment-index="1"><div class="item-icon"><i class="fas fa-eye"></i></div><div class="item-name">display</div><div class="item-desc">إظهار وإخفاء العناصر</div><div class="item-key">showProgress · showControls</div></div>
+    <div class="item item-3 fragment zoom-in" data-fragment-index="2"><div class="item-icon"><i class="fas fa-keyboard"></i></div><div class="item-name">navigation</div><div class="item-desc">لوحة مفاتيح ولمس وروابط</div><div class="item-key">keyboard · touchSwipe · loop</div></div>
+    <div class="item item-4 fragment zoom-in" data-fragment-index="2"><div class="item-icon"><i class="fas fa-play-circle"></i></div><div class="item-name">autoSlide</div><div class="item-desc">تشغيل تلقائي مع توقيت</div><div class="item-key">enabled · interval · loop</div></div>
+    <div class="item item-5 fragment zoom-in" data-fragment-index="3"><div class="item-icon"><i class="fas fa-expand-arrows-alt"></i></div><div class="item-name">fullscreen</div><div class="item-desc">وضع ملء الشاشة</div><div class="item-key">showFullscreen · key</div></div>
+    <div class="item item-6 fragment zoom-in" data-fragment-index="3"><div class="item-icon"><i class="fas fa-th-large"></i></div><div class="item-name">thumbnails</div><div class="item-desc">معاينة الشرائح المصغّرة</div><div class="item-key">showThumbnails · key</div></div>
+    <div class="item item-7 fragment zoom-in" data-fragment-index="4"><div class="item-icon"><i class="fas fa-folder-open"></i></div><div class="item-name">slides</div><div class="item-desc">مسار ومسمى الملفات</div><div class="item-key">path · prefix · extension</div></div>
+    <div class="item item-8 fragment zoom-in" data-fragment-index="4"><div class="item-icon"><i class="fas fa-text-height"></i></div><div class="item-name">font</div><div class="item-desc">خط مخصص للواجهة</div><div class="item-key">font · fontSize</div></div>
+  </div>
+  <div class="bottom-note fragment fade-up" data-fragment-index="5"><i class="fas fa-lightbulb"></i> كل إعداد لديه قيمة افتراضية — غيّر ما تحتاجه فقط</div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 5 — Concave, methods appear pair by pair ═══════════════ -->
+<section data-transition="concave">
+<div class="slide-container s5">
+  <div class="beam"></div>
+  <h1 class="slide-title fragment fade-down"  data-fragment-index="1"><i class="fas fa-compass"></i> طرق التنقل</h1>
+  <div class="methods">
+    <div class="method method-1 fragment fade-up" data-fragment-index="1">
+      <div class="method-icon-circle"><i class="fas fa-keyboard"></i></div>
+      <div class="method-title">لوحة المفاتيح</div>
+      <div class="method-desc">استخدم أسهم الكيبورد للتنقل</div>
+      <div class="keys"><span class="key">→</span><span class="key">←</span><span class="key">Home</span><span class="key">End</span></div>
+    </div>
+    <div class="method method-2 fragment fade-up" data-fragment-index="2">
+      <div class="method-icon-circle"><i class="fas fa-hand-pointer"></i></div>
+      <div class="method-title">السحب باللمس</div>
+      <div class="method-desc">اسحب يميناً أو يساراً على الشاشة</div>
+      <div class="keys"><span class="key">swipe →</span><span class="key">swipe ←</span></div>
+    </div>
+    <div class="method method-3 fragment fade-up" data-fragment-index="3">
+      <div class="method-icon-circle"><i class="fas fa-mouse-pointer"></i></div>
+      <div class="method-title">أزرار التحكم</div>
+      <div class="method-desc">أزرار Next/Prev في الشاشة</div>
+      <div class="keys"><span class="key">Next</span><span class="key">Prev</span></div>
+    </div>
+    <div class="method method-4 fragment fade-up" data-fragment-index="4">
+      <div class="method-icon-circle"><i class="fas fa-link"></i></div>
+      <div class="method-title">رابط URL</div>
+      <div class="method-desc">انتقل مباشرة عبر hash في الرابط</div>
+      <div class="keys"><span class="key">#3</span><span class="key">#10</span></div>
+    </div>
+  </div>
+  <div class="feature-row fragment fade-up" data-fragment-index="5">
+    <div class="feature-item"><i class="fas fa-check-circle"></i> تنقل دائري (Loop)</div>
+    <div class="sep">|</div>
+    <div class="feature-item"><i class="fas fa-check-circle"></i> أول شريحة مباشرة (Home)</div>
+    <div class="sep">|</div>
+    <div class="feature-item"><i class="fas fa-check-circle"></i> آخر شريحة مباشرة (End)</div>
+    <div class="sep">|</div>
+    <div class="feature-item"><i class="fas fa-check-circle"></i> قابل للتعطيل</div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 6 — Zoom, sides appear separately ═══════════════ -->
+<section data-transition="zoom">
+<div class="slide-container s6">
+  <div class="side side-left">
+    <div class="circle-bg" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:0s;"></div>
+    <div class="circle-bg" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:2s;"></div>
+    <div class="side-icon fragment zoom-in"><i class="fas fa-play-circle"></i></div>
+    <div class="side-label fragment fade-up"  data-fragment-index="1">التشغيل التلقائي</div>
+    <h2 class="side-title fragment fade-up"  data-fragment-index="1">Auto Slide</h2>
+    <div class="feature-list">
+      <div class="feature fragment fade-up" data-fragment-index="1"><div class="feature-dot"><i class="fas fa-clock"></i></div><div><div class="feature-title">توقيت قابل للضبط</div><div class="feature-desc">من ثانية واحدة حتى دقيقة كاملة</div></div></div>
+      <div class="feature fragment fade-up" data-fragment-index="2"><div class="feature-dot"><i class="fas fa-pause-circle"></i></div><div><div class="feature-title">إيقاف عند hover</div><div class="feature-desc">يتوقف تلقائياً عند تمرير الماوس</div></div></div>
+      <div class="feature fragment fade-up" data-fragment-index="3"><div class="feature-dot"><i class="fas fa-redo"></i></div><div><div class="feature-title">استئناف تلقائي</div><div class="feature-desc">يعود بعد فترة خمول محددة</div></div></div>
+      <div class="feature fragment fade-up" data-fragment-index="4"><div class="feature-dot"><i class="fas fa-sync-alt"></i></div><div><div class="feature-title">تكرار لانهائي (Loop)</div><div class="feature-desc">يعود للشريحة الأولى بعد الأخيرة</div></div></div>
+    </div>
+  </div>
+  <div class="center-divider"></div>
+  <div class="side side-right">
+    <div class="circle-bg" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:0s;"></div>
+    <div class="circle-bg" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:2s;"></div>
+    <div class="side-icon fragment zoom-in"><i class="fas fa-th-large"></i></div>
+    <div class="side-label fragment fade-up  data-fragment-index="1"">معاينة الشرائح</div>
+    <h2 class="side-title fragment fade-up  data-fragment-index="1"">Thumbnails Panel</h2>
+    <div class="feature-list">
+      <div class="feature fragment fade-up" data-fragment-index="1"><div class="feature-dot"><i class="fas fa-search"></i></div><div><div class="feature-title">شريط معاينة مصغّر</div><div class="feature-desc">يعرض كل الشرائح دفعة واحدة</div></div></div>
+      <div class="feature fragment fade-up" data-fragment-index="2"><div class="feature-dot"><i class="fas fa-hand-point-up"></i></div><div><div class="feature-title">انقر للانتقال المباشر</div><div class="feature-desc">اضغط على أي مصغّرة للذهاب إليها</div></div></div>
+      <div class="feature fragment fade-up" data-fragment-index="3"><div class="feature-dot"><i class="fas fa-keyboard"></i></div><div><div class="feature-title">مفتاح T للفتح</div><div class="feature-desc">يُفتح ويُغلق بضغطة واحدة</div></div></div>
+      <div class="feature fragment fade-up" data-fragment-index="4"><div class="feature-dot"><i class="fas fa-star"></i></div><div><div class="feature-title">تمييز الشريحة الحالية</div><div class="feature-desc">إطار ملوّن يُظهر موقعك دائماً</div></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 7 — Slide transition ═══════════════ -->
+<section data-transition="slide">
+<div class="slide-container s7">
+  <div class="scanlines"></div>
+  <div class="header">
+    <div class="label fragment fade-down"  data-fragment-index="1"><i class="fas fa-paint-brush"></i> التخصيص الكامل</div>
+    <h1 class="slide-title fragment fade-up"  data-fragment-index="1">غيّر كل شيء</h1>
+    <p class="slide-sub fragment fade-up"  data-fragment-index="1">بسطرين في settings.js تحصل على واجهة مختلفة تماماً</p>
+  </div>
+  <div class="layout">
+    <div class="options-col fragment slide-right" data-fragment-index="1">
+      <div class="options-grid">
+        <div class="opt-item"><div class="opt-key">color</div><div class="opt-value">'#4facfe'</div><div class="opt-alt">أي لون CSS</div></div>
+        <div class="opt-item"><div class="opt-key">position</div><div class="opt-value">'right'</div><div class="opt-alt">left · right · bottom</div></div>
+        <div class="opt-item"><div class="opt-key">style</div><div class="opt-value">'glass'</div><div class="opt-alt">minimal · glass · solid</div></div>
+        <div class="opt-item"><div class="opt-key">size</div><div class="opt-value">'large'</div><div class="opt-alt">small · medium · large</div></div>
+        <div class="opt-item"><div class="opt-key">font</div><div class="opt-value">'Tajawal'</div><div class="opt-alt">أي خط Google</div></div>
+        <div class="opt-item"><div class="opt-key">progressBar</div><div class="opt-value">'top'</div><div class="opt-alt">top · bottom</div></div>
+      </div>
+    </div>
+    <div class="preview-col fragment slide-left" data-fragment-index="1">
+      <div class="preview-card">
+        <div class="preview-title"><i class="fas fa-circle"></i> ألوان الأكسنت</div>
+        <div class="color-palette">
+          <div class="color-swatch active" style="background:#4facfe"></div>
+          <div class="color-swatch" style="background:#a78bfa"></div>
+          <div class="color-swatch" style="background:#34d399"></div>
+          <div class="color-swatch" style="background:#fb923c"></div>
+          <div class="color-swatch" style="background:#f472b6"></div>
+          <div class="color-swatch" style="background:#fbbf24"></div>
+          <div class="color-swatch" style="background:#ff4081"></div>
+          <div class="color-swatch" style="background:#00e5ff"></div>
+        </div>
+      </div>
+      <div class="preview-card fragment fade-up" data-fragment-index="2">
+        <div class="preview-title"><i class="fas fa-arrows-alt-h"></i> موضع الأزرار</div>
+        <div class="pos-btns">
+          <div class="pos-btn"><i class="fas fa-arrow-right"></i> يمين</div>
+          <div class="pos-btn active"><i class="fas fa-arrow-left"></i> يسار</div>
+          <div class="pos-btn"><i class="fas fa-arrow-down"></i> أسفل</div>
+        </div>
+      </div>
+      <div class="preview-card fragment fade-up" data-fragment-index="3">
+        <div class="preview-title"><i class="fas fa-layer-group"></i> ستايل الأزرار</div>
+        <div class="style-btns">
+          <div class="style-btn minimal"><i class="fas fa-minus-circle"></i> Minimal</div>
+          <div class="style-btn glass"><i class="fas fa-tint"></i> Glass</div>
+          <div class="style-btn solid"><i class="fas fa-square"></i> Solid</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 8 — Fade, code panel slides in ═══════════════ -->
+<section data-transition="fade">
+<div class="slide-container s8">
+  <div class="glow-fire"></div>
+  <div class="left">
+    <div class="eyebrow fragment fade-down"><i class="fas fa-magic"></i> نظام الحركة</div>
+    <h1 class="slide-title fragment fade-up"  data-fragment-index="1"><span class="hl">slide.js</span><br/>نظام الأنيميشن</h1>
+    <p class="slide-sub fragment fade-up">ضع <code style="color:#fb923c;background:rgba(251,146,60,0.1);padding:2px 8px;border-radius:4px;">.wow</code> على أي عنصر<br/>وحدد ترتيبه بـ data-order —<br/>يُكشف بالضغط مثل PowerPoint</p>
+    <div class="rules">
+      <div class="rule fragment slide-right" data-fragment-index="1" style="--r-color:#a78bfa"><i class="fas fa-sort-numeric-down rule-icon"></i><div><div class="rule-title">data-order يتحكم في الترتيب</div><div class="rule-desc">الأرقام تحدد من يظهر أولاً</div></div></div>
+      <div class="rule fragment slide-right" data-fragment-index="2" style="--r-color:#34d399"><i class="fas fa-eye-slash rule-icon"></i><div><div class="rule-title">مخفي حتى يُكشف</div><div class="rule-desc">كل .wow مخفي بشكل افتراضي عند تحميل الصفحة</div></div></div>
+      <div class="rule fragment slide-right" data-fragment-index="3" style="--r-color:#4facfe"><i class="fas fa-arrows-alt rule-icon"></i><div><div class="rule-title">Forward &amp; Backward</div><div class="rule-desc">إلغاء عرض العنصر الأخير بالسهم للخلف</div></div></div>
+    </div>
+  </div>
+  <div class="right fragment slide-left" data-fragment-index="1">
+    <div class="code-panel">
+      <div class="code-bar">
+        <div class="code-dot" style="background:#ff5f57"></div>
+        <div class="code-dot" style="background:#febc2e"></div>
+        <div class="code-dot" style="background:#28c840"></div>
+        <div class="code-title">slide.html — example usage</div>
+      </div>
+<pre><span class="cm">&lt;!-- Element 1: always first --&gt;</span>
+<span class="cp">&lt;h1</span> <span class="ck">class</span>=<span class="cs">"wow fadeInDown"</span>
+     <span class="ck">data-order</span>=<span class="cv">"1"</span><span class="cp">&gt;</span>
+  العنوان الرئيسي
+<span class="cp">&lt;/h1&gt;</span>
+<span class="cm">&lt;!-- Element 2: show second --&gt;</span>
+<span class="cp">&lt;p</span> <span class="ck">class</span>=<span class="cs">"wow bounceIn"</span>
+   <span class="ck">data-order</span>=<span class="cv">"2"</span><span class="cp">&gt;</span>
+  الوصف التفصيلي هنا
+<span class="cp">&lt;/p&gt;</span>
+<span class="cm">&lt;!-- Element 3: last --&gt;</span>
+<span class="cp">&lt;div</span> <span class="ck">class</span>=<span class="cs">"card wow zoomIn"</span>
+     <span class="ck">data-order</span>=<span class="cv">"3"</span><span class="cp">&gt;</span>
+  البطاقة الثالثة
+<span class="cp">&lt;/div&gt;</span></pre>
+    </div>
+    <div class="anim-tags fragment fade-up" data-fragment-index="4">
+      <span class="atag">fadeInDown</span><span class="atag">bounceIn</span><span class="atag">zoomIn</span>
+      <span class="atag">flipInX</span><span class="atag">slideInLeft</span><span class="atag">rotateIn</span>
+      <span class="atag">tada</span><span class="atag">lightSpeedIn</span>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 9 — Convex, bugs revealed one by one ═══════════════ -->
+<section data-transition="convex">
+<div class="slide-container s9">
+  <div class="matrix-line" style="left:5%;animation-duration:4s;"></div>
+  <div class="matrix-line" style="left:20%;animation-duration:6s;animation-delay:1s;"></div>
+  <div class="matrix-line" style="left:40%;animation-duration:5s;animation-delay:2s;"></div>
+  <div class="matrix-line" style="left:65%;animation-duration:7s;animation-delay:0.5s;"></div>
+  <div class="matrix-line" style="left:85%;animation-duration:4.5s;animation-delay:1.5s;"></div>
+  <div class="header">
+    <div class="status-badge fragment zoom-in"><i class="fas fa-circle"></i> all fixed</div>
+    <h1 class="slide-title fragment fade-up"  data-fragment-index="1">المشاكل التي <span>حللناها</span></h1>
+  </div>
+  <div class="bugs-grid">
+    <div class="bug-item fragment fade-right" data-fragment-index="1"><div class="bug-num">01</div><div class="bug-status"><i class="fas fa-check"></i></div><div><div class="bug-title">CSS Selectors خاطئة</div><div class="bug-code">.parent .child → .child مباشر</div><div class="bug-desc">كانت الكلاسات تستهدف العنصر الأب بدل العنصر نفسه مما كسر كل التصاميم</div></div></div>
+    <div class="bug-item fragment fade-left" data-fragment-index="1"><div class="bug-num">02</div><div class="bug-status"><i class="fas fa-check"></i></div><div><div class="bug-title">const بدل window</div><div class="bug-code">const PVS → window.PowerViewSettings</div><div class="bug-desc">الإعدادات كانت محصورة في scope الملف ولا تصل لـ app.js</div></div></div>
+    <div class="bug-item fragment fade-right" data-fragment-index="2"><div class="bug-num">03</div><div class="bug-status"><i class="fas fa-check"></i></div><div><div class="bug-title">URL مطلق في getSlideNumber</div><div class="bug-code">regex على blob://... → match آخر رقم</div><div class="bug-desc">frame.src يرجع URL كامل — الـ regex القديم كان يفشل دائماً</div></div></div>
+    <div class="bug-item fragment fade-left" data-fragment-index="2"><div class="bug-num">04</div><div class="bug-status"><i class="fas fa-check"></i></div><div><div class="bug-title">Flash أبيض عند التحميل</div><div class="bug-code">background: white → background: black</div><div class="bug-desc">style.css كان فيه لون أبيض يظهر للحظة قبل تحميل الشريحة</div></div></div>
+    <div class="bug-item fragment fade-right" data-fragment-index="3"><div class="bug-num">05</div><div class="bug-status"><i class="fas fa-check"></i></div><div><div class="bug-title">العداد يظهر ؟/؟</div><div class="bug-code">بناء الواجهة → بعد تحميل الشرائح</div><div class="bug-desc">الواجهة كانت تُنشأ قبل اكتشاف عدد الشرائح فتظهر بيانات فارغة</div></div></div>
+    <div class="bug-item fragment fade-left" data-fragment-index="3"><div class="bug-num">06</div><div class="bug-status"><i class="fas fa-check"></i></div><div><div class="bug-title">تعارض مفاتيح الكيبورد</div><div class="bug-code">iframe يمتص الأحداث → postMessage</div><div class="bug-desc">أحداث الكيبورد داخل الـ iframe لم تكن تصل لـ app.js في الـ parent</div></div></div>
+  </div>
+  <div class="summary-row fragment fade-up" data-fragment-index="4">
+    <div class="sum-stat"><i class="fas fa-bug"></i><div><div class="sum-num">6</div><div>مشكلة محلولة</div></div></div>
+    <div class="sum-stat"><i class="fas fa-shield-alt"></i><div><div class="sum-num">0</div><div>مشكلة متبقية</div></div></div>
+    <div class="sum-stat"><i class="fas fa-rocket"></i><div><div class="sum-num">100%</div><div>يعمل بكفاءة</div></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 10 — Zoom, tech cards appear in rows ═══════════════ -->
+<section data-transition="zoom">
+<div class="slide-container s10">
+  <div class="ring ring-1"></div><div class="ring ring-2"></div>
+  <h1 class="slide-title fragment fade-down"  data-fragment-index="1"><i class="fas fa-tools"></i> التقنيات المستخدمة</h1>
+  <div class="tech-grid">
+    <div class="tech t1 fragment fade-up" data-fragment-index="1"><div class="tech-icon-wrap"><i class="fab fa-html5"></i></div><div class="tech-name">HTML5</div><div class="tech-desc">هيكل الصفحات والشرائح وعناصر الواجهة</div><div class="tech-level"><div class="tech-level-fill" style="width:100%"></div></div></div>
+    <div class="tech t2 fragment fade-up" data-fragment-index="1"><div class="tech-icon-wrap"><i class="fab fa-css3-alt"></i></div><div class="tech-name">CSS3</div><div class="tech-desc">تصميم متجاوب مع Variables وAnimations</div><div class="tech-level"><div class="tech-level-fill" style="width:95%"></div></div></div>
+    <div class="tech t3 fragment fade-up" data-fragment-index="1"><div class="tech-icon-wrap"><i class="fab fa-js-square"></i></div><div class="tech-name">JavaScript ES6</div><div class="tech-desc">منطق التنقل والإعدادات وإدارة الحالة</div><div class="tech-level"><div class="tech-level-fill" style="width:90%"></div></div></div>
+    <div class="tech t4 fragment fade-up" data-fragment-index="2"><div class="tech-icon-wrap"><i class="fas fa-sparkles"></i></div><div class="tech-name">WOW.js</div><div class="tech-desc">تأثيرات الدخول التلقائية للعناصر</div><div class="tech-level"><div class="tech-level-fill" style="width:80%"></div></div></div>
+    <div class="tech t5 fragment fade-up" data-fragment-index="2"><div class="tech-icon-wrap"><i class="fas fa-film"></i></div><div class="tech-name">Animate.css</div><div class="tech-desc">مكتبة انيميشن احترافية 80+ تأثير</div><div class="tech-level"><div class="tech-level-fill" style="width:85%"></div></div></div>
+    <div class="tech t6 fragment fade-up" data-fragment-index="2"><div class="tech-icon-wrap"><i class="fab fa-font-awesome"></i></div><div class="tech-name">Font Awesome</div><div class="tech-desc">أيقونات الواجهة — 2000+ أيقونة مجانية</div><div class="tech-level"><div class="tech-level-fill" style="width:75%"></div></div></div>
+  </div>
+  <div class="no-fw fragment zoom-in" data-fragment-index="3"><i class="fas fa-ban"></i><span>بدون <strong>React</strong> · بدون <strong>Vue</strong> · بدون <strong>Angular</strong> — فقط الأساسيات تصنع العجائب</span></div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 11 — Slide, arch blocks appear one by one ═══════════════ -->
+<section data-transition="slide">
+<div class="slide-container s11">
+  <div class="data-line" style="top:25%;animation-delay:0s;"></div>
+  <div class="data-line" style="top:75%;animation-delay:2s;"></div>
+  <h1 class="slide-title fragment fade-down"  data-fragment-index="1">كيف يعمل <span>Power View</span>؟</h1>
+  <div class="arch">
+    <div class="arch-block ab-1 fragment fade-right" data-fragment-index="1"><div class="ab-icon"><i class="fab fa-html5"></i></div><div class="ab-name">index.html</div><div class="ab-file">نقطة الدخول</div><div class="ab-desc">الإطار العام — يحمل الـ iframe والسكربتات الأساسية</div></div>
+    <div class="arch-arrow fragment fade-in" data-fragment-index="2" style="--ar-color1:#a78bfa;--ar-color2:#4facfe"><div class="arrow-line"></div><div class="arrow-label">يُحمّل</div></div>
+    <div class="arch-block ab-2 fragment fade-right" data-fragment-index="2"><div class="ab-icon"><i class="fab fa-js-square"></i></div><div class="ab-name">app.js</div><div class="ab-file">المحرك الرئيسي</div><div class="ab-desc">يقرأ الإعدادات، يبني الواجهة، يتحكم في التنقل</div></div>
+    <div class="arch-arrow fragment fade-in" data-fragment-index="3" style="--ar-color1:#34d399;--ar-color2:#a78bfa"><div class="arrow-line"></div><div class="arrow-label">يقرأ</div></div>
+    <div class="arch-block ab-3 fragment fade-right" data-fragment-index="3"><div class="ab-icon"><i class="fas fa-sliders-h"></i></div><div class="ab-name">settings.js</div><div class="ab-file">ملف الإعدادات</div><div class="ab-desc">window.PowerViewSettings — يُحدد كل سلوك ومظهر</div></div>
+    <div class="arch-arrow fragment fade-in" data-fragment-index="4" style="--ar-color1:#fb923c;--ar-color2:#34d399"><div class="arrow-line"></div><div class="arrow-label">يعرض</div></div>
+    <div class="arch-block ab-4 fragment fade-right" data-fragment-index="4"><div class="ab-icon"><i class="fas fa-desktop"></i></div><div class="ab-name">slides/</div><div class="ab-file">الشرائح المستقلة</div><div class="ab-desc">كل شريحة HTML مستقل يُحمل في الـ iframe</div></div>
+  </div>
+  <div class="flow-steps fragment fade-up" data-fragment-index="5">
+    <div class="flow-step"><div class="step-num">1</div><div class="step-text">تحميل settings.js أولاً</div></div>
+    <div class="flow-step"><div class="step-num">2</div><div class="step-text">app.js يقرأ الإعدادات</div></div>
+    <div class="flow-step"><div class="step-num">3</div><div class="step-text">بناء الواجهة (أزرار، progress)</div></div>
+    <div class="flow-step"><div class="step-num">4</div><div class="step-text">تحميل slide1.html في الـ iframe</div></div>
+    <div class="flow-step"><div class="step-num">5</div><div class="step-text">المستخدم يتنقل — app.js يغيّر src الـ iframe</div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 12 — Concave ═══════════════ -->
+<section data-transition="concave">
+<div class="slide-container s12">
+  <div class="noise"></div>
+  <div class="panel-left">
+    <div class="big-num fragment zoom-in"  data-fragment-index="1">∞</div>
+    <div class="big-label fragment fade-up"  data-fragment-index="1">ملفات إعدادات متعددة</div>
+    <p class="big-desc fragment fade-up">استخدم PowerView لمشاريع مختلفة —<br/>كل مشروع له ملف settings خاص به<br/>وتغيير المشروع بسطر واحد في index.html</p>
+    <div class="highlight-pill fragment zoom-in"><i class="fas fa-exchange-alt"></i> بديل لكل عرض: فقط غيّر src الـ script</div>
+  </div>
+  <div class="panel-right">
+    <div class="use-card uc1 fragment slide-left" data-fragment-index="1"><div class="use-icon"><i class="fas fa-graduation-cap"></i></div><div><div class="use-title">مشروع التخرج</div><div class="use-desc">عرض رئيسي بكل الميزات والأزرار الظاهرة</div><div class="use-files">settings/main.js → slides/</div></div></div>
+    <div class="use-card uc2 fragment slide-left" data-fragment-index="2"><div class="use-icon"><i class="fas fa-chalkboard-teacher"></i></div><div><div class="use-title">عرض الأستاذ</div><div class="use-desc">نفس المشروع لكن بلا أزرار وتشغيل تلقائي</div><div class="use-files">settings/svt.js → svt/</div></div></div>
+    <div class="use-card uc3 fragment slide-left" data-fragment-index="3"><div class="use-icon"><i class="fas fa-laptop-code"></i></div><div><div class="use-title">عرض تقني</div><div class="use-desc">شرائح تقنية بثيم مختلف ومؤقت أطول</div><div class="use-files">settings/tech.js → tech/</div></div></div>
+    <div class="use-card uc4 fragment slide-left" data-fragment-index="4"><div class="use-icon"><i class="fas fa-bullhorn"></i></div><div><div class="use-title">عرض التسويق</div><div class="use-desc">عرض ترويجي بتشغيل تلقائي سريع ولا تحكم</div><div class="use-files">settings/mkt.js → mkt/</div></div></div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 13 — Fade ═══════════════ -->
+<section data-transition="fade">
+<div class="slide-container s13">
+  <div class="pulse-ring" style="width:600px;height:600px;top:50%;left:50%;animation-delay:0s;"></div>
+  <div class="pulse-ring" style="width:600px;height:600px;top:50%;left:50%;animation-delay:1.5s;"></div>
+  <h1 class="slide-title fragment fade-down"><span>تجاوب</span> وأداء عالي</h1>
+  <div class="layout">
+    <div class="devices-col">
+      <div class="device fragment fade-right" data-fragment-index="1"><div class="device-icon"><i class="fas fa-desktop"></i></div><div class="device-info"><div class="device-name">سطح المكتب</div><div class="device-desc">1920×1080 — تجربة كاملة مع أزرار نصية</div></div><div class="device-score"><div class="score-ring" style="--score-pct:100%"><div class="score-num">100</div></div><div class="score-label">Perf</div></div></div>
+      <div class="device fragment fade-right" data-fragment-index="2"><div class="device-icon"><i class="fas fa-tablet-alt"></i></div><div class="device-info"><div class="device-name">التابلت</div><div class="device-desc">768px+ — تخطيط مضغوط واللمس مفعّل</div></div><div class="device-score"><div class="score-ring" style="--score-pct:98%"><div class="score-num">98</div></div><div class="score-label">Perf</div></div></div>
+      <div class="device fragment fade-right" data-fragment-index="3"><div class="device-icon"><i class="fas fa-mobile-alt"></i></div><div class="device-info"><div class="device-name">الجوال</div><div class="device-desc">أزرار مركزية وسحب باللمس</div></div><div class="device-score"><div class="score-ring" style="--score-pct:95%"><div class="score-num">95</div></div><div class="score-label">Perf</div></div></div>
+    </div>
+    <div class="metrics-col">
+      <div class="metric m1 fragment fade-left" data-fragment-index="1"><div class="metric-header"><div class="metric-name"><i class="fas fa-bolt"></i> سرعة التحميل</div><div class="metric-value">&lt; 0.3s</div></div><div class="metric-bar"><div class="metric-fill" style="width:97%"></div></div><div class="metric-note">لا JavaScript ثقيل — يعمل offline بالكامل</div></div>
+      <div class="metric m2 fragment fade-left" data-fragment-index="2"><div class="metric-header"><div class="metric-name"><i class="fas fa-weight"></i> حجم المشروع</div><div class="metric-value">~50 KB</div></div><div class="metric-bar"><div class="metric-fill" style="width:92%"></div></div><div class="metric-note">الملفات الأساسية فقط — بدون node_modules</div></div>
+      <div class="metric m3 fragment fade-left" data-fragment-index="3"><div class="metric-header"><div class="metric-name"><i class="fas fa-memory"></i> استهلاك الذاكرة</div><div class="metric-value">منخفض جداً</div></div><div class="metric-bar"><div class="metric-fill" style="width:88%"></div></div><div class="metric-note">كل شريحة معزولة في iframe — لا تراكم في الذاكرة</div></div>
+      <div class="metric m4 fragment fade-left" data-fragment-index="4"><div class="metric-header"><div class="metric-name"><i class="fas fa-universal-access"></i> سهولة الإعداد</div><div class="metric-value">بلا npm</div></div><div class="metric-bar"><div class="metric-fill" style="width:100%"></div></div><div class="metric-note">افتح index.html مباشرة في المتصفح — انتهى</div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 14 — Convex ═══════════════ -->
+<section data-transition="convex">
+<div class="slide-container s14">
+  <div class="zz-bg"></div>
+  <h1 class="slide-title fragment fade-down"  data-fragment-index="1">التحديات والمكتسبات</h1>
+  <p class="slide-subtitle fragment fade-up">ما واجهناه وما تعلمناه في رحلة بناء المشروع</p>
+  <div class="dual-grid">
+    <div>
+      <div class="col-label fragment fade-right" style="color:#ef4444"><i class="fas fa-exclamation-triangle"></i> التحديات</div>
+      <div class="challenge-item fragment fade-right" data-fragment-index="1"><i class="fas fa-puzzle-piece ch-icon"></i><div><div class="ch-title">التواصل بين iframe والـ parent</div><div class="ch-detail">أحداث الكيبورد لا تعبر الـ iframe — احتجنا postMessage</div></div></div>
+      <div class="challenge-item fragment fade-right" data-fragment-index="2"><i class="fas fa-project-diagram ch-icon"></i><div><div class="ch-title">تزامن الإعدادات مع الواجهة</div><div class="ch-detail">ضمان تحميل settings.js قبل app.js في كل الحالات</div></div></div>
+      <div class="challenge-item fragment fade-right" data-fragment-index="3"><i class="fas fa-mobile-alt ch-icon"></i><div><div class="ch-title">التجاوب مع كل الأحجام</div><div class="ch-detail">الـ iframe المصغّر في الـ thumbnails يحتاج حسابات دقيقة جداً</div></div></div>
+    </div>
+    <div>
+      <div class="col-label fragment fade-left" style="color:#fbbf24"><i class="fas fa-lightbulb"></i> ما تعلمناه</div>
+      <div class="learning-item fragment fade-left" data-fragment-index="1"><i class="fas fa-code le-icon"></i><div><div class="ch-title">CSS Variables قوة هائلة</div><div class="ch-detail">تغيير ثيم كامل بتعديل متغير واحد — المرونة الحقيقية</div></div></div>
+      <div class="learning-item fragment fade-left" data-fragment-index="2"><i class="fas fa-sitemap le-icon"></i><div><div class="ch-title">البنية أهم من الكود</div><div class="ch-detail">تصميم النظام أولاً يوفر ساعات من إعادة الكتابة لاحقاً</div></div></div>
+      <div class="learning-item fragment fade-left" data-fragment-index="3"><i class="fas fa-bug le-icon"></i><div><div class="ch-title">Debugging منهجي ومنظم</div><div class="ch-detail">console.log في كل خطوة + DevTools = حل أسرع بكثير</div></div></div>
+    </div>
+  </div>
+  <div class="conclusion fragment zoom-in" data-fragment-index="4">
+    <div class="conclusion-icon">💡</div>
+    <div class="conclusion-text">الأدوات البسيطة ليست <strong>محدودة</strong> — هي في الحقيقة <strong>أقوى</strong> حين تُتقن استخدامها. هذا المشروع أثبت أن <strong>HTML + CSS + JS</strong> كافٍ لبناء نظام احترافي متكامل.</div>
+  </div>
+</div>
+</section>
+
+<!-- ═══════════════ SLIDE 15 — Zoom final, dramatic fragments ═══════════════ -->
+<section data-transition="zoom" data-transition-speed="slow">
+<div class="slide-container s15">
+  <div class="bg-grid"></div>
+  <div class="spin-ring" style="transform:translate(-50%,-50%);"></div>
+  <div class="star" style="left:5%;width:3px;height:3px;background:#a78bfa;animation-duration:7s;animation-delay:0s;"></div>
+  <div class="star" style="left:15%;width:2px;height:2px;background:#4facfe;animation-duration:9s;animation-delay:1s;"></div>
+  <div class="star" style="left:30%;width:4px;height:4px;background:#fbbf24;animation-duration:6s;animation-delay:2s;"></div>
+  <div class="star" style="left:50%;width:3px;height:3px;background:#34d399;animation-duration:11s;animation-delay:0.5s;"></div>
+  <div class="star" style="left:65%;width:2px;height:2px;background:#f472b6;animation-duration:8s;animation-delay:1.5s;"></div>
+  <div class="star" style="left:80%;width:4px;height:4px;background:#a78bfa;animation-duration:5s;animation-delay:3s;"></div>
+  <div class="star" style="left:92%;width:3px;height:3px;background:#60a5fa;animation-duration:10s;animation-delay:0.8s;"></div>
+  <div class="content">
+    <div class="trophy-circle fragment zoom-in">🏆</div>
+    <h1 class="main-title fragment fade-up"  data-fragment-index="1" data-fragment-index="1">شكراً!</h1>
+    <p class="sub-text fragment fade-up" data-fragment-index="2">
+      Power View — نظام عروض تقديمية مبني بالكامل<br/>
+      بـ <strong style="color:#f97316">HTML</strong> و <strong style="color:#a78bfa">CSS</strong> و <strong style="color:#fbbf24">JavaScript</strong> خالص
+    </p>
+    <div class="stats-row fragment fade-up" data-fragment-index="3">
+      <div class="stat-box"><div class="stat-val">15</div><div class="stat-lbl">شريحة</div></div>
+      <div class="stat-box"><div class="stat-val">4</div><div class="stat-lbl">ملفات رئيسية</div></div>
+      <div class="stat-box"><div class="stat-val">∞</div><div class="stat-lbl">تخصيص</div></div>
+      <div class="stat-box"><div class="stat-val">0</div><div class="stat-lbl">Frameworks</div></div>
+    </div>
+    <div class="credit fragment fade-up" data-fragment-index="4">
+      <div class="credit-badge"><i class="fas fa-user-graduate"></i> مشروع تخرج</div>
+      <div class="credit-badge"><i class="fas fa-code"></i> HTML · CSS · JS</div>
+      <div class="credit-badge"><i class="fas fa-star"></i> Power View v2.0</div>
+    </div>
+    <div class="credit fragment zoom-in" data-fragment-index="5">
+      <div class="credit-badge" style="font-size:1rem;padding:10px 24px;border-color:rgba(167,139,250,0.4);color:#a78bfa">
+        <i class="fas fa-question-circle"></i> هل لديكم أسئلة؟
+      </div>
+    </div>
+  </div>
+  <div class="built-bar fragment fade-up" data-fragment-index="5">
+    <span>Built with</span><i class="fas fa-heart"></i><span>using Power View Ammar chacal</span>
+  </div>
+</div>
+<aside class="notes">الشريحة الأخيرة — ادعُ الجمهور للأسئلة. مبروك!</aside>
+</section>
+
+</div><!-- /slides -->
+</div><!-- /reveal -->
+
+<script src="dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    // ── Navigation ──────────────────────────────
+    hash: true,
+    history: true,
+    loop: false,
+    rtl: false,                // RTL Arabic navigation
+
+    // ── Layout ──────────────────────────────────
+    width: "100%",
+    height: "100%",
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 3,
+    center: true,
+
+    // ── Controls & UI ───────────────────────────
+    controls: true,
+    controlsTutorial: true,
+    controlsLayout: 'bottom-right',
+    progress: true,           // bottom progress bar
+    slideNumber: 'c/t',       // current / total slide counter
+    showSlideNumber: 'all',
+
+    // ── Transitions ─────────────────────────────
+    transition: 'slide',            // default (each slide overrides with data-transition)
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+
+    // ── Fragments ───────────────────────────────
+    fragments: true,
+    fragmentInURL: true,      // track fragment state in URL hash
+
+    // ── Keyboard ────────────────────────────────
+    keyboard: true,
+    // Custom keyboard shortcuts
+    keyboardCondition: null,
+
+    // ── Touch & Mouse ────────────────────────────
+    touch: true,
+    mouseWheel: true,        // disable mousewheel to avoid accidental skips
+
+    // ── Speaker Notes ────────────────────────────
+    // Press S to open speaker view
+    // (requires reveal-notes plugin if you have it)
+
+    // ── Overview Mode ────────────────────────────
+    // Press O or Escape for bird's-eye overview of all slides
+
+    // ── Auto-slide (disabled by default) ─────────
+    autoSlide: 1000,             // 0 = disabled. Set e.g. 5000 for 5s auto-advance
+    autoSlideStoppable: true,
+
+    // ── PDF Export ───────────────────────────────
+    // Add ?print-pdf to URL to export, then Ctrl+P
+    pdfMaxPagesPerSlide: 1,
+    pdfSeparateFragments: false,
+
+    // ── Plugins (if you have them installed) ─────
+    plugins: []
+    // With plugins you can add:
+    // RevealHighlight, RevealNotes, RevealSearch, RevealZoom, RevealMath
+  });
+
+
+</script>
+</body>
+</html>

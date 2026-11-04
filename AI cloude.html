@@ -1,0 +1,3550 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Artificial Intelligence — Power View</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Tajawal:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="dist/reset.css" rel="stylesheet"/>
+<link href="dist/reveal.css" rel="stylesheet"/>
+<link href="dist/theme/black.css" rel="stylesheet"/>
+<link href="libs/font-awesome/css/all.min.css" rel="stylesheet"/>
+<style>
+        /* ═══════════════════════════════════════════════════════════
+           DESIGN SYSTEM
+           ═══════════════════════════════════════════════════════════ */
+        :root {
+            --bg: #04060f;
+            --bg-2: #070c1a;
+            --text: #ecf4ff;
+            --muted: #9fb2d1;
+            --cyan: #22d3ee;
+            --sky: #38bdf8;
+            --violet: #8b5cf6;
+            --pink: #f472b6;
+            --gold: #fbbf24;
+            --lime: #a3e635;
+            --red: #fb7185;
+            --line: rgba(140, 190, 255, 0.17);
+            --line-strong: rgba(140, 190, 255, 0.30);
+            --glass: rgba(9, 16, 32, 0.62);
+            --glass-2: rgba(15, 25, 48, 0.55);
+            --shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+            --fs: clamp(25px, 1.55vw, 31px);
+            --radius: 24px;
+            --font-ar: 'Tajawal', 'Segoe UI', Tahoma, sans-serif;
+            --font-en: 'Space Grotesk', 'Tajawal', sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            height: 100%;
+            background: var(--bg);
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            color: var(--text);
+            font-family: var(--font-ar);
+            background:
+                radial-gradient(circle at 18% 15%, rgba(34, 211, 238, 0.10), transparent 34%),
+                radial-gradient(circle at 82% 22%, rgba(139, 92, 246, 0.14), transparent 38%),
+                radial-gradient(circle at 55% 92%, rgba(244, 114, 182, 0.10), transparent 38%),
+                var(--bg);
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: -22%;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 25% 25%, rgba(34, 211, 238, 0.16), transparent 30%),
+                radial-gradient(circle at 70% 30%, rgba(139, 92, 246, 0.18), transparent 34%),
+                radial-gradient(circle at 55% 80%, rgba(244, 114, 182, 0.12), transparent 34%);
+            filter: blur(48px);
+            animation: aurora 24s ease-in-out infinite alternate;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           REVEAL OVERRIDES
+           ═══════════════════════════════════════════════════════════ */
+        .reveal-viewport {
+            background: transparent !important;
+        }
+
+        .reveal {
+            font-family: var(--font-ar);
+            font-size: var(--fs);
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        .reveal .slides {
+            background: transparent;
+            text-align: right;
+        }
+
+        .reveal .slides section {
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            overflow: hidden;
+            background: transparent;
+            line-height: 1.65;
+        }
+
+        /* Let Reveal.js control slide positioning and hide inactive slides. */
+        .reveal .slides section.slide {
+            align-items: center;
+            justify-content: center;
+            padding: clamp(26px, 4.4vh, 54px) clamp(26px, 4.6vw, 78px) !important;
+            isolation: isolate;
+        }
+
+        /* Apply the flex layout only to the currently active slide. */
+        .reveal .slides section.slide.present {
+            display: flex !important;
+        }
+
+        .reveal .slides section.slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(180, 215, 255, 0.048) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(180, 215, 255, 0.048) 1px, transparent 1px);
+            background-size: clamp(48px, 4.2vw, 80px) clamp(48px, 4.2vw, 80px);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 44%, #000 18%, transparent 78%);
+            mask-image: radial-gradient(ellipse at 50% 44%, #000 18%, transparent 78%);
+            opacity: 0.8;
+        }
+
+        .reveal .slides section.slide::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse at 50% 118%, rgba(34, 211, 238, 0.10), transparent 56%),
+                radial-gradient(ellipse at 102% -2%, rgba(139, 92, 246, 0.12), transparent 50%);
+        }
+
+        .reveal .slides section > .inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1560px;
+            margin: 0 auto;
+        }
+
+        .slide {
+            background:
+                radial-gradient(80% 65% at 100% 0%, rgba(34, 211, 238, 0.13), transparent 60%),
+                radial-gradient(75% 75% at 0% 100%, rgba(139, 92, 246, 0.15), transparent 60%),
+                linear-gradient(125deg, rgba(4, 6, 15, 0.93) 0%, rgba(5, 9, 20, 0.86) 48%, rgba(8, 12, 26, 0.92) 100%);
+        }
+
+        .slide.bg-pink {
+            background:
+                radial-gradient(80% 65% at 100% 0%, rgba(244, 114, 182, 0.15), transparent 60%),
+                radial-gradient(75% 75% at 0% 100%, rgba(139, 92, 246, 0.16), transparent 60%),
+                linear-gradient(125deg, rgba(4, 6, 15, 0.93), rgba(12, 7, 20, 0.9));
+        }
+
+        .slide.bg-gold {
+            background:
+                radial-gradient(80% 65% at 100% 0%, rgba(251, 191, 36, 0.13), transparent 60%),
+                radial-gradient(75% 75% at 0% 100%, rgba(244, 114, 182, 0.12), transparent 60%),
+                linear-gradient(125deg, rgba(4, 6, 15, 0.94), rgba(13, 9, 12, 0.91));
+        }
+
+        .slide.bg-mint {
+            background:
+                radial-gradient(80% 65% at 100% 0%, rgba(163, 230, 53, 0.12), transparent 60%),
+                radial-gradient(75% 75% at 0% 100%, rgba(34, 211, 238, 0.14), transparent 60%),
+                linear-gradient(125deg, rgba(4, 6, 15, 0.94), rgba(7, 13, 15, 0.91));
+        }
+
+        .slide.bg-war {
+            background:
+                radial-gradient(80% 65% at 100% 0%, rgba(251, 113, 133, 0.18), transparent 60%),
+                radial-gradient(75% 75% at 0% 100%, rgba(120, 53, 15, 0.18), transparent 60%),
+                linear-gradient(125deg, rgba(6, 4, 10, 0.95), rgba(15, 6, 12, 0.92));
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           TYPOGRAPHY
+           ═══════════════════════════════════════════════════════════ */
+        .reveal h1,
+        .reveal h2,
+        .reveal h3,
+        .reveal h4 {
+            margin: 0;
+            color: #fff;
+            font-family: var(--font-ar);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            text-transform: none;
+            text-shadow: 0 10px 46px rgba(0, 0, 0, 0.35);
+        }
+
+        .reveal p {
+            margin: 0;
+            font-size: 1em;
+            line-height: 1.72;
+            color: var(--text);
+            font-weight: 400;
+        }
+
+        .reveal strong {
+            color: #fff;
+            font-weight: 800;
+        }
+
+        .reveal em {
+            color: var(--cyan);
+            font-style: normal;
+        }
+
+        .reveal a {
+            color: var(--cyan);
+        }
+
+        .display {
+            font-size: clamp(3.2rem, 6.2vw, 6.8rem);
+            line-height: 1.02;
+        }
+
+        .display-sm {
+            font-size: clamp(2.2rem, 3.4vw, 3.4rem);
+            line-height: 1.08;
+        }
+
+        .grad-text {
+            background: linear-gradient(100deg, #fff 8%, #a5f3fc 32%, #c4b5fd 58%, #fbcfe8 82%, #fff 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 9s linear infinite;
+        }
+
+        .muted { color: var(--muted); }
+
+        .ltr {
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           COMPONENTS
+           ═══════════════════════════════════════════════════════════ */
+        .glass {
+            background:
+                linear-gradient(155deg, rgba(18, 30, 56, 0.72), rgba(7, 13, 27, 0.52));
+            border: 1px solid var(--line);
+            border-radius: var(--radius);
+            box-shadow:
+                0 24px 64px rgba(0, 0, 0, 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.055);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            color: var(--cyan);
+            font-size: 0.96em;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+        }
+
+        .eyebrow .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 16px var(--cyan);
+            flex: none;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 0.95em;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .section-tag::before {
+            content: "";
+            width: 28px;
+            height: 2px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--cyan), rgba(34, 211, 238, 0));
+            flex: none;
+        }
+
+        .q {
+            color: var(--cyan);
+            font-family: var(--font-en);
+            font-weight: 500;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           HERO
+           ═══════════════════════════════════════════════════════════ */
+        .hero {
+            background:
+                radial-gradient(70% 80% at 78% 46%, rgba(34, 211, 238, 0.06), transparent 60%),
+                linear-gradient(270deg, rgba(4, 6, 15, 0.22) 0%, rgba(4, 6, 15, 0.55) 42%, rgba(4, 6, 15, 0.94) 78%),
+                linear-gradient(180deg, rgba(4, 6, 15, 0.28), rgba(4, 6, 15, 0.72));
+        }
+
+        .hero .inner {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            align-items: center;
+            gap: clamp(24px, 3.6vw, 64px);
+        }
+
+        .hero-copy {
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: clamp(14px, 2.4vh, 28px);
+            padding: 8px 16px;
+            border: 1px solid rgba(34, 211, 238, 0.30);
+            border-radius: 999px;
+            background: rgba(9, 20, 38, 0.62);
+            color: #d9f8ff;
+            font-family: var(--font-en);
+            font-size: 0.92em;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.12);
+        }
+
+        .hero-kicker .spark {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.12), 0 0 20px var(--cyan);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-family: var(--font-en);
+            font-size: clamp(4.1rem, 8.1vw, 8.6rem);
+            line-height: 0.88;
+            letter-spacing: -0.055em;
+            text-align: left;
+            direction: ltr;
+            background: linear-gradient(100deg, #fff 8%, #a5f3fc 30%, #c4b5fd 57%, #fbcfe8 80%, #fff 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 42px rgba(56, 189, 248, 0.18));
+            animation: shine 9s linear infinite;
+        }
+
+        .hero-rule {
+            width: min(320px, 42vw);
+            height: 3px;
+            margin: clamp(22px, 3.4vh, 38px) 0 18px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, transparent);
+            box-shadow: 0 0 26px rgba(34, 211, 238, 0.35);
+        }
+
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            direction: ltr;
+        }
+
+        .hero-meta .chip {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 54px;
+            height: 40px;
+            padding: 0 14px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: rgba(10, 19, 36, 0.62);
+            color: #dff8ff;
+            font-family: var(--font-en);
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+        }
+
+        .hero-art {
+            position: relative;
+            width: 100%;
+            height: min(64vh, 620px);
+            min-height: 380px;
+        }
+
+        .hero-frame {
+            position: absolute;
+            inset: 4% 6% 4% 2%;
+            border-radius: 32px;
+            transform: rotate(-1.4deg);
+        }
+
+        .hero-frame video {
+            filter: saturate(0.82) contrast(1.06) brightness(0.84);
+        }
+
+        .hero-frame .frame-shade {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                linear-gradient(180deg, rgba(4, 7, 16, 0.05) 0%, rgba(4, 7, 16, 0.07) 55%, rgba(4, 7, 16, 0.78) 100%),
+                radial-gradient(circle at 70% 30%, rgba(34, 211, 238, 0.16), transparent 52%);
+            pointer-events: none;
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px dashed rgba(125, 211, 252, 0.24);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .orbit-1 {
+            width: 92%;
+            height: 92%;
+            top: 2%;
+            left: 3%;
+            animation: spin 28s linear infinite;
+        }
+
+        .orbit-2 {
+            width: 108%;
+            height: 108%;
+            top: -6%;
+            left: -5%;
+            border-color: rgba(167, 139, 250, 0.18);
+            animation: spin 42s linear infinite reverse;
+        }
+
+        .orbit .satellite {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 16px var(--cyan);
+        }
+
+        .orbit-2 .satellite {
+            background: var(--violet);
+            box-shadow: 0 0 18px var(--violet);
+        }
+
+        .hero-float {
+            position: absolute;
+            z-index: 4;
+            display: grid;
+            place-items: center;
+            width: 74px;
+            height: 74px;
+            border-radius: 22px;
+            color: var(--cyan);
+            font-size: 30px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-float.f1 {
+            top: 7%;
+            left: -2%;
+            color: var(--violet);
+            animation-delay: -1.4s;
+        }
+
+        .hero-float.f2 {
+            bottom: 10%;
+            right: -3%;
+            color: var(--pink);
+            animation-delay: -3.1s;
+        }
+
+        .hero-float.f3 {
+            top: 48%;
+            right: -7%;
+            width: 58px;
+            height: 58px;
+            border-radius: 18px;
+            font-size: 23px;
+            color: var(--gold);
+            animation-delay: -2.2s;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           DIVIDERS
+           ═══════════════════════════════════════════════════════════ */
+        .divider .inner {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            min-height: 100%;
+            padding-bottom: 2vh;
+        }
+
+        .divider-copy {
+            max-width: 1080px;
+        }
+
+        .section-number {
+            margin-bottom: -0.06em;
+            color: transparent;
+            font-family: var(--font-en);
+            font-size: clamp(5rem, 11.4vw, 11.5rem);
+            font-weight: 700;
+            line-height: 0.78;
+            letter-spacing: -0.06em;
+            -webkit-text-stroke: 1.5px rgba(125, 211, 252, 0.34);
+            text-shadow: 0 0 70px rgba(34, 211, 238, 0.10);
+            opacity: 0.92;
+        }
+
+        .section-number.two {
+            font-size: clamp(4.4rem, 9.6vw, 9.6rem);
+        }
+
+        .divider h2 {
+            max-width: 13ch;
+            font-size: clamp(2.9rem, 5.2vw, 5.8rem);
+            line-height: 1.08;
+        }
+
+        .divider h2 .q {
+            display: inline-block;
+            margin-inline-end: 0.02em;
+            font-size: 0.9em;
+            color: rgba(34, 211, 238, 0.85);
+            transform: translateY(-0.12em);
+        }
+
+        .divider-rule {
+            width: min(280px, 32vw);
+            height: 4px;
+            margin-top: clamp(22px, 3.4vh, 38px);
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, transparent);
+            box-shadow: 0 0 30px rgba(34, 211, 238, 0.32);
+        }
+
+        .divider::after {
+            background:
+                linear-gradient(270deg, rgba(4, 6, 15, 0.94) 0%, rgba(4, 6, 15, 0.67) 36%, rgba(4, 6, 15, 0.16) 68%, transparent 100%),
+                radial-gradient(ellipse at 50% 120%, rgba(34, 211, 238, 0.10), transparent 58%);
+        }
+
+        .divider .corner-icon {
+            position: absolute;
+            left: clamp(26px, 5vw, 84px);
+            top: clamp(26px, 5vh, 64px);
+            z-index: 2;
+            color: rgba(125, 211, 252, 0.55);
+            font-size: clamp(30px, 3vw, 46px);
+            filter: drop-shadow(0 0 26px rgba(34, 211, 238, 0.28));
+            animation: float 7s ease-in-out infinite;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           CONTENT LAYOUTS
+           ═══════════════════════════════════════════════════════════ */
+        .split {
+            display: grid;
+            grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+            align-items: center;
+            gap: clamp(24px, 3.2vw, 58px);
+        }
+
+        .split.wide-copy {
+            grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
+        }
+
+        .split.reverse {
+            grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+        }
+
+        .copy {
+            min-width: 0;
+        }
+
+        .copy h2 {
+            margin-bottom: 14px;
+            font-size: clamp(2rem, 3.2vw, 3.3rem);
+            line-height: 1.1;
+        }
+
+        .lead {
+            color: #f6faff;
+            font-weight: 500;
+        }
+
+        .para {
+            position: relative;
+            margin: 0 0 16px;
+            padding-inline-start: 25px;
+            color: var(--text);
+        }
+
+        .para:last-child { margin-bottom: 0; }
+
+        .para::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: 0;
+            top: 0.76em;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--cyan), var(--violet));
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.62);
+        }
+
+        .para.quote {
+            padding: 20px 26px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: linear-gradient(145deg, rgba(15, 26, 48, 0.74), rgba(7, 13, 27, 0.48));
+        }
+
+        .para.quote::before {
+            top: 26px;
+            width: 4px;
+            height: calc(100% - 52px);
+            border-radius: 99px;
+            background: linear-gradient(180deg, var(--cyan), var(--violet));
+        }
+
+        .para.alert {
+            padding: 18px 22px;
+            border: 1px solid rgba(251, 113, 133, 0.28);
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(60, 15, 28, 0.34), rgba(12, 8, 18, 0.42));
+        }
+
+        .para.alert::before {
+            background: var(--red);
+            box-shadow: 0 0 16px rgba(251, 113, 133, 0.7);
+        }
+
+        .text-card {
+            padding: 20px 24px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: linear-gradient(150deg, rgba(15, 26, 48, 0.66), rgba(7, 13, 27, 0.42));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        }
+
+        .text-card + .text-card { margin-top: 12px; }
+
+        /* ═══════════════════════════════════════════════════════════
+           MEDIA
+           ═══════════════════════════════════════════════════════════ */
+        .visual {
+            position: relative;
+            min-width: 0;
+        }
+
+        .media-frame {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(160, 215, 255, 0.22);
+            border-radius: 28px;
+            background: #080e1b;
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.52),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            isolation: isolate;
+        }
+
+        .media-frame.wide { aspect-ratio: 16 / 10; }
+        .media-frame.tall { aspect-ratio: 3 / 4; }
+        .media-frame.square { aspect-ratio: 1 / 1; }
+
+        .media-frame img,
+        .media-frame video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-frame img.kenburns {
+            animation: kenburns 22s ease-in-out infinite alternate;
+        }
+
+        .media-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, transparent 52%, rgba(3, 6, 14, 0.62) 100%),
+                radial-gradient(circle at 24% 18%, rgba(34, 211, 238, 0.10), transparent 44%);
+        }
+
+        .media-frame .scanline {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            opacity: 0.18;
+            background: repeating-linear-gradient(180deg, transparent 0 3px, rgba(140, 220, 255, 0.16) 3px 4px);
+            mix-blend-mode: screen;
+        }
+
+        .media-frame .media-pulse {
+            position: absolute;
+            z-index: 4;
+            inset-inline-start: 18px;
+            bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .media-frame .media-pulse span {
+            display: block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.12), 0 0 20px var(--cyan);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .media-caption {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 0.92em;
+        }
+
+        .media-caption i { color: var(--cyan); }
+
+        .media-badge {
+            position: absolute;
+            z-index: 4;
+            top: 16px;
+            inset-inline-start: 16px;
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border: 1px solid rgba(160, 215, 255, 0.22);
+            border-radius: 14px;
+            background: rgba(4, 9, 18, 0.68);
+            color: var(--cyan);
+            font-size: 20px;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           TIMELINE
+           ═══════════════════════════════════════════════════════════ */
+        .timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding-inline-start: 26px;
+            margin-top: 14px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: 7px;
+            top: 10px;
+            bottom: 10px;
+            width: 2px;
+            border-radius: 99px;
+            background: linear-gradient(180deg, var(--cyan), rgba(139, 92, 246, 0.22));
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.20);
+        }
+
+        .t-item {
+            position: relative;
+            padding: 10px 16px 10px 14px;
+            border: 1px solid rgba(140, 190, 255, 0.12);
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(15, 25, 48, 0.62), rgba(8, 14, 28, 0.28));
+            font-size: 0.98em;
+            line-height: 1.55;
+        }
+
+        .t-item::before {
+            content: "";
+            position: absolute;
+            inset-inline-start: -25px;
+            top: 18px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow:
+                0 0 0 4px rgba(34, 211, 238, 0.12),
+                0 0 18px rgba(34, 211, 238, 0.72);
+        }
+
+        .t-item strong {
+            color: var(--cyan);
+            font-weight: 800;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           TECH CARDS / APPLICATIONS
+           ═══════════════════════════════════════════════════════════ */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .tech-card {
+            position: relative;
+            overflow: hidden;
+            padding: 16px 16px 15px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: linear-gradient(150deg, rgba(17, 29, 54, 0.72), rgba(7, 13, 27, 0.42));
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .tech-card::before {
+            content: "";
+            position: absolute;
+            inset-inline: 0;
+            top: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--cyan), var(--violet), transparent);
+            opacity: 0.6;
+        }
+
+        .tech-card .icon {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(139, 92, 246, 0.16));
+            color: var(--cyan);
+            font-size: 18px;
+        }
+
+        .tech-card strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #fff;
+            font-size: 0.95em;
+        }
+
+        .tech-card p {
+            color: var(--muted);
+            font-size: 0.91em;
+            line-height: 1.55;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .app-card {
+            position: relative;
+            overflow: hidden;
+            padding: 17px 18px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: linear-gradient(150deg, rgba(17, 29, 54, 0.72), rgba(7, 13, 27, 0.42));
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .app-card::after {
+            content: "";
+            position: absolute;
+            inset-inline-end: -32px;
+            top: -32px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.14), transparent 68%);
+            pointer-events: none;
+        }
+
+        .app-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .app-thumb {
+            width: 48px;
+            height: 48px;
+            flex: none;
+            border: 1px solid rgba(160, 215, 255, 0.22);
+            border-radius: 14px;
+            object-fit: cover;
+            filter: saturate(0.9);
+        }
+
+        .app-card strong {
+            display: block;
+            color: #fff;
+            font-size: 0.98em;
+            line-height: 1.2;
+        }
+
+        .app-card p {
+            color: var(--muted);
+            font-size: 0.92em;
+            line-height: 1.5;
+        }
+
+        .closing-bar {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-top: 15px;
+            padding: 13px 20px;
+            border: 1px solid rgba(34, 211, 238, 0.22);
+            border-radius: 16px;
+            background: linear-gradient(90deg, rgba(34, 211, 238, 0.09), rgba(139, 92, 246, 0.08));
+            color: #dff6ff;
+            font-size: 0.94em;
+            line-height: 1.55;
+        }
+
+        .closing-bar i {
+            margin-top: 0.28em;
+            color: var(--cyan);
+            flex: none;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           RISK CARDS
+           ═══════════════════════════════════════════════════════════ */
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .risk-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
+            border: 1px solid rgba(251, 113, 133, 0.20);
+            border-radius: 17px;
+            background: linear-gradient(145deg, rgba(50, 15, 28, 0.36), rgba(8, 10, 20, 0.42));
+            font-size: 0.96em;
+            line-height: 1.5;
+        }
+
+        .risk-card i {
+            margin-top: 0.18em;
+            color: var(--red);
+            font-size: 1.05em;
+            flex: none;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           QUOTES
+           ═══════════════════════════════════════════════════════════ */
+        .quote-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+            align-items: center;
+            gap: clamp(24px, 3.4vw, 60px);
+        }
+
+        .quote-mark {
+            display: block;
+            margin-bottom: 6px;
+            color: rgba(34, 211, 238, 0.85);
+            font-family: var(--font-en);
+            font-size: clamp(4rem, 7vw, 7rem);
+            line-height: 0.7;
+            text-shadow: 0 0 44px rgba(34, 211, 238, 0.26);
+        }
+
+        .quote-text {
+            font-size: clamp(1.35rem, 2.1vw, 2.15rem);
+            line-height: 1.68;
+            color: #f4faff;
+            font-weight: 500;
+        }
+
+        .quote-text strong {
+            background: linear-gradient(100deg, #fff, #a5f3fc 45%, #c4b5fd 78%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           MODEL ATLAS
+           ═══════════════════════════════════════════════════════════ */
+        .logo-wall {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+            max-width: 760px;
+        }
+
+        .logo-tile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: rgba(9, 16, 32, 0.62);
+            color: #eaf7ff;
+            font-family: var(--font-en);
+            font-size: 0.9em;
+            font-weight: 600;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .logo-tile img,
+        .logo-tile i {
+            width: 26px;
+            height: 26px;
+            font-size: 24px;
+            object-fit: contain;
+            color: #fff;
+            flex: none;
+        }
+
+        .logo-tile .letter {
+            display: grid;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--violet), var(--pink));
+            color: #fff;
+            font-family: var(--font-en);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .models-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 16px;
+        }
+
+        .models-head h2 {
+            font-size: clamp(1.7rem, 2.9vw, 3.1rem);
+            line-height: 1.12;
+        }
+
+        .models-head .eyebrow {
+            margin-bottom: 6px;
+        }
+
+        .models-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .model-cat {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            background: linear-gradient(155deg, rgba(17, 29, 54, 0.74), rgba(7, 13, 27, 0.48));
+            box-shadow: 0 24px 62px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .cat-banner {
+            position: relative;
+            height: 92px;
+            overflow: hidden;
+            background: #08101f;
+        }
+
+        .cat-banner img,
+        .cat-banner video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.55;
+            filter: saturate(0.9) contrast(1.05);
+        }
+
+        .cat-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(5, 9, 18, 0.06), rgba(5, 9, 18, 0.72)),
+                linear-gradient(90deg, rgba(34, 211, 238, 0.12), transparent 52%);
+        }
+
+        .cat-logo {
+            position: absolute;
+            z-index: 3;
+            inset-inline-start: 18px;
+            bottom: -22px;
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border: 1px solid rgba(160, 215, 255, 0.25);
+            border-radius: 16px;
+            background: rgba(6, 12, 24, 0.86);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+            color: var(--cyan);
+            font-size: 24px;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+        }
+
+        .cat-logo img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+        }
+
+        .cat-logo .letter {
+            display: grid;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--violet), var(--pink));
+            color: #fff;
+            font-family: var(--font-en);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .cat-body {
+            padding: 30px 18px 16px;
+        }
+
+        .cat-head {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 11px;
+            color: #fff;
+            font-size: 1.02em;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .cat-head i {
+            color: var(--cyan);
+            font-size: 0.92em;
+            flex: none;
+        }
+
+        .model-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .model {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            max-width: 100%;
+            padding: 6px 10px;
+            border: 1px solid rgba(140, 190, 255, 0.15);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.048);
+            color: #eaf6ff;
+            font-size: 0.94em;
+            font-weight: 500;
+            line-height: 1.25;
+            white-space: nowrap;
+        }
+
+        .model img {
+            width: 21px;
+            height: 21px;
+            object-fit: contain;
+            flex: none;
+        }
+
+        .model i {
+            color: #fff;
+            font-size: 19px;
+            flex: none;
+        }
+
+        .model .letter {
+            display: grid;
+            place-items: center;
+            width: 21px;
+            height: 21px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, var(--violet), var(--pink));
+            color: #fff;
+            font-family: var(--font-en);
+            font-size: 11px;
+            font-weight: 700;
+            flex: none;
+        }
+
+        .model-cat.visible .model {
+            animation: chipIn 0.48s both;
+        }
+
+        .model-cat.visible .model:nth-child(1) { animation-delay: 0.04s; }
+        .model-cat.visible .model:nth-child(2) { animation-delay: 0.08s; }
+        .model-cat.visible .model:nth-child(3) { animation-delay: 0.12s; }
+        .model-cat.visible .model:nth-child(4) { animation-delay: 0.16s; }
+        .model-cat.visible .model:nth-child(5) { animation-delay: 0.20s; }
+        .model-cat.visible .model:nth-child(6) { animation-delay: 0.24s; }
+        .model-cat.visible .model:nth-child(7) { animation-delay: 0.28s; }
+        .model-cat.visible .model:nth-child(8) { animation-delay: 0.32s; }
+
+        /* ═══════════════════════════════════════════════════════════
+           LOGO CLOUD (GLOBAL RACE)
+           ═══════════════════════════════════════════════════════════ */
+        .logo-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .logo-cloud .model {
+            font-size: 0.88em;
+            padding: 6px 10px;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           END SLIDE
+           ═══════════════════════════════════════════════════════════ */
+        .end-slide .inner {
+            display: grid;
+            place-items: center;
+            height: 100%;
+        }
+
+        .end-orb {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: min(58vh, 520px);
+            height: min(58vh, 520px);
+            border: 1px solid rgba(34, 211, 238, 0.24);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 18px rgba(34, 211, 238, 0.025),
+                0 0 0 46px rgba(139, 92, 246, 0.025),
+                0 0 120px rgba(34, 211, 238, 0.16);
+        }
+
+        .end-orb::before,
+        .end-orb::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            border: 1px dashed rgba(125, 211, 252, 0.25);
+        }
+
+        .end-orb::before {
+            inset: -28px;
+            animation: spin 36s linear infinite;
+        }
+
+        .end-orb::after {
+            inset: 26px;
+            border-color: rgba(167, 139, 250, 0.20);
+            animation: spin 24s linear infinite reverse;
+        }
+
+        .end-orb img {
+            width: 72%;
+            height: 72%;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: saturate(0.8) contrast(1.05);
+        }
+
+        .end-word {
+            position: absolute;
+            z-index: 5;
+            color: transparent;
+            font-family: var(--font-en);
+            font-size: clamp(6rem, 14vw, 14rem);
+            font-weight: 700;
+            letter-spacing: -0.08em;
+            -webkit-text-stroke: 1px rgba(125, 211, 252, 0.18);
+            pointer-events: none;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           FRAGMENTS & ANIMATIONS
+           ═══════════════════════════════════════════════════════════ */
+        /* Reveal.js fragments: hidden until the presenter reveals them. */
+        .reveal .fragment {
+            visibility: visible;
+            opacity: 0;
+            transform: translateY(26px) scale(0.986);
+            filter: blur(6px);
+            transition:
+                opacity 0.62s cubic-bezier(0.2, 0.7, 0.2, 1),
+                transform 0.62s cubic-bezier(0.2, 0.7, 0.2, 1),
+                filter 0.62s cubic-bezier(0.2, 0.7, 0.2, 1);
+            will-change: opacity, transform, filter;
+        }
+
+        .reveal .fragment.visible {
+            opacity: 1;
+            transform: none;
+            filter: none;
+        }
+
+        .reveal .fragment.zoom { transform: scale(0.92) translateY(14px); }
+        .reveal .fragment.zoom.visible { transform: scale(1); }
+        .reveal .fragment.from-left { transform: translateX(-46px) scale(0.98); }
+        .reveal .fragment.from-left.visible { transform: none; }
+        .reveal .fragment.from-right { transform: translateX(46px) scale(0.98); }
+        .reveal .fragment.from-right.visible { transform: none; }
+        .reveal .fragment.soft { filter: blur(2px); }
+        .reveal .fragment.soft.visible { filter: none; }
+
+        .card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(34, 211, 238, 0.38);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.38), 0 0 34px rgba(34, 211, 238, 0.08);
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           REVEAL UI
+           ═══════════════════════════════════════════════════════════ */
+        .reveal .progress {
+            height: 4px;
+            color: var(--cyan);
+            background: rgba(255, 255, 255, 0.055);
+        }
+
+        .reveal .progress span {
+            background: linear-gradient(90deg, var(--cyan), var(--violet) 55%, var(--pink));
+            box-shadow: 0 0 20px rgba(34, 211, 238, 0.55);
+        }
+
+        .reveal .controls {
+            color: rgba(125, 211, 252, 0.72);
+            bottom: 16px;
+            right: 16px;
+        }
+
+        .reveal .controls button:hover {
+            color: var(--cyan);
+        }
+
+        .reveal .slide-number {
+            left: 20px;
+            right: auto;
+            bottom: 16px;
+            padding: 5px 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(5, 10, 20, 0.62);
+            color: var(--muted);
+            font-family: var(--font-en);
+            font-size: 14px;
+            line-height: 1;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+        }
+
+        .reveal .slide-number a {
+            color: var(--cyan);
+            font-weight: 600;
+        }
+
+        .reveal .slides section.present .divider-rule {
+            animation: ruleGrow 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           KEYFRAMES
+           ═══════════════════════════════════════════════════════════ */
+        @keyframes aurora {
+            0% { transform: translate3d(-2%, -1%, 0) scale(1); }
+            50% { transform: translate3d(2%, 1.5%, 0) scale(1.06); }
+            100% { transform: translate3d(3%, -2%, 0) scale(1.03); }
+        }
+
+        @keyframes shine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.86); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes kenburns {
+            0% { transform: scale(1.02) translate(0, 0); }
+            100% { transform: scale(1.12) translate(-1.4%, -1.2%); }
+        }
+
+        @keyframes chipIn {
+            from { opacity: 0; transform: translateY(9px) scale(0.96); }
+            to { opacity: 1; transform: none; }
+        }
+
+        @keyframes ruleGrow {
+            from { width: 0; opacity: 0; }
+            to { width: min(280px, 32vw); opacity: 1; }
+        }
+
+        /* ═══════════════════════════════════════════════════════════
+           RESPONSIVE FALLBACK
+           ═══════════════════════════════════════════════════════════ */
+        @media (max-width: 900px) {
+            :root { --fs: 24px; }
+
+            .hero .inner,
+            .split,
+            .split.wide-copy,
+            .split.reverse,
+            .quote-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-art,
+            .visual,
+            .divider .corner-icon {
+                display: none;
+            }
+
+            .models-grid,
+            .risk-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .app-grid,
+            .tech-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .models-grid {
+                gap: 10px;
+            }
+
+            .cat-banner {
+                height: 64px;
+            }
+
+            .model {
+                font-size: 0.9em;
+            }
+        }
+    
+
+        /* EXTRA AMBIENT MOTION: subtle animated technology atmosphere */
+        .ai-ambient-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: .9;
+        }
+        .ai-ambient-layer .ambient-orb {
+            position: absolute;
+            width: clamp(180px, 28vw, 460px);
+            aspect-ratio: 1;
+            border-radius: 50%;
+            filter: blur(58px);
+            opacity: .17;
+            will-change: transform;
+            mix-blend-mode: screen;
+        }
+        .ai-ambient-layer .orb-cyan {
+            top: -14%; left: -8%;
+            background: radial-gradient(circle, #22d3ee 0%, rgba(34,211,238,.25) 38%, transparent 72%);
+            animation: ambientFloatA 22s ease-in-out infinite alternate;
+        }
+        .ai-ambient-layer .orb-violet {
+            right: -10%; top: 20%;
+            background: radial-gradient(circle, #8b5cf6 0%, rgba(139,92,246,.25) 38%, transparent 72%);
+            animation: ambientFloatB 27s ease-in-out infinite alternate;
+        }
+        .ai-ambient-layer .orb-pink {
+            bottom: -22%; left: 35%;
+            background: radial-gradient(circle, #f472b6 0%, rgba(244,114,182,.2) 38%, transparent 72%);
+            animation: ambientFloatC 25s ease-in-out infinite alternate;
+        }
+        .ai-ambient-layer .ambient-grid {
+            position: absolute; inset: -30%;
+            opacity: .15;
+            background-image: radial-gradient(circle, rgba(125,211,252,.72) 1px, transparent 1.5px);
+            background-size: 42px 42px;
+            mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+            animation: ambientGridMove 48s linear infinite;
+        }
+        .ai-ambient-layer .ambient-scan {
+            position: absolute; left: 0; right: 0; top: -18%; height: 18%;
+            background: linear-gradient(180deg, transparent, rgba(34,211,238,.035), rgba(139,92,246,.07), transparent);
+            animation: ambientScan 16s linear infinite;
+        }
+        @keyframes ambientFloatA { from { transform: translate3d(0,0,0) scale(.9); } to { transform: translate3d(18vw,16vh,0) scale(1.18); } }
+        @keyframes ambientFloatB { from { transform: translate3d(0,0,0) scale(1.05); } to { transform: translate3d(-17vw,22vh,0) scale(.86); } }
+        @keyframes ambientFloatC { from { transform: translate3d(-8vw,0,0) scale(.85); } to { transform: translate3d(12vw,-18vh,0) scale(1.16); } }
+        @keyframes ambientGridMove { from { transform: translate3d(0,0,0) rotate(0deg); } to { transform: translate3d(42px,42px,0) rotate(2deg); } }
+        @keyframes ambientScan { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: .8; } 88% { opacity: .65; } 100% { transform: translateY(700%); opacity: 0; } }
+        @keyframes imageEntrance { 0% { opacity: 0; transform: translateY(18px) scale(.94); filter: blur(10px) saturate(.7); } 65% { opacity: 1; filter: blur(0) saturate(1.15); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0) saturate(1); } }
+        @keyframes imageGlowPulse { 0%,100% { box-shadow: 0 0 0 rgba(34,211,238,0), 0 18px 60px rgba(0,0,0,.25); } 50% { box-shadow: 0 0 34px rgba(34,211,238,.18), 0 18px 60px rgba(0,0,0,.25); } }
+        .reveal .slides section.slide::before { animation: gridDrift 42s linear infinite; }
+        @keyframes gridDrift { from { background-position: 0 0, 0 0; } to { background-position: 80px 80px, 80px 80px; } }
+        .reveal .slides section.slide.present .visual.fragment.visible img,
+        .reveal .slides section.slide.present .visual.fragment.visible video,
+        .reveal .slides section.slide.present .end-orb.fragment.visible img {
+            animation: imageEntrance .8s cubic-bezier(.2,.8,.2,1) both, imageGlowPulse 5s ease-in-out .8s infinite;
+            transform-origin: center;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .ai-ambient-layer *, .reveal .slides section.slide::before,
+            .reveal .slides section.slide.present .visual.fragment.visible img,
+            .reveal .slides section.slide.present .visual.fragment.visible video,
+            .reveal .slides section.slide.present .end-orb.fragment.visible img { animation: none !important; }
+        }
+
+</style>
+<style id="enhance-css">
+/* ═══════════════════════════════════════════════════════════
+   ENHANCEMENT LAYER — particles · effects · scenes · authors
+   ═══════════════════════════════════════════════════════════ */
+#fx-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;animation:fxFade 1.1s ease both}
+@keyframes fxFade{from{opacity:0}to{opacity:1}}
+
+/* cursor light */
+.fx-cursor{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;z-index:9998;
+  background:radial-gradient(circle,rgba(34,211,238,.13),rgba(139,92,246,.07) 40%,transparent 68%);mix-blend-mode:screen;opacity:0;transition:opacity .4s;will-change:transform}
+.fx-cursor.on{opacity:1}
+@media (hover:none){.fx-cursor{display:none}}
+
+/* slide-change shockwave */
+.fx-wave{position:fixed;inset:0;z-index:9997;pointer-events:none;overflow:hidden}
+.fx-wave i{position:absolute;left:50%;top:50%;width:20vmin;height:20vmin;margin:-10vmin 0 0 -10vmin;border-radius:50%;
+  border:2px solid var(--wave,#22d3ee);box-shadow:0 0 60px var(--wave,#22d3ee),inset 0 0 60px var(--wave,#22d3ee);opacity:0}
+.fx-wave i.go{animation:fxWave .95s cubic-bezier(.15,.7,.2,1)}
+.fx-wave i.go.b{animation-delay:.12s}
+.fx-wave::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);transform:translateX(-100%);opacity:0}
+.fx-wave.go::after{animation:fxSweep .9s ease-out}
+@keyframes fxWave{0%{transform:scale(.2);opacity:.75}100%{transform:scale(7.5);opacity:0}}
+@keyframes fxSweep{0%{transform:translateX(-100%);opacity:1}100%{transform:translateX(100%);opacity:0}}
+
+/* headline glow + hero glitch */
+.reveal .slides section.present h1.fragment.visible,
+.reveal .slides section.present h2.fragment.visible{animation:fxHeadGlow 1.9s ease-out 1}
+@keyframes fxHeadGlow{0%{text-shadow:0 0 0 transparent}35%{text-shadow:0 0 34px rgba(34,211,238,.7),0 0 70px rgba(139,92,246,.35)}100%{text-shadow:0 0 0 transparent}}
+.reveal .slides section.present.hero h1.fragment.visible{animation:fxGlitch 1.5s steps(1) .15s 1,fxHeadGlow 2.4s ease-out 1}
+@keyframes fxGlitch{
+ 0%,100%{transform:none;text-shadow:none}
+ 8%{transform:translateX(5px) skewX(-4deg);text-shadow:4px 0 #22d3ee,-4px 0 #f472b6}
+ 16%{transform:translateX(-4px);text-shadow:-5px 0 #22d3ee,5px 0 #f472b6}
+ 24%{transform:none;text-shadow:none}
+ 52%{transform:translateX(3px) skewX(3deg);text-shadow:3px 0 #8b5cf6,-3px 0 #fbbf24}
+ 60%{transform:none;text-shadow:none}}
+
+/* sheen + hover lift */
+.fx-sheen{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 36%,rgba(255,255,255,.2) 50%,transparent 64%);transform:translateX(-130%);animation:fxSheen 7s ease-in-out infinite}
+@keyframes fxSheen{0%,62%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.logo-tile,.model{transition:translate .25s,box-shadow .25s,border-color .25s,background .25s}
+.logo-tile:hover,.model:hover{translate:0 -3px;border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.09);box-shadow:0 10px 28px rgba(34,211,238,.18)}
+.media-frame,.cat-banner{transform-style:preserve-3d;will-change:transform}
+
+/* progress + controls */
+.reveal .progress span{background:linear-gradient(90deg,#22d3ee,#8b5cf6,#f472b6)!important;box-shadow:0 0 14px rgba(34,211,238,.7)}
+.reveal .controls button{transition:transform .2s,filter .2s}
+.reveal .controls button:hover{transform:scale(1.18);filter:drop-shadow(0 0 8px #22d3ee)}
+
+/* meaning-driven floating icons */
+.fx-floaters{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.fx-floaters i{position:absolute;color:var(--fxc,#22d3ee);opacity:.13;font-size:var(--s,40px);filter:drop-shadow(0 0 16px var(--fxc,#22d3ee));
+  animation:fxDrift var(--d,14s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes fxDrift{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx,20px),var(--dy,-40px)) rotate(var(--r,12deg))}}
+
+/* brand icons */
+.brand-ico{width:21px;height:21px;object-fit:contain;flex:none}
+.logo-tile .brand-ico{width:26px;height:26px}
+.cat-logo .brand-ico{width:28px;height:28px}
+.brand-ico.fav{background:#fff;border-radius:6px;padding:2px}
+.logo-tile .brand-ico.fav{border-radius:8px}
+
+/* live scenes (vector "GIF" loops on section dividers) */
+.fx-scene{--w:clamp(190px,22vw,350px);position:absolute;left:clamp(26px,5vw,96px);top:17%;width:var(--w);aspect-ratio:1;z-index:2;pointer-events:none;
+  opacity:0;-webkit-mask-image:radial-gradient(circle,#000 62%,transparent 74%);mask-image:radial-gradient(circle,#000 62%,transparent 74%)}
+.reveal .slides section.present .fx-scene{animation:fxSceneIn 1.2s cubic-bezier(.2,.8,.2,1) .35s both}
+@keyframes fxSceneIn{from{opacity:0;transform:scale(.8) translateY(20px)}to{opacity:.95;transform:none}}
+.fx-scene svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 18px rgba(34,211,238,.25))}
+.fx-scene svg text{font-family:var(--font-en);font-weight:700;font-size:11px;fill:#ecf4ff;stroke:none}
+.sc-wire{stroke-width:1.3;stroke-opacity:.4;stroke-dasharray:4 6;animation:scFlow 1.6s linear infinite}
+@keyframes scFlow{to{stroke-dashoffset:-20}}
+.sc-node{transform-box:fill-box;transform-origin:center;animation:scPulse 2s ease-in-out infinite}
+@keyframes scPulse{0%,100%{transform:scale(.7);opacity:.6}50%{transform:scale(1.25);opacity:1}}
+.sc-spin{animation:scSpin 14s linear infinite}
+.sc-spin-r{animation:scSpin 10.2s linear infinite reverse}
+.sc-spin-s{animation:scSpin 7s linear infinite}
+@keyframes scSpin{to{transform:rotate(360deg)}}
+@keyframes scSpinR{to{transform:rotate(-360deg)}}
+.sc-ring{transform-box:fill-box;transform-origin:center;animation:scRing 3.6s ease-out infinite}
+@keyframes scRing{0%{transform:scale(.25);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.sc-bar{transform-box:fill-box;transform-origin:right center;animation:scBar 3.4s ease-in-out infinite alternate}
+@keyframes scBar{from{transform:scaleX(.2)}to{transform:scaleX(1)}}
+.sc-rise{transform-box:fill-box;transform-origin:center bottom;animation:scRise 2.8s ease-in-out infinite alternate}
+@keyframes scRise{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.sc-pop{transform-box:fill-box;transform-origin:center;opacity:0;animation:scPop 8s ease infinite}
+@keyframes scPop{0%{opacity:0;transform:scale(.2)}8%,86%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.2)}}
+.sc-draw{stroke-dasharray:190;animation:scDraw 8s ease infinite}
+@keyframes scDraw{0%{stroke-dashoffset:190;opacity:1}32%,86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.sc-blink{animation:scBlink 3s ease-in-out infinite}
+@keyframes scBlink{0%,100%{opacity:.1}12%{opacity:1}60%{opacity:.15}}
+.sc-beat{transform-box:fill-box;transform-origin:center;animation:scBeat 1.2s ease-in-out infinite}
+@keyframes scBeat{0%,100%{transform:scale(1)}20%{transform:scale(1.28)}40%{transform:scale(1)}60%{transform:scale(1.18)}}
+.sc-scan{animation:scScan 3s ease-in-out infinite alternate}
+@keyframes scScan{from{transform:translateY(-62px)}to{transform:translateY(62px)}}
+.sc-check{stroke-dasharray:100;animation:scCheck 3.6s ease infinite}
+@keyframes scCheck{0%,15%{stroke-dashoffset:100}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
+.sc-fall{animation:scFall 2.2s ease-in infinite}
+@keyframes scFall{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.sc-orbit{position:relative;width:100%;height:100%}
+.sc-orbit .core{position:absolute;inset:34%;border-radius:50%;display:grid;place-items:center;font-size:calc(var(--w)*.16);color:#fff;
+  background:radial-gradient(circle,rgba(34,211,238,.45),rgba(139,92,246,.25) 70%);box-shadow:0 0 40px rgba(34,211,238,.5);animation:scBeat 2.4s ease-in-out infinite}
+.sc-orbit .ring{position:absolute;inset:4%;border-radius:50%;border:1px dashed rgba(140,190,255,.35);animation:scSpin 26s linear infinite}
+.sc-orbit .pos{position:absolute;left:50%;top:50%;transform:rotate(var(--a)) translateX(calc(var(--w)*.46))}
+.sc-orbit .pos i{display:grid;place-items:center;width:calc(var(--w)*.17);height:calc(var(--w)*.17);margin:calc(var(--w)*-.085);border-radius:50%;
+  background:rgba(7,12,26,.85);border:1px solid rgba(160,215,255,.4);color:var(--c,#22d3ee);font-size:calc(var(--w)*.075);
+  rotate:calc(var(--a)*-1);animation:scSpinR 26s linear infinite;box-shadow:0 0 18px rgba(34,211,238,.25)}
+
+/* ═══ AUTHORS SLIDE ═══ */
+.authors-slide .inner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,38px);text-align:center;min-height:100%}
+.authors-head .eyebrow{justify-content:center}
+.authors-head h2{margin:.15em 0 0;font-size:clamp(34px,3.6vw,62px);font-weight:900}
+.authors-row{display:flex;justify-content:center;align-items:flex-start;gap:clamp(24px,5vw,92px);width:100%}
+.author-card{--d:clamp(130px,13.5vw,210px);width:clamp(190px,21vw,320px);display:flex;flex-direction:column;align-items:center;gap:10px}
+.author-card:nth-child(2){margin-top:clamp(-46px,-4vh,-18px)}
+.photo-ring{position:relative;width:var(--d);height:var(--d);padding:5px;border-radius:50%;animation:fxBob 6s ease-in-out infinite}
+.author-card:nth-child(2) .photo-ring{animation-delay:-2s}
+.author-card:nth-child(3) .photo-ring{animation-delay:-4s}
+@keyframes fxBob{50%{translate:0 -10px}}
+.photo-ring::before,.photo-ring::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#22d3ee,#8b5cf6,#f472b6,#fbbf24,#22d3ee);animation:scSpin 6s linear infinite}
+.photo-ring::after{filter:blur(22px);opacity:.55}
+.photo-wrap{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;overflow:hidden;cursor:pointer;background:radial-gradient(circle at 50% 35%,#13203f,#070c1a);outline:none}
+.photo-wrap:focus-visible{box-shadow:0 0 0 3px #fff}
+.photo-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.author-card.has-photo .photo-wrap img{display:block}
+.photo-wrap .ph{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--d)*.42);color:rgba(160,200,255,.35)}
+.author-card.has-photo .ph{display:none}
+.photo-wrap .add{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--d)*.2);color:#fff;background:rgba(4,8,20,.58);opacity:0;transition:opacity .25s}
+.photo-wrap:hover .add,.photo-wrap:focus-visible .add{opacity:1}
+.a-name{font-size:clamp(20px,1.55vw,30px);font-weight:800;line-height:1.3;min-width:6ch;outline:none;border-radius:8px;padding:0 .3em}
+.a-role{font-size:clamp(14px,1vw,19px);color:var(--muted);outline:none;border-radius:8px;padding:0 .3em}
+.a-name:empty::before,.a-role:empty::before{content:attr(data-ph);opacity:.4}
+.a-name:focus,.a-role:focus{background:rgba(34,211,238,.1);box-shadow:0 0 0 1px rgba(34,211,238,.5)}
+.authors-hint{font-size:clamp(12px,.85vw,15px);color:var(--muted);opacity:0;transition:opacity .4s;margin-top:-6px}
+.authors-slide.has-empty .authors-hint{opacity:.75}
+.brand-marquee{width:min(1100px,92%);overflow:hidden;direction:ltr;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.brand-track{display:flex;gap:14px;width:max-content;animation:fxMarquee 32s linear infinite}
+@keyframes fxMarquee{to{transform:translateX(-50%)}}
+.brand-track .logo-tile{flex:none;white-space:nowrap}
+
+@media (max-width:900px){.fx-scene{display:none}.authors-row{flex-wrap:wrap}}
+@media (prefers-reduced-motion:reduce){
+  #fx-canvas,.fx-cursor,.fx-wave,.fx-floaters,.fx-sheen{display:none!important}
+  .fx-scene *,.photo-ring,.photo-ring::before,.brand-track,.reveal .slides section.present h1.fragment.visible,.reveal .slides section.present h2.fragment.visible{animation:none!important}
+}
+
+</style>
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+<!-- ══════════════ 01 · HERO ══════════════ -->
+<section class="slide hero" data-background-color="#04060f" data-background-opacity="0.34" data-background-video="https://assets.mixkit.co/videos/31510/31510-720.mp4" data-background-video-loop="" data-background-video-muted="" data-transition="zoom">
+<div class="inner">
+<div class="hero-copy">
+<div class="hero-kicker fragment zoom"><span class="spark"></span> AI</div>
+<h1 class="fragment">Artificial<br/>Intelligence</h1>
+<div class="hero-rule fragment"></div>
+<div class="hero-meta fragment">
+<span class="chip">AI</span>
+<span class="chip"><i class="fa-solid fa-microchip"></i></span>
+<span class="chip"><i class="fa-solid fa-brain"></i></span>
+</div>
+</div>
+<div class="hero-art fragment zoom">
+<div class="orbit orbit-1"><span class="satellite"></span></div>
+<div class="orbit orbit-2"><span class="satellite"></span></div>
+<div class="media-frame hero-frame">
+<video data-autoplay="" loop="" muted="" playsinline="" poster="https://images.pexels.com/photos/8386429/pexels-photo-8386429.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" preload="metadata">
+<source src="https://assets.mixkit.co/videos/20961/20961-720.mp4" type="video/mp4"/>
+</video>
+<div class="frame-shade"></div>
+<div class="media-pulse"><span></span></div>
+</div>
+<div class="hero-float glass f1"><i class="fa-solid fa-brain"></i></div>
+<div class="hero-float glass f2"><i class="fa-solid fa-robot"></i></div>
+<div class="hero-float glass f3"><i class="fa-solid fa-wave-square"></i></div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 02 · INTRODUCTION DIVIDER ══════════════ -->
+<section class="slide divider" data-background-color="#04060f" data-background-image="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" data-background-opacity="0.36" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="eyebrow fragment"><span class="dot"></span>AI</div>
+<h2 class="fragment">Introduction</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-brain"></i></div>
+</section>
+<!-- ══════════════ 03 · INTRODUCTION ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment" data-fragment-index="0">Introduction</h2>
+<p class="para fragment" data-fragment-index="1">
+                            لطالما حلم الإنسان بصناعة آلات تستطيع التفكير والتعلّم ومساعدته في حل المشكلات. ظل هذا الحلم لقرون
+                            جزءًا من الأساطير والفلسفة، حتى أصبح حقيقة علمية بفضل تطور الحواسيب والرياضيات.
+                        </p>
+<p class="para fragment" data-fragment-index="2">
+                            اليوم، أصبح الذكاء الاصطناعي من أهم تقنيات العصر، إذ يؤثر في التعليم والطب والصناعة والاقتصاد، ويطرح
+                            في الوقت نفسه أسئلة حول مستقبل الإنسان والعمل والأخلاق.
+                        </p>
+</div>
+<div class="visual fragment zoom" data-fragment-index="3">
+<div class="media-frame wide">
+<img alt="يد آلية تمسك بكرة أرضية تمثل الذكاء الاصطناعي العالمي" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-globe"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 04 · SECTION 1 DIVIDER ══════════════ -->
+<section class="slide divider" data-background-color="#04060f" data-background-image="https://images.pexels.com/photos/8566473/pexels-photo-8566473.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" data-background-opacity="0.38" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number fragment">01</div>
+<h2 class="fragment">1. ما الذكاء الاصطناعي؟</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-microchip"></i></div>
+</section>
+<!-- ══════════════ 05 · WHAT IS AI ══════════════ -->
+<section class="slide bg-mint" data-transition="fade">
+<div class="inner split wide-copy">
+<div class="copy">
+<h2 class="fragment">1. ما الذكاء الاصطناعي؟</h2>
+<p class="para fragment">
+                            الذكاء الاصطناعي (Artificial Intelligence – AI) هو فرع من علوم الحاسوب يهدف إلى تطوير أنظمة قادرة
+                            على أداء مهام تتطلب عادةً قدرات بشرية، مثل التعلّم والاستدلال وفهم اللغة والتعرّف على الصور وحل
+                            المشكلات.
+                        </p>
+<p class="para fragment">وتندرج ضمنه تقنيات مهمة، منها:</p>
+<div class="tech-grid">
+<div class="tech-card fragment card-hover">
+<div class="icon"><i class="fa-solid fa-robot"></i></div>
+<strong>التعلّم الآلي:</strong>
+<p>تمكين الأنظمة من تعلّم الأنماط من البيانات.</p>
+</div>
+<div class="tech-card fragment card-hover">
+<div class="icon"><i class="fa-solid fa-brain"></i></div>
+<strong>التعلّم العميق:</strong>
+<p>استخدام الشبكات العصبية لمعالجة المعلومات المعقدة.</p>
+</div>
+<div class="tech-card fragment card-hover">
+<div class="icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+<strong>الذكاء الاصطناعي التوليدي:</strong>
+<p>إنشاء النصوص والصور والأصوات والفيديوهات والبرامج.</p>
+</div>
+</div>
+</div>
+<div class="visual fragment zoom">
+<div class="media-frame tall">
+<video data-autoplay="" loop="" muted="" playsinline="" poster="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" preload="metadata">
+<source src="https://assets.mixkit.co/videos/31510/31510-720.mp4" type="video/mp4"/>
+</video>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-circle-nodes"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 06 · WHAT IS AI · CLOSING ══════════════ -->
+<section class="slide bg-mint" data-transition="fade">
+<div class="inner quote-layout">
+<div>
+<div class="section-tag fragment" data-fragment-index="0">1. ما الذكاء الاصطناعي؟</div>
+<div class="quote-mark fragment" data-fragment-index="1">”</div>
+<p class="quote-text fragment" data-fragment-index="2">
+                            ومع ذلك، فإن أداء المهام بذكاء لا يعني بالضرورة امتلاك الآلة وعيًا أو مشاعر بشرية.
+                        </p>
+</div>
+<div class="visual fragment zoom" data-fragment-index="3">
+<div class="media-frame square">
+<img alt="وجه رقمي ذهبي يمثل الذكاء الاصطناعي" loading="lazy" src="https://media.giphy.com/media/3KQFqhgLN9ngkYr0qS/giphy.gif"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-eye"></i></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 07 · SECTION 2 DIVIDER ══════════════ -->
+<section class="slide divider" data-background-color="#04060f" data-background-image="https://images.pexels.com/photos/8438918/pexels-photo-8438918.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" data-background-opacity="0.36" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number two fragment">02</div>
+<h2 class="fragment">2. الجذور التاريخية للذكاء الاصطناعي</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+</section>
+<!-- ══════════════ 08 · HISTORY · PART 1 ══════════════ -->
+<section class="slide bg-gold" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment" data-fragment-index="0">2. الجذور التاريخية للذكاء الاصطناعي</h2>
+<p class="para fragment" data-fragment-index="1">
+                            تعود فكرة صنع كائنات اصطناعية إلى آلاف السنين، لكن تطورها مر بمراحل أساسية:
+                        </p>
+<div class="timeline">
+<div class="t-item fragment" data-fragment-index="2">
+<strong>العصور القديمة:</strong> ظهرت أساطير عن كائنات صناعية، ودرس الفلاسفة مثل أرسطو قواعد
+                                المنطق والاستدلال.
+                            </div>
+<div class="t-item fragment" data-fragment-index="3">
+<strong>القرن التاسع:</strong> ابتكر بنو موسى أجهزة ميكانيكية، ثم طوّر الجزري في القرن الثاني عشر
+                                ساعات وآلات ذاتية الحركة.
+                            </div>
+</div>
+</div>
+<div class="visual fragment zoom" data-fragment-index="4">
+<div class="media-frame tall">
+<img alt="ذراع آلية تلعب الشطرنج مع خبير" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8438910/pexels-photo-8438910.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-chess"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 09 · HISTORY · PART 2 ══════════════ -->
+<section class="slide bg-gold" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<div class="section-tag fragment" data-fragment-index="0">2. الجذور التاريخية للذكاء الاصطناعي</div>
+<div class="timeline">
+<div class="t-item fragment" data-fragment-index="1">
+<strong>القرن التاسع عشر:</strong> صمم تشارلز باباج الآلة التحليلية، وأسهمت آدا لوفليس في
+                                توضيح إمكانات البرمجة.
+                            </div>
+<div class="t-item fragment" data-fragment-index="2">
+<strong>عام 1936:</strong> قدّم آلان تورنغ إسهامًا أساسيًا في نظرية الحوسبة.
+                            </div>
+<div class="t-item fragment" data-fragment-index="3">
+<strong>عام 1950:</strong> ناقش تورنغ سؤال قدرة الآلات على التفكير واقترح اختبارًا لتقييم محاكاة
+                                المحادثة البشرية.
+                            </div>
+</div>
+<p class="para fragment" data-fragment-index="4" style="margin-top: 18px;">
+                            كانت هذه الإنجازات مقدمات مهمة لظهور الذكاء الاصطناعي الحديث.
+                        </p>
+</div>
+<div class="visual fragment zoom" data-fragment-index="5">
+<div class="media-frame tall">
+<img alt="رجل خبير يواجه ذراعًا آلية على رقعة شطرنج" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8438919/pexels-photo-8438919.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-clock-rotate-left"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 10 · SECTION 3 DIVIDER ══════════════ -->
+<section class="slide divider" data-background-color="#04060f" data-background-image="https://images.pexels.com/photos/8438922/pexels-photo-8438922.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" data-background-opacity="0.36" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number two fragment">03</div>
+<h2 class="fragment">3. ميلاد الذكاء الاصطناعي وتطوره</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-rocket"></i></div>
+</section>
+<!-- ══════════════ 11 · BIRTH · PART 1 ══════════════ -->
+<section class="slide bg-pink" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment" data-fragment-index="0">3. ميلاد الذكاء الاصطناعي وتطوره</h2>
+<p class="para fragment" data-fragment-index="1">
+                            يُعد عام 1956 نقطة الانطلاق الرسمية للذكاء الاصطناعي بوصفه مجالًا بحثيًا مستقلًا، خلال ورشة دارتموث
+                            التي ارتبطت باسم جون مكارثي وباحثين آخرين.
+                        </p>
+<p class="para fragment" data-fragment-index="2">ومن أبرز محطات تطوره:</p>
+<div class="timeline">
+<div class="t-item fragment" data-fragment-index="3">
+<strong>الخمسينيات والستينيات:</strong> ظهور برامج لحل المسائل المنطقية ومحاكاة الحوار.
+                            </div>
+<div class="t-item fragment" data-fragment-index="4">
+<strong>السبعينيات والثمانينيات:</strong> تراجع التفاؤل بسبب محدودية الحواسيب والنتائج، فيما عُرف
+                                بفترات شتاء الذكاء الاصطناعي.
+                            </div>
+<div class="t-item fragment" data-fragment-index="5">
+<strong>1997:</strong> هزم الحاسوب Deep Blue بطل الشطرنج غاري كاسباروف.
+                            </div>
+</div>
+</div>
+<div class="visual fragment zoom" data-fragment-index="6">
+<div class="media-frame tall">
+<img alt="رجل يلعب الشطرنج ضد ذراع آلية" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8438921/pexels-photo-8438921.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-chess-king"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 12 · BIRTH · PART 2 ══════════════ -->
+<section class="slide bg-pink" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<div class="section-tag fragment" data-fragment-index="0">3. ميلاد الذكاء الاصطناعي وتطوره</div>
+<div class="timeline" style="margin-top: 0;">
+<div class="t-item fragment" data-fragment-index="1">
+<strong>2012:</strong> ساهم نجاح AlexNet في تسريع ثورة التعلّم العميق.
+                            </div>
+<div class="t-item fragment" data-fragment-index="2">
+<strong>2016:</strong> حقق AlphaGo انتصارًا بارزًا على لاعب محترف في لعبة غو.
+                            </div>
+<div class="t-item fragment" data-fragment-index="3">
+<strong>2017:</strong> ظهرت بنية Transformer التي أصبحت أساسًا لكثير من النماذج اللغوية الحديثة.
+                            </div>
+<div class="t-item fragment" data-fragment-index="4">
+<strong>2022 وما بعده:</strong> انتشر الذكاء الاصطناعي التوليدي، وأصبحت الأنظمة أكثر قدرة على
+                                إنشاء المحتوى والبرمجة والتعامل مع النصوص والصور والصوت.
+                            </div>
+</div>
+</div>
+<div class="visual fragment zoom" data-fragment-index="5">
+<div class="media-frame square">
+<img alt="سهم مضيء مكتوب عليه That's AI" loading="lazy" src="https://media.giphy.com/media/PIU2OEePUtxrYf8v22/giphy.gif"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-bolt"></i></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 13 · SECTION 4 DIVIDER ══════════════ -->
+<section class="slide divider" data-background-color="#04060f" data-background-opacity="0.34" data-background-video="https://assets.mixkit.co/videos/31771/31771-720.mp4" data-background-video-loop="" data-background-video-muted="" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number fragment">04</div>
+<h2 class="fragment">4. كيف يعمل الذكاء الاصطناعي؟</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-diagram-project"></i></div>
+</section>
+<!-- ══════════════ 14 · HOW AI WORKS ══════════════ -->
+<section class="slide bg-mint" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment">4. كيف يعمل الذكاء الاصطناعي؟</h2>
+<p class="para fragment">
+                            تعتمد أنظمة الذكاء الاصطناعي الحديثة على البيانات والخوارزميات والقدرة الحاسوبية.
+                        </p>
+<p class="para fragment">
+                            أولًا، تُدرَّب النماذج على بيانات متنوعة لاكتشاف الأنماط والعلاقات. ثم تُعدّل معاملاتها الرياضية
+                            لتقليل الأخطاء وتحسين الأداء.
+                        </p>
+<p class="para fragment">
+                            وتستخدم النماذج اللغوية الكبيرة تقنيات تساعدها على معالجة النصوص وتوقّع الكلمات أو الرموز التالية،
+                            مما يمكّنها من إنتاج إجابات مترابطة وكتابة البرامج وتلخيص المعلومات.
+                        </p>
+<p class="para alert fragment">
+                            لكنها قد تقدم أحيانًا معلومات خاطئة بثقة؛ لذلك يجب التحقق من النتائج المهمة.
+                        </p>
+</div>
+<div class="visual fragment zoom">
+<div class="media-frame tall">
+<video data-autoplay="" loop="" muted="" playsinline="" poster="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" preload="metadata">
+<source src="https://assets.mixkit.co/videos/31510/31510-720.mp4" type="video/mp4"/>
+</video>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-gears"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 15 · APPLICATIONS DIVIDER ══════════════ -->
+<section class="slide divider" data-background-color="#04060f" data-background-image="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" data-background-opacity="0.40" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number fragment">AI</div>
+<h2 class="fragment">أهم تطبيقات الذكاء الاصطناعي</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-layer-group"></i></div>
+</section>
+<!-- ══════════════ 16 · APPLICATIONS ══════════════ -->
+<section class="slide bg-mint" data-background-image="https://images.pexels.com/photos/8849282/pexels-photo-8849282.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-background-opacity="0.12" data-transition="fade">
+<div class="inner">
+<h2 class="fragment" data-fragment-index="0">أهم تطبيقات الذكاء الاصطناعي</h2>
+<p class="para fragment" data-fragment-index="1" style="max-width: 68ch;">
+                        دخل الذكاء الاصطناعي مجالات عديدة، من أبرزها:
+                    </p>
+<div class="app-grid">
+<div class="app-card fragment card-hover" data-fragment-index="3">
+<div class="app-top">
+<img alt="طبيب" class="app-thumb" loading="lazy" src="https://images.pexels.com/photos/4021775/pexels-photo-4021775.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=300"/>
+<strong>الطب:</strong>
+</div>
+<p>تحليل الصور الطبية، ودعم تشخيص الأمراض، والمساعدة في اكتشاف الأدوية.</p>
+</div>
+<div class="app-card fragment card-hover" data-fragment-index="4">
+<div class="app-top">
+<img alt="قاعة تعليمية" class="app-thumb" loading="lazy" src="https://images.pexels.com/photos/5905445/pexels-photo-5905445.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=300"/>
+<strong>التعليم:</strong>
+</div>
+<p>شرح الدروس، وتخصيص التعلّم، ومساعدة الطلاب على التدريب.</p>
+</div>
+<div class="app-card fragment card-hover" data-fragment-index="5">
+<div class="app-top">
+<img alt="شاشات برمجة" class="app-thumb" loading="lazy" src="https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=300"/>
+<strong>البرمجة:</strong>
+</div>
+<p>كتابة الشيفرات، واكتشاف الأخطاء، وتطوير التطبيقات.</p>
+</div>
+<div class="app-card fragment card-hover" data-fragment-index="6">
+<div class="app-top">
+<img alt="مصنع وروبوتات صناعية" class="app-thumb" loading="lazy" src="https://images.pexels.com/photos/1267338/pexels-photo-1267338.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=300"/>
+<strong>الصناعة:</strong>
+</div>
+<p>تشغيل الروبوتات، وتحسين الإنتاج، والتنبؤ بالأعطال.</p>
+</div>
+<div class="app-card fragment card-hover" data-fragment-index="7">
+<div class="app-top">
+<img alt="علوم وأبحاث" class="app-thumb" loading="lazy" src="https://images.pexels.com/photos/8438908/pexels-photo-8438908.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=300"/>
+<strong>العلوم:</strong>
+</div>
+<p>تحليل البيانات، ودراسة البروتينات، وتسريع الأبحاث.</p>
+</div>
+<div class="app-card fragment card-hover" data-fragment-index="8">
+<div class="app-top">
+<img alt="إبداع وفنون رقمية" class="app-thumb" loading="lazy" src="https://images.pexels.com/photos/8849282/pexels-photo-8849282.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=300"/>
+<strong>الإبداع:</strong>
+</div>
+<p>إنشاء الصور والموسيقى والأصوات والفيديوهات.</p>
+</div>
+</div>
+<div class="closing-bar fragment" data-fragment-index="2">
+<i class="fa-solid fa-circle-check"></i>
+<span>تساعد هذه التطبيقات على زيادة الإنتاجية، لكنها لا تلغي الحاجة إلى الخبرة البشرية والمراجعة الدقيقة.</span>
+</div>
+</div>
+</section>
+<!-- ══════════════ 17 · SECTION 6 DIVIDER ══════════════ -->
+<section class="slide divider" data-background-color="#04060f" data-background-opacity="0.34" data-background-video="https://assets.mixkit.co/videos/12748/12748-720.mp4" data-background-video-loop="" data-background-video-muted="" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number fragment">06</div>
+<h2 class="fragment">6. السباق العالمي على الذكاء الاصطناعي</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-globe"></i></div>
+</section>
+<!-- ══════════════ 18 · GLOBAL RACE · PART 1 ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment" data-fragment-index="0">6. السباق العالمي على الذكاء الاصطناعي</h2>
+<p class="para fragment" data-fragment-index="1">
+                            تتنافس الولايات المتحدة والصين بقوة على تطوير النماذج المتقدمة والمعالجات ومراكز البيانات.
+                        </p>
+<p class="para fragment" data-fragment-index="2">
+                            من أبرز الشركات الأمريكية OpenAI وGoogle DeepMind وAnthropic وMeta، بينما تشمل أبرز الجهات الصينية
+                            DeepSeek وAlibaba وBaidu وTencent.
+                        </p>
+<div class="logo-cloud fragment" data-fragment-index="3">
+<span class="model"><i class="fa-brands fa-openai"></i>OpenAI</span>
+<span class="model"><i class="fa-brands fa-google"></i>Google DeepMind</span>
+<span class="model"><img alt="" class="brand-ico" data-name="anthropic" data-fb="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" src="https://cdn.simpleicons.org/anthropic/white"/>Anthropic</span>
+<span class="model"><i class="fa-brands fa-meta"></i>Meta</span>
+<span class="model"><img alt="" class="brand-ico" data-name="deepseek" data-fb="https://www.google.com/s2/favicons?domain=deepseek.com&sz=128" src="https://cdn.simpleicons.org/deepseek/white"/>DeepSeek</span>
+<span class="model"><img alt="" class="brand-ico" data-name="alibabadotcom" data-fb="https://www.google.com/s2/favicons?domain=alibaba.com&sz=128" src="https://cdn.simpleicons.org/alibabadotcom/white"/>Alibaba</span>
+<span class="model"><img alt="" class="brand-ico" data-name="baidu" data-fb="https://www.google.com/s2/favicons?domain=baidu.com&sz=128" src="https://cdn.simpleicons.org/baidu/white"/>Baidu</span>
+<span class="model"><img alt="" class="brand-ico" data-name="wechat" data-fb="https://www.google.com/s2/favicons?domain=weixin.qq.com&sz=128" src="https://cdn.simpleicons.org/wechat/white"/>Tencent</span>
+</div>
+</div>
+<div class="visual fragment zoom" data-fragment-index="4">
+<div class="media-frame tall">
+<img alt="يد آلية تحمل الكرة الأرضية" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-earth-asia"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 19 · GLOBAL RACE · PART 2 ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<div class="section-tag fragment" data-fragment-index="0">6. السباق العالمي على الذكاء الاصطناعي</div>
+<p class="para fragment" data-fragment-index="1">
+                            وتشمل المنافسة جودة النماذج، وتكلفة تشغيلها، والقدرة على تصنيع الشرائح، وتوفير الطاقة، وجذب
+                            الباحثين.
+                        </p>
+<p class="para quote fragment" data-fragment-index="2">
+                            ولا يقتصر هذا السباق على التفوق التقني؛ بل يمتد إلى الاقتصاد والأمن والتأثير السياسي العالمي.
+                        </p>
+</div>
+<div class="visual fragment zoom" data-fragment-index="3">
+<div class="media-frame tall">
+<img alt="مركز بيانات ضخم" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/325229/pexels-photo-325229.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-server"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 20 · SECTION 7 DIVIDER ══════════════ -->
+<section class="slide divider" data-background-color="#04060f" data-background-opacity="0.34" data-background-video="https://assets.mixkit.co/videos/23219/23219-720.mp4" data-background-video-loop="" data-background-video-muted="" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number fragment">07</div>
+<h2 class="fragment">7. التكاليف البيئية للذكاء الاصطناعي</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-leaf"></i></div>
+</section>
+<!-- ══════════════ 21 · ENVIRONMENT · PART 1 ══════════════ -->
+<section class="slide bg-mint" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment" data-fragment-index="0">7. التكاليف البيئية للذكاء الاصطناعي</h2>
+<p class="para fragment" data-fragment-index="1">
+                            رغم فوائده، يحتاج الذكاء الاصطناعي إلى بنية تحتية ضخمة تشمل الخوادم والمعالجات وأنظمة التبريد.
+                        </p>
+<p class="para fragment" data-fragment-index="2">ومن أبرز التحديات البيئية:</p>
+<div class="tech-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+<div class="tech-card fragment" data-fragment-index="3">
+<div class="icon"><i class="fa-solid fa-bolt"></i></div>
+<p>ارتفاع استهلاك الكهرباء.</p>
+</div>
+<div class="tech-card fragment" data-fragment-index="4">
+<div class="icon"><i class="fa-solid fa-droplet"></i></div>
+<p>استخدام المياه في بعض أنظمة التبريد.</p>
+</div>
+<div class="tech-card fragment" data-fragment-index="5">
+<div class="icon"><i class="fa-solid fa-microchip"></i></div>
+<p>استهلاك الموارد في تصنيع الشرائح.</p>
+</div>
+<div class="tech-card fragment" data-fragment-index="6">
+<div class="icon"><i class="fa-solid fa-recycle"></i></div>
+<p>زيادة النفايات الإلكترونية.</p>
+</div>
+</div>
+</div>
+<div class="visual fragment zoom" data-fragment-index="7">
+<div class="media-frame tall">
+<img alt="ممر لامع داخل مركز بيانات" loading="lazy" src="https://media.giphy.com/media/pOEbLRT4SwD35IELiQ/200w.gif"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-server"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 22 · ENVIRONMENT · PART 2 ══════════════ -->
+<section class="slide bg-mint" data-transition="fade" data-background-color="#04060f" data-background-opacity="0.16" data-background-video="https://assets.mixkit.co/videos/23219/23219-720.mp4" data-background-video-loop="" data-background-video-muted="">
+<div class="inner split">
+<div class="copy">
+<div class="section-tag fragment" data-fragment-index="0">7. التكاليف البيئية للذكاء الاصطناعي</div>
+<p class="para fragment" data-fragment-index="1">
+                            وفي المقابل، يمكن استخدام الذكاء الاصطناعي لتحسين كفاءة الطاقة، والتنبؤ بالطقس، وترشيد المياه، ودعم
+                            تطوير الطاقة النظيفة.
+                        </p>
+<p class="para quote fragment" data-fragment-index="2">
+                            لذلك، ينبغي تطوير هذه التقنية بطريقة تراعي البيئة وتحدّ من استهلاك الموارد.
+                        </p>
+</div>
+<div class="visual fragment zoom" data-fragment-index="3">
+<div class="media-frame tall">
+<img alt="الأرض ليلًا من الفضاء" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8438908/pexels-photo-8438908.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-earth-asia"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 23 · MODEL ATLAS DIVIDER ══════════════ -->
+<section class="slide divider" data-background-color="#04060f" data-background-image="https://images.pexels.com/photos/8849282/pexels-photo-8849282.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" data-background-opacity="0.30" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number fragment" data-fragment-index="0">AI</div>
+<h2 class="fragment" data-fragment-index="1"><span class="q">"</span>أشهر نماذج الذكاء الاصطناعي حسب المجالات</h2>
+<div class="divider-rule fragment" data-fragment-index="2"></div>
+<div class="logo-wall">
+<div class="logo-tile fragment zoom" data-fragment-index="3"><i class="fa-brands fa-openai"></i>ChatGPT</div>
+<div class="logo-tile fragment zoom" data-fragment-index="6"><img alt="" class="brand-ico" data-name="anthropic" data-fb="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" src="https://cdn.simpleicons.org/anthropic/white"/>Claude</div>
+<div class="logo-tile fragment zoom" data-fragment-index="7"><img alt="" class="brand-ico" data-name="googlegemini" data-fb="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128" src="https://cdn.simpleicons.org/googlegemini/white"/>Gemini</div>
+<div class="logo-tile fragment zoom" data-fragment-index="4"><i class="fa-brands fa-meta"></i>Llama</div>
+<div class="logo-tile fragment zoom" data-fragment-index="8"><img alt="" class="brand-ico" data-name="deepseek" data-fb="https://www.google.com/s2/favicons?domain=deepseek.com&sz=128" src="https://cdn.simpleicons.org/deepseek/white"/>DeepSeek</div>
+<div class="logo-tile fragment zoom" data-fragment-index="9"><img alt="" class="brand-ico" data-name="qwen" data-fb="https://www.google.com/s2/favicons?domain=qwen.ai&sz=128" src="https://cdn.simpleicons.org/qwen/white"/>Qwen</div>
+<div class="logo-tile fragment zoom" data-fragment-index="10"><img alt="" class="brand-ico" data-name="mistralai" data-fb="https://www.google.com/s2/favicons?domain=mistral.ai&sz=128" src="https://cdn.simpleicons.org/mistralai/white"/>Mistral</div>
+<div class="logo-tile fragment zoom" data-fragment-index="5"><img alt="" class="brand-ico" data-name="Midjourney" data-fb="https://www.google.com/s2/favicons?domain=midjourney.com&sz=128" src="https://cdn.simpleicons.org/midjourney/white"/>Midjourney</div>
+</div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-cubes"></i></div>
+</section>
+<!-- ══════════════ 24 · MODELS · CHAT + IMAGE ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner">
+<div class="models-head">
+<div>
+<div class="eyebrow"><span class="dot"></span>أشهر نماذج الذكاء الاصطناعي حسب المجالات</div>
+<h2>المحادثة والكتابة · توليد الصور والتصميم</h2>
+</div>
+</div>
+<div class="models-grid">
+<div class="model-cat fragment" data-fragment-index="0">
+<div class="cat-banner">
+<img alt="روبوت أبيض ودود" loading="lazy" src="https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><i class="fa-brands fa-openai"></i></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-comments"></i><span>المحادثة والكتابة:</span></div>
+<div class="model-grid">
+<span class="model"><i class="fa-brands fa-openai"></i>ChatGPT</span>
+<span class="model"><img alt="" class="brand-ico" data-name="anthropic" data-fb="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" src="https://cdn.simpleicons.org/anthropic/white"/>Claude</span>
+<span class="model"><img alt="" class="brand-ico" data-name="googlegemini" data-fb="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128" src="https://cdn.simpleicons.org/googlegemini/white"/>Gemini</span>
+<span class="model"><i class="fa-brands fa-meta"></i>Llama</span>
+<span class="model"><img alt="" class="brand-ico" data-name="deepseek" data-fb="https://www.google.com/s2/favicons?domain=deepseek.com&sz=128" src="https://cdn.simpleicons.org/deepseek/white"/>DeepSeek</span>
+<span class="model"><img alt="" class="brand-ico" data-name="qwen" data-fb="https://www.google.com/s2/favicons?domain=qwen.ai&sz=128" src="https://cdn.simpleicons.org/qwen/white"/>Qwen</span>
+<span class="model"><img alt="" class="brand-ico" data-name="mistralai" data-fb="https://www.google.com/s2/favicons?domain=mistral.ai&sz=128" src="https://cdn.simpleicons.org/mistralai/white"/>Mistral</span>
+</div>
+</div>
+</div>
+<div class="model-cat fragment" data-fragment-index="1">
+<div class="cat-banner">
+<img alt="رأس بشري وأزهار رقمية" loading="lazy" src="https://images.pexels.com/photos/8849282/pexels-photo-8849282.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><img alt="" class="brand-ico" data-name="Midjourney" data-fb="https://www.google.com/s2/favicons?domain=midjourney.com&sz=128" src="https://cdn.simpleicons.org/midjourney/white"/></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-image"></i><span>توليد الصور والتصميم:</span></div>
+<div class="model-grid">
+<span class="model"><img alt="" class="brand-ico" data-name="Midjourney" data-fb="https://www.google.com/s2/favicons?domain=midjourney.com&sz=128" src="https://cdn.simpleicons.org/midjourney/white"/>Midjourney</span>
+<span class="model"><i class="fa-brands fa-openai"></i>DALL·E</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Stable Diffusion" data-tried="1" src="https://www.google.com/s2/favicons?domain=stability.ai&sz=128"/>Stable Diffusion</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="FLUX" data-tried="1" src="https://www.google.com/s2/favicons?domain=bfl.ai&sz=128"/>FLUX</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Adobe Firefly" data-tried="1" src="https://www.google.com/s2/favicons?domain=firefly.adobe.com&sz=128"/>Adobe Firefly</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Ideogram" data-tried="1" src="https://www.google.com/s2/favicons?domain=ideogram.ai&sz=128"/>Ideogram</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Recraft" data-tried="1" src="https://www.google.com/s2/favicons?domain=recraft.ai&sz=128"/>Recraft</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 25 · MODELS · VIDEO + AUDIO ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner">
+<div class="models-head">
+<div>
+<div class="eyebrow"><span class="dot"></span>أشهر نماذج الذكاء الاصطناعي حسب المجالات</div>
+<h2>إنشاء الفيديو · الصوت وتحويل النص إلى كلام</h2>
+</div>
+</div>
+<div class="models-grid">
+<div class="model-cat fragment" data-fragment-index="0">
+<div class="cat-banner">
+<video data-autoplay="" loop="" muted="" playsinline="" poster="https://images.pexels.com/photos/373543/pexels-photo-373543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" preload="metadata">
+<source src="https://assets.mixkit.co/videos/49042/49042-720.mp4" type="video/mp4"/>
+</video>
+<span class="cat-logo"><i class="fa-brands fa-openai"></i></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-clapperboard"></i><span>إنشاء الفيديو:</span></div>
+<div class="model-grid">
+<span class="model"><i class="fa-brands fa-openai"></i>Sora</span>
+<span class="model"><i class="fa-brands fa-google"></i>Google Veo</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Runway" data-tried="1" src="https://www.google.com/s2/favicons?domain=runwayml.com&sz=128"/>Runway</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Kling AI" data-tried="1" src="https://www.google.com/s2/favicons?domain=klingai.com&sz=128"/>Kling AI</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Pika" data-tried="1" src="https://www.google.com/s2/favicons?domain=pika.art&sz=128"/>Pika</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Luma Dream Machine" data-tried="1" src="https://www.google.com/s2/favicons?domain=lumalabs.ai&sz=128"/>Luma Dream Machine</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Hailuo AI" data-tried="1" src="https://www.google.com/s2/favicons?domain=hailuoai.video&sz=128"/>Hailuo AI</span>
+</div>
+</div>
+</div>
+<div class="model-cat fragment" data-fragment-index="1">
+<div class="cat-banner">
+<img alt="سماعات سوداء على خلفية داكنة" loading="lazy" src="https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><img alt="" class="brand-ico" data-name="elevenlabs" data-fb="https://www.google.com/s2/favicons?domain=elevenlabs.io&sz=128" src="https://cdn.simpleicons.org/elevenlabs/white"/></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-microphone"></i><span>الصوت وتحويل النص إلى كلام:</span></div>
+<div class="model-grid">
+<span class="model"><img alt="" class="brand-ico" data-name="elevenlabs" data-fb="https://www.google.com/s2/favicons?domain=elevenlabs.io&sz=128" src="https://cdn.simpleicons.org/elevenlabs/white"/>ElevenLabs</span>
+<span class="model"><i class="fa-brands fa-google"></i>Google Audio models</span>
+<span class="model"><i class="fa-brands fa-microsoft"></i>Azure AI Speech</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="PlayHT" data-tried="1" src="https://www.google.com/s2/favicons?domain=play.ht&sz=128"/>PlayHT</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Cartesia" data-tried="1" src="https://www.google.com/s2/favicons?domain=cartesia.ai&sz=128"/>Cartesia</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 26 · MODELS · SPEECH + MUSIC ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner">
+<div class="models-head">
+<div>
+<div class="eyebrow"><span class="dot"></span>أشهر نماذج الذكاء الاصطناعي حسب المجالات</div>
+<h2>التعرف على الكلام وتفريغه · الموسيقى</h2>
+</div>
+</div>
+<div class="models-grid">
+<div class="model-cat fragment" data-fragment-index="0">
+<div class="cat-banner">
+<img alt="وجه رقمي مغطى بخطوط بيانات" loading="lazy" src="https://images.pexels.com/photos/5473954/pexels-photo-5473954.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><i class="fa-brands fa-openai"></i></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-microphone-lines"></i><span>التعرف على الكلام وتفريغه:</span></div>
+<div class="model-grid">
+<span class="model"><i class="fa-brands fa-openai"></i>Whisper</span>
+<span class="model"><img alt="" class="brand-ico" data-name="deepgram" data-fb="https://www.google.com/s2/favicons?domain=deepgram.com&sz=128" src="https://cdn.simpleicons.org/deepgram/white"/>Deepgram</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="AssemblyAI" data-tried="1" src="https://www.google.com/s2/favicons?domain=assemblyai.com&sz=128"/>AssemblyAI</span>
+<span class="model"><i class="fa-brands fa-google"></i>Google Speech-to-Text</span>
+</div>
+</div>
+</div>
+<div class="model-cat fragment" data-fragment-index="1">
+<div class="cat-banner">
+<img alt="استوديو موسيقى" loading="lazy" src="https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><img alt="" class="brand-ico" data-name="suno" data-fb="https://www.google.com/s2/favicons?domain=suno.com&sz=128" src="https://cdn.simpleicons.org/suno/white"/></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-music"></i><span>الموسيقى:</span></div>
+<div class="model-grid">
+<span class="model"><img alt="" class="brand-ico" data-name="suno" data-fb="https://www.google.com/s2/favicons?domain=suno.com&sz=128" src="https://cdn.simpleicons.org/suno/white"/>Suno</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Udio" data-tried="1" src="https://www.google.com/s2/favicons?domain=udio.com&sz=128"/>Udio</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Stable Audio" data-tried="1" src="https://www.google.com/s2/favicons?domain=stableaudio.com&sz=128"/>Stable Audio</span>
+<span class="model"><i class="fa-brands fa-meta"></i>MusicGen</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="AIVA" data-tried="1" src="https://www.google.com/s2/favicons?domain=aiva.ai&sz=128"/>AIVA</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 27 · MODELS · CODE + RESEARCH ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner">
+<div class="models-head">
+<div>
+<div class="eyebrow"><span class="dot"></span>أشهر نماذج الذكاء الاصطناعي حسب المجالات</div>
+<h2>البرمجة وتطوير البرمجيات · البحث واسترجاع المعلومات</h2>
+</div>
+</div>
+<div class="models-grid">
+<div class="model-cat fragment" data-fragment-index="0">
+<div class="cat-banner">
+<img alt="شاشات تعرض شيفرة برمجية" loading="lazy" src="https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><i class="fa-brands fa-github"></i></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-code"></i><span>البرمجة وتطوير البرمجيات:</span></div>
+<div class="model-grid">
+<span class="model"><i class="fa-brands fa-github"></i>GitHub Copilot</span>
+<span class="model"><img alt="" class="brand-ico" data-name="anthropic" data-fb="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" src="https://cdn.simpleicons.org/anthropic/white"/>Claude Code</span>
+<span class="model"><img alt="" class="brand-ico" data-name="cursor" data-fb="https://www.google.com/s2/favicons?domain=cursor.com&sz=128" src="https://cdn.simpleicons.org/cursor/white"/>Cursor</span>
+<span class="model"><img alt="" class="brand-ico" data-name="windsurf" data-fb="https://www.google.com/s2/favicons?domain=windsurf.com&sz=128" src="https://cdn.simpleicons.org/windsurf/white"/>Codeium/Windsurf</span>
+<span class="model"><img alt="" class="brand-ico" data-name="replit" data-fb="https://www.google.com/s2/favicons?domain=replit.com&sz=128" src="https://cdn.simpleicons.org/replit/white"/>Replit Agent</span>
+<span class="model"><i class="fa-brands fa-openai"></i>OpenAI Codex</span>
+</div>
+</div>
+</div>
+<div class="model-cat fragment" data-fragment-index="1">
+<div class="cat-banner">
+<img alt="باحثون أمام شاشات" loading="lazy" src="https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><img alt="" class="brand-ico" data-name="perplexity" data-fb="https://www.google.com/s2/favicons?domain=perplexity.ai&sz=128" src="https://cdn.simpleicons.org/perplexity/white"/></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-magnifying-glass"></i><span>البحث واسترجاع المعلومات:</span></div>
+<div class="model-grid">
+<span class="model"><img alt="" class="brand-ico" data-name="perplexity" data-fb="https://www.google.com/s2/favicons?domain=perplexity.ai&sz=128" src="https://cdn.simpleicons.org/perplexity/white"/>Perplexity</span>
+<span class="model"><i class="fa-brands fa-microsoft"></i>Microsoft Copilot</span>
+<span class="model"><img alt="" class="brand-ico" data-name="googlegemini" data-fb="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128" src="https://cdn.simpleicons.org/googlegemini/white"/>Gemini Deep Research</span>
+<span class="model"><i class="fa-brands fa-openai"></i>ChatGPT Deep Research</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 28 · MODELS · MEDICINE + ROBOTICS ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner">
+<div class="models-head">
+<div>
+<div class="eyebrow"><span class="dot"></span>أشهر نماذج الذكاء الاصطناعي حسب المجالات</div>
+<h2>الطب والعلوم · الروبوتات والقيادة الذاتية</h2>
+</div>
+</div>
+<div class="models-grid">
+<div class="model-cat fragment" data-fragment-index="0">
+<div class="cat-banner">
+<img alt="طبيب في مستشفى" loading="lazy" src="https://images.pexels.com/photos/4021775/pexels-photo-4021775.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><i class="fa-solid fa-dna"></i></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-stethoscope"></i><span>الطب والعلوم:</span></div>
+<div class="model-grid">
+<span class="model"><img alt="" class="brand-ico fav" data-name="AlphaFold" data-tried="1" src="https://www.google.com/s2/favicons?domain=alphafold.ebi.ac.uk&sz=128"/>AlphaFold</span>
+<span class="model"><i class="fa-brands fa-google"></i>Med-PaLM</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="BioGPT" data-tried="1" src="https://www.google.com/s2/favicons?domain=microsoft.com&sz=128"/>BioGPT</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="ESMFold" data-tried="1" src="https://www.google.com/s2/favicons?domain=esmatlas.com&sz=128"/>ESMFold</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Insilico Medicine" data-tried="1" src="https://www.google.com/s2/favicons?domain=insilico.com&sz=128"/>Insilico Medicine</span>
+</div>
+</div>
+</div>
+<div class="model-cat fragment" data-fragment-index="1">
+<div class="cat-banner">
+<video data-autoplay="" loop="" muted="" playsinline="" poster="https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" preload="metadata">
+<source src="https://assets.mixkit.co/videos/47257/47257-720.mp4" type="video/mp4"/>
+</video>
+<span class="cat-logo"><img alt="" class="brand-ico" data-name="nvidia" data-fb="https://www.google.com/s2/favicons?domain=nvidia.com&sz=128" src="https://cdn.simpleicons.org/nvidia/white"/></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-robot"></i><span>الروبوتات والقيادة الذاتية:</span></div>
+<div class="model-grid">
+<span class="model"><img alt="" class="brand-ico" data-name="nvidia" data-fb="https://www.google.com/s2/favicons?domain=nvidia.com&sz=128" src="https://cdn.simpleicons.org/nvidia/white"/>NVIDIA GR00T</span>
+<span class="model"><img alt="" class="brand-ico" data-name="Waymo Driver" data-fb="https://www.google.com/s2/favicons?domain=waymo.com&sz=128" src="https://cdn.simpleicons.org/waymo/white"/>Waymo Driver</span>
+<span class="model"><img alt="" class="brand-ico" data-name="tesla" data-fb="https://www.google.com/s2/favicons?domain=tesla.com&sz=128" src="https://cdn.simpleicons.org/tesla/white"/>Tesla FSD</span>
+<span class="model"><i class="fa-brands fa-google"></i>RT-2</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="OpenVLA" data-tried="1" src="https://www.google.com/s2/favicons?domain=openvla.github.io&sz=128"/>OpenVLA</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 29 · MODELS · TRANSLATION + DATA ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner">
+<div class="models-head">
+<div>
+<div class="eyebrow"><span class="dot"></span>أشهر نماذج الذكاء الاصطناعي حسب المجالات</div>
+<h2>الترجمة واللغات · تحليل البيانات والتنبؤ</h2>
+</div>
+</div>
+<div class="models-grid">
+<div class="model-cat fragment" data-fragment-index="0">
+<div class="cat-banner">
+<img alt="يد آلية تحمل الكرة الأرضية" loading="lazy" src="https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><img alt="" class="brand-ico" data-name="deepl" data-fb="https://www.google.com/s2/favicons?domain=deepl.com&sz=128" src="https://cdn.simpleicons.org/deepl/white"/></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-language"></i><span>الترجمة واللغات:</span></div>
+<div class="model-grid">
+<span class="model"><img alt="" class="brand-ico" data-name="deepl" data-fb="https://www.google.com/s2/favicons?domain=deepl.com&sz=128" src="https://cdn.simpleicons.org/deepl/white"/>DeepL</span>
+<span class="model"><img alt="" class="brand-ico" data-name="googletranslate" data-fb="https://www.google.com/s2/favicons?domain=translate.google.com&sz=128" src="https://cdn.simpleicons.org/googletranslate/white"/>Google Translate</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="ModernMT" data-tried="1" src="https://www.google.com/s2/favicons?domain=modernmt.com&sz=128"/>ModernMT</span>
+<span class="model"><i class="fa-brands fa-meta"></i>NLLB-200</span>
+<span class="model"><i class="fa-brands fa-meta"></i>SeamlessM4T</span>
+</div>
+</div>
+</div>
+<div class="model-cat fragment" data-fragment-index="1">
+<div class="cat-banner">
+<img alt="رسوم بيانية وتحليلات على مكتب" loading="lazy" src="https://images.pexels.com/photos/590016/pexels-photo-590016.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><i class="fa-solid fa-chart-simple"></i></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-chart-column"></i><span>تحليل البيانات والتنبؤ:</span></div>
+<div class="model-grid">
+<span class="model"><img alt="" class="brand-ico fav" data-name="DataRobot" data-tried="1" src="https://www.google.com/s2/favicons?domain=datarobot.com&sz=128"/>DataRobot</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="H2O.ai" data-tried="1" src="https://www.google.com/s2/favicons?domain=h2o.ai&sz=128"/>H2O.ai</span>
+<span class="model"><i class="fa-brands fa-aws"></i>Amazon SageMaker</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Temporal Fusion Transformer" data-tried="1" src="https://www.google.com/s2/favicons?domain=research.google&sz=128"/>Temporal Fusion Transformer</span>
+<span class="model"><i class="fa-brands fa-google"></i>TimesFM</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 30 · MODELS · SECURITY + 3D ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner">
+<div class="models-head">
+<div>
+<div class="eyebrow"><span class="dot"></span>أشهر نماذج الذكاء الاصطناعي حسب المجالات</div>
+<h2>الأمن السيبراني · التصميم ثلاثي الأبعاد</h2>
+</div>
+</div>
+<div class="models-grid">
+<div class="model-cat fragment" data-fragment-index="0">
+<div class="cat-banner">
+<img alt="محلل أمن سيبراني أمام شاشات" loading="lazy" src="https://images.pexels.com/photos/5380641/pexels-photo-5380641.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><i class="fa-solid fa-lock"></i></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-shield-halved"></i><span>الأمن السيبراني:</span></div>
+<div class="model-grid">
+<span class="model"><i class="fa-brands fa-microsoft"></i>Microsoft Security Copilot</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Darktrace" data-tried="1" src="https://www.google.com/s2/favicons?domain=darktrace.com&sz=128"/>Darktrace</span>
+<span class="model"><img alt="" class="brand-ico" data-name="CrowdStrike Charlotte AI" data-fb="https://www.google.com/s2/favicons?domain=crowdstrike.com&sz=128" src="https://cdn.simpleicons.org/crowdstrike/white"/>CrowdStrike Charlotte AI</span>
+<span class="model"><i class="fa-brands fa-google"></i>Google SecOps AI</span>
+</div>
+</div>
+</div>
+<div class="model-cat fragment" data-fragment-index="1">
+<div class="cat-banner">
+<img alt="روبوت ثلاثي الأبعاد في مشهد رقمي" loading="lazy" src="https://images.pexels.com/photos/8721318/pexels-photo-8721318.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+<span class="cat-logo"><i class="fa-solid fa-cube"></i></span>
+</div>
+<div class="cat-body">
+<div class="cat-head"><i class="fa-solid fa-cubes"></i><span>التصميم ثلاثي الأبعاد:</span></div>
+<div class="model-grid">
+<span class="model"><img alt="" class="brand-ico fav" data-name="Meshy" data-tried="1" src="https://www.google.com/s2/favicons?domain=meshy.ai&sz=128"/>Meshy</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Tripo AI" data-tried="1" src="https://www.google.com/s2/favicons?domain=tripo3d.ai&sz=128"/>Tripo AI</span>
+<span class="model"><img alt="" class="brand-ico fav" data-name="Rodin" data-tried="1" src="https://www.google.com/s2/favicons?domain=hyper3d.ai&sz=128"/>Rodin</span>
+<span class="model"><i class="fa-brands fa-openai"></i>Point-E</span>
+<span class="model"><i class="fa-brands fa-openai"></i>Shap-E</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 31 · SECTION 8 DIVIDER ══════════════ -->
+<section class="slide divider" data-background-color="#04060f" data-background-opacity="0.36" data-background-video="https://assets.mixkit.co/videos/20961/20961-720.mp4" data-background-video-loop="" data-background-video-muted="" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number fragment">08</div>
+<h2 class="fragment">8. هل وصلنا إلى الذكاء الاصطناعي العام؟</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-infinity"></i></div>
+</section>
+<!-- ══════════════ 32 · AGI ══════════════ -->
+<section class="slide bg-pink" data-transition="fade" data-background-color="#04060f" data-background-opacity="0.16" data-background-video="https://assets.mixkit.co/videos/20961/20961-720.mp4" data-background-video-loop="" data-background-video-muted="">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment" data-fragment-index="0">8. هل وصلنا إلى الذكاء الاصطناعي العام؟</h2>
+<p class="para fragment" data-fragment-index="1">
+                            يشير الذكاء الاصطناعي العام (AGI) إلى نظام افتراضي يستطيع التعلّم والتكيف وأداء مجموعة واسعة من
+                            المهام الفكرية، بدل الاقتصار على مهمة محددة.
+                        </p>
+<p class="para fragment" data-fragment-index="2">
+                            حققت الأنظمة الحديثة تقدمًا كبيرًا في الاستدلال والبرمجة والعلوم، لكنها لا تزال تعاني من أخطاء
+                            وصعوبات في التخطيط الطويل والاعتمادية.
+                        </p>
+<p class="para quote fragment" data-fragment-index="3">
+                            كما أن الذكاء العام لا يعني بالضرورة الوعي؛ فامتلاك قدرات واسعة لا يثبت أن الآلة تشعر أو تمتلك تجربة
+                            ذاتية.
+                        </p>
+</div>
+<div class="visual fragment zoom" data-fragment-index="4">
+<div class="media-frame tall">
+<img alt="وجه إنسان آلي بشري الملامح" loading="lazy" src="https://media.giphy.com/media/sguy34QHiLsh3Qvvcl/giphy.gif"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-brain"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 33 · SECTION 9 DIVIDER ══════════════ -->
+<section class="slide divider bg-war" data-transition="zoom" data-background-color="#04060f" data-background-opacity="0.34" data-background-video="https://assets.mixkit.co/videos/45220/45220-720.mp4" data-background-video-loop="" data-background-video-muted="">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number fragment">09</div>
+<h2 class="fragment">9. الذكاء الاصطناعي والحروب</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+</section>
+<!-- ══════════════ 34 · WAR · PART 1 ══════════════ -->
+<section class="slide bg-war" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment">9. الذكاء الاصطناعي والحروب</h2>
+<p class="para fragment">
+                            تستخدم الجيوش الذكاء الاصطناعي في تحليل المعلومات، والاستطلاع، وتوجيه بعض الأنظمة، ودعم التخطيط
+                            العسكري.
+                        </p>
+<p class="para quote fragment">
+                            وقد يساعد في اكتشاف الألغام والبحث عن المفقودين وتقليل المخاطر على البشر.
+                        </p>
+</div>
+<div class="visual fragment zoom">
+<div class="media-frame tall">
+<video data-autoplay="" loop="" muted="" playsinline="" poster="https://images.pexels.com/photos/8721318/pexels-photo-8721318.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" preload="metadata">
+<source src="https://assets.mixkit.co/videos/45220/45220-720.mp4" type="video/mp4"/>
+</video>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-satellite-dish"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 35 · WAR · PART 2 ══════════════ -->
+<section class="slide bg-war" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<div class="section-tag fragment" data-fragment-index="0">9. الذكاء الاصطناعي والحروب</div>
+<p class="para alert fragment" data-fragment-index="1">
+                            لكن استخدامه في الأسلحة ذاتية التشغيل يثير مخاوف أخلاقية وقانونية، خصوصًا إذا أصبحت الآلات قادرة على
+                            اختيار الأهداف واستخدام القوة دون إشراف بشري مناسب.
+                        </p>
+<p class="para quote fragment" data-fragment-index="2">
+                            لذلك، من الضروري حماية المدنيين وضمان المساءلة واحترام القانون الدولي الإنساني.
+                        </p>
+</div>
+<div class="visual fragment zoom" data-fragment-index="3">
+<div class="media-frame tall">
+<img alt="روبوت بعينين حمراوين أمام شاشات" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8721342/pexels-photo-8721342.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-scale-balanced"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 36 · SECTION 10 DIVIDER ══════════════ -->
+<section class="slide divider bg-gold" data-background-color="#04060f" data-background-image="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" data-background-opacity="0.34" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number two fragment">10</div>
+<h2 class="fragment">10. تأثير الذكاء الاصطناعي في الوظائف</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-briefcase"></i></div>
+</section>
+<!-- ══════════════ 37 · JOBS · PART 1 ══════════════ -->
+<section class="slide bg-gold" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment">10. تأثير الذكاء الاصطناعي في الوظائف</h2>
+<p class="para fragment">
+                            يمكن للذكاء الاصطناعي أتمتة بعض المهام، مما قد يقلل الحاجة إلى بعض الوظائف التقليدية أو يغيّر
+                            طبيعتها.
+                        </p>
+<p class="para quote fragment">
+                            وفي المقابل، يخلق فرصًا جديدة في تطوير البرمجيات وتحليل البيانات والأمن السيبراني والروبوتات.
+                        </p>
+</div>
+<div class="visual fragment zoom">
+<div class="media-frame tall">
+<video data-autoplay="" loop="" muted="" playsinline="" poster="https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" preload="metadata">
+<source src="https://assets.mixkit.co/videos/47257/47257-720.mp4" type="video/mp4"/>
+</video>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-industry"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 38 · JOBS · PART 2 ══════════════ -->
+<section class="slide bg-gold" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<div class="section-tag fragment" data-fragment-index="0">10. تأثير الذكاء الاصطناعي في الوظائف</div>
+<p class="para fragment" data-fragment-index="1">
+                            وسيكون التعلّم المستمر واكتساب المهارات الرقمية من أهم الوسائل للاستعداد لهذه التحولات.
+                        </p>
+<p class="para quote fragment" data-fragment-index="2">
+                            والأرجح أن مستقبل العمل سيعتمد بدرجة متزايدة على تعاون الإنسان مع الأنظمة الذكية، لا على التقنية
+                            وحدها.
+                        </p>
+</div>
+<div class="visual fragment zoom" data-fragment-index="3">
+<div class="media-frame tall">
+<img alt="مطوّر يعمل أمام شاشات متعددة" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-laptop-code"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 39 · SECTION 11 DIVIDER ══════════════ -->
+<section class="slide divider bg-pink" data-background-color="#04060f" data-background-image="https://images.pexels.com/photos/5474037/pexels-photo-5474037.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" data-background-opacity="0.36" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number two fragment">11</div>
+<h2 class="fragment">11. المخاطر والتحديات الأخلاقية</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+</section>
+<!-- ══════════════ 40 · RISKS ══════════════ -->
+<section class="slide bg-pink" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment" data-fragment-index="0">11. المخاطر والتحديات الأخلاقية</h2>
+<p class="para fragment" data-fragment-index="1">رغم إمكاناته، يواجه الذكاء الاصطناعي تحديات مهمة، منها:</p>
+<div class="risk-grid">
+<div class="risk-card fragment" data-fragment-index="2">
+<i class="fa-solid fa-newspaper"></i>
+<span>انتشار المعلومات المضللة والتزييف العميق.</span>
+</div>
+<div class="risk-card fragment" data-fragment-index="3">
+<i class="fa-solid fa-user-secret"></i>
+<span>انتهاك الخصوصية وسوء استخدام البيانات.</span>
+</div>
+<div class="risk-card fragment" data-fragment-index="4">
+<i class="fa-solid fa-scale-balanced"></i>
+<span>التحيّز في القرارات الآلية.</span>
+</div>
+<div class="risk-card fragment" data-fragment-index="5">
+<i class="fa-solid fa-robot"></i>
+<span>الاعتماد المفرط على الأنظمة الذكية.</span>
+</div>
+<div class="risk-card fragment" data-fragment-index="6" style="grid-column: 1 / -1;">
+<i class="fa-solid fa-building-columns"></i>
+<span>تركّز القوة التقنية والاقتصادية في أيدي جهات محدودة.</span>
+</div>
+</div>
+</div>
+<div class="visual fragment zoom" data-fragment-index="7">
+<div class="media-frame tall">
+<img alt="روبوت بعينين حمراوين" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8721342/pexels-photo-8721342.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-triangle-exclamation"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 41 · RISKS · GUARDRAILS ══════════════ -->
+<section class="slide bg-pink" data-background-image="https://images.pexels.com/photos/8438919/pexels-photo-8438919.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-background-opacity="0.12" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<div class="section-tag fragment">11. المخاطر والتحديات الأخلاقية</div>
+<h2 class="fragment">حماية الإنسان أولًا</h2>
+<p class="para quote fragment">
+                            وللحد من هذه المخاطر، يجب تعزيز الشفافية، وحماية البيانات، واختبار الأنظمة، وتوفير إشراف بشري
+                            ومحاسبة واضحة.
+                        </p>
+<div class="logo-cloud">
+<span class="model fragment"><i class="fa-solid fa-eye"></i> الشفافية</span>
+<span class="model fragment"><i class="fa-solid fa-shield-halved"></i> حماية البيانات</span>
+<span class="model fragment"><i class="fa-solid fa-vial-circle-check"></i> اختبار الأنظمة</span>
+<span class="model fragment"><i class="fa-solid fa-user-check"></i> إشراف بشري</span>
+<span class="model fragment"><i class="fa-solid fa-gavel"></i> محاسبة واضحة</span>
+</div>
+</div>
+<div class="visual fragment zoom">
+<div class="media-frame tall">
+<video data-autoplay="" loop="" muted="" playsinline="" poster="https://images.pexels.com/photos/5474037/pexels-photo-5474037.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" preload="metadata">
+<source src="https://assets.mixkit.co/videos/49042/49042-720.mp4" type="video/mp4"/>
+</video>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-shield-halved"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 42 · SECTION 12 DIVIDER ══════════════ -->
+<section class="slide divider" data-transition="zoom" data-background-color="#04060f" data-background-opacity="0.3" data-background-video="https://assets.mixkit.co/videos/31771/31771-720.mp4" data-background-video-loop="" data-background-video-muted="">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number two fragment">12</div>
+<h2 class="fragment">12. مستقبل الذكاء الاصطناعي</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-rocket"></i></div>
+</section>
+<!-- ══════════════ 43 · FUTURE · PART 1 ══════════════ -->
+<section class="slide" data-background-color="#04060f" data-background-opacity="0.16" data-background-video="https://assets.mixkit.co/videos/31771/31771-720.mp4" data-background-video-loop="" data-background-video-muted="" data-transition="fade">
+<div class="inner split wide-copy">
+<div class="copy">
+<h2 class="fragment" data-fragment-index="0">12. مستقبل الذكاء الاصطناعي</h2>
+<p class="para fragment" data-fragment-index="1">
+                            من المتوقع أن يتوسع استخدام الذكاء الاصطناعي في الطب والتعليم والبحث العلمي والنقل والصناعة.
+                        </p>
+<p class="para fragment" data-fragment-index="2">
+                            وقد تصبح الأنظمة أكثر قدرة على فهم أنواع متعددة من المعلومات، واستخدام الأدوات، وتنفيذ مهام متتابعة.
+                        </p>
+<div class="logo-cloud">
+<span class="model fragment" data-fragment-index="3"><i class="fa-solid fa-stethoscope"></i> الطب</span>
+<span class="model fragment" data-fragment-index="4"><i class="fa-solid fa-graduation-cap"></i> التعليم</span>
+<span class="model fragment" data-fragment-index="5"><i class="fa-solid fa-flask"></i> البحث العلمي</span>
+<span class="model fragment" data-fragment-index="6"><i class="fa-solid fa-train-subway"></i> النقل</span>
+<span class="model fragment" data-fragment-index="7"><i class="fa-solid fa-industry"></i> الصناعة</span>
+</div>
+</div>
+<div class="visual fragment zoom" data-fragment-index="8">
+<div class="media-frame tall">
+<img alt="مجسم شبكي يمثل الذكاء الاصطناعي" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8438918/pexels-photo-8438918.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-rocket"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 44 · FUTURE · PART 2 ══════════════ -->
+<section class="slide" data-transition="fade">
+<div class="inner split reverse">
+<div class="visual fragment zoom" data-fragment-index="3">
+<div class="media-frame tall">
+<img alt="خريطة رقمية متوهجة" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8438922/pexels-photo-8438922.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-earth-americas"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+<div class="copy">
+<div class="section-tag fragment" data-fragment-index="0">12. مستقبل الذكاء الاصطناعي</div>
+<p class="para quote fragment" data-fragment-index="1">
+                            لكن المستقبل لن تحدده القدرة التقنية وحدها، بل ستؤثر فيه القرارات البشرية والقوانين ومدى توزيع فوائد
+                            التكنولوجيا بصورة عادلة.
+                        </p>
+<div class="closing-bar fragment" data-fragment-index="2">
+<i class="fa-solid fa-graduation-cap"></i>
+<span>ومن المهم أن تستثمر الدول في التعليم والبحث العلمي والبنية التحتية حتى لا تقتصر على استهلاك
+                                التكنولوجيا التي يطوّرها الآخرون.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 45 · CONCLUSION DIVIDER ══════════════ -->
+<section class="slide divider bg-gold" data-background-color="#04060f" data-background-image="https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" data-background-opacity="0.34" data-transition="zoom">
+<div class="inner">
+<div class="divider-copy">
+<div class="section-number fragment">END</div>
+<h2 class="fragment">خاتمة</h2>
+<div class="divider-rule fragment"></div>
+</div>
+</div>
+<div class="corner-icon"><i class="fa-solid fa-flag-checkered"></i></div>
+</section>
+<!-- ══════════════ 46 · CONCLUSION · PART 1 ══════════════ -->
+<section class="slide bg-gold" data-transition="fade">
+<div class="inner split">
+<div class="copy">
+<h2 class="fragment" data-fragment-index="0">خاتمة</h2>
+<p class="para fragment" data-fragment-index="1">
+                            يمثل الذكاء الاصطناعي مرحلة مهمة في تاريخ البشرية؛ فقد انتقل من حلم قديم إلى تقنية تؤثر في مختلف
+                            جوانب الحياة.
+                        </p>
+<p class="para fragment" data-fragment-index="2">
+                            وهو يحمل فرصًا كبيرة لتحسين الطب والتعليم وتسريع الاكتشافات العلمية، لكنه يفرض تحديات تتعلق بالوظائف
+                            والخصوصية والأمن والبيئة.
+                        </p>
+<div class="logo-cloud">
+<span class="model fragment" data-fragment-index="3"><i class="fa-solid fa-heart-pulse"></i> الطب</span>
+<span class="model fragment" data-fragment-index="4"><i class="fa-solid fa-book-open"></i> التعليم</span>
+<span class="model fragment" data-fragment-index="5"><i class="fa-solid fa-microscope"></i> الاكتشافات العلمية</span>
+<span class="model fragment" data-fragment-index="6"><i class="fa-solid fa-triangle-exclamation"></i> الوظائف والخصوصية والأمن والبيئة</span>
+</div>
+</div>
+<div class="visual fragment zoom" data-fragment-index="7">
+<div class="media-frame tall">
+<img alt="تجريد رقمي متوهج" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/8438921/pexels-photo-8438921.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-flag-checkered"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 47 · FINAL QUOTE ══════════════ -->
+<section class="slide bg-gold" data-background-image="https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" data-background-opacity="0.14" data-transition="fade">
+<div class="inner quote-layout">
+<div class="copy">
+<span class="quote-mark fragment" data-fragment-index="0">”</span>
+<p class="quote-text fragment" data-fragment-index="1">
+                            لذلك، لا يكفي أن نسأل عمّا تستطيع الآلات فعله، بل يجب أن نسأل أيضًا كيف نوجّه قدراتها لخدمة الإنسان.
+                        </p>
+<p class="quote-text fragment" data-fragment-index="2" style="margin-top: 22px;">
+<strong>إن مستقبل الذكاء الاصطناعي لن يعتمد على مدى ذكاء الآلات فقط، بل على حكمة الإنسان في استخدامها
+                                وتحديد حدودها.</strong>
+</p>
+</div>
+<div class="visual fragment zoom" data-fragment-index="3">
+<div class="media-frame tall">
+<img alt="رأس روبوت أبيض" class="kenburns" loading="lazy" src="https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000"/>
+<div class="scanline"></div>
+<div class="media-badge"><i class="fa-solid fa-quote-right"></i></div>
+<div class="media-pulse"><span></span></div>
+</div>
+</div>
+</div>
+</section>
+<!-- ══════════════ 48 · END ══════════════ -->
+<section class="slide end-slide" data-background-color="#04060f" data-background-opacity="0.26" data-background-video="https://assets.mixkit.co/videos/31510/31510-720.mp4" data-background-video-loop="" data-background-video-muted="" data-transition="zoom">
+<div class="inner">
+<div class="end-word">AI</div>
+<div class="end-orb fragment zoom" data-fragment-index="1">
+<img alt="رأس روبوت أبيض" loading="lazy" src="https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800"/>
+</div>
+<div class="hero-kicker fragment" data-fragment-index="0" style="position: absolute; bottom: 8%;">
+<span class="spark"></span> Artificial Intelligence
+                    </div>
+</div>
+</section>
+<!-- ══════════════ 49 · AUTHORS ══════════════ -->
+<section class="slide authors-slide" data-background-color="#04060f" data-background-opacity="0.22" data-background-video="https://assets.mixkit.co/videos/31510/31510-720.mp4" data-background-video-loop="" data-background-video-muted="" data-transition="zoom">
+<div class="inner">
+<!-- AUTHORS: write data-name / data-role / data-photo (image URL or file path) on each card to fix them in the file,
+     or just click the photo / name while presenting — it is saved in your browser. Copy a card block to add more authors. -->
+<div class="authors-head">
+<div class="eyebrow"><span class="dot"></span>إعداد وتقديم</div>
+<h2>فريق العمل</h2>
+</div>
+<div class="authors-row">
+<article class="author-card fragment zoom" data-name="" data-role="" data-photo="">
+<div class="photo-ring"><div class="photo-wrap" tabindex="0" role="button" aria-label="إضافة صورة المؤلف"><img alt="صورة المؤلف"/><i class="fa-solid fa-user ph"></i><span class="add"><i class="fa-solid fa-camera"></i></span></div></div>
+<div class="a-name" contenteditable="true" spellcheck="false" data-ph="اسم المؤلف 1"></div>
+<div class="a-role" contenteditable="true" spellcheck="false" data-ph="التخصص / الدور"></div>
+</article>
+<article class="author-card fragment zoom" data-name="" data-role="" data-photo="">
+<div class="photo-ring"><div class="photo-wrap" tabindex="0" role="button" aria-label="إضافة صورة المؤلف"><img alt="صورة المؤلف"/><i class="fa-solid fa-user ph"></i><span class="add"><i class="fa-solid fa-camera"></i></span></div></div>
+<div class="a-name" contenteditable="true" spellcheck="false" data-ph="اسم المؤلف 2"></div>
+<div class="a-role" contenteditable="true" spellcheck="false" data-ph="التخصص / الدور"></div>
+</article>
+<article class="author-card fragment zoom" data-name="" data-role="" data-photo="">
+<div class="photo-ring"><div class="photo-wrap" tabindex="0" role="button" aria-label="إضافة صورة المؤلف"><img alt="صورة المؤلف"/><i class="fa-solid fa-user ph"></i><span class="add"><i class="fa-solid fa-camera"></i></span></div></div>
+<div class="a-name" contenteditable="true" spellcheck="false" data-ph="اسم المؤلف 3"></div>
+<div class="a-role" contenteditable="true" spellcheck="false" data-ph="التخصص / الدور"></div>
+</article>
+<article class="author-card fragment zoom" data-name="" data-role="" data-photo="">
+<div class="photo-ring"><div class="photo-wrap" tabindex="0" role="button" aria-label="إضافة صورة المؤلف"><img alt="صورة المؤلف"/><i class="fa-solid fa-user ph"></i><span class="add"><i class="fa-solid fa-camera"></i></span></div></div>
+<div class="a-name" contenteditable="true" spellcheck="false" data-ph="اسم المؤلف 3"></div>
+<div class="a-role" contenteditable="true" spellcheck="false" data-ph="التخصص / الدور"></div>
+</article>
+</div>
+<div class="authors-hint">اضغط على الصورة لإضافتها، وعلى الاسم لكتابته</div>
+<div class="brand-marquee"><div class="brand-track"><div class="logo-tile"><i class="fa-brands fa-openai"></i>ChatGPT</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Claude" data-fb="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" src="https://cdn.simpleicons.org/anthropic/white"/>Claude</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Gemini" data-fb="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128" src="https://cdn.simpleicons.org/googlegemini/white"/>Gemini</div><div class="logo-tile"><i class="fa-brands fa-meta"></i>Llama</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="DeepSeek" data-fb="https://www.google.com/s2/favicons?domain=deepseek.com&sz=128" src="https://cdn.simpleicons.org/deepseek/white"/>DeepSeek</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Qwen" data-fb="https://www.google.com/s2/favicons?domain=qwen.ai&sz=128" src="https://cdn.simpleicons.org/qwen/white"/>Qwen</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Mistral" data-fb="https://www.google.com/s2/favicons?domain=mistral.ai&sz=128" src="https://cdn.simpleicons.org/mistralai/white"/>Mistral</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Perplexity" data-fb="https://www.google.com/s2/favicons?domain=perplexity.ai&sz=128" src="https://cdn.simpleicons.org/perplexity/white"/>Perplexity</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Midjourney" data-fb="https://www.google.com/s2/favicons?domain=midjourney.com&sz=128" src="https://cdn.simpleicons.org/midjourney/white"/>Midjourney</div><div class="logo-tile"><i class="fa-brands fa-openai"></i>ChatGPT</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Claude" data-fb="https://www.google.com/s2/favicons?domain=anthropic.com&sz=128" src="https://cdn.simpleicons.org/anthropic/white"/>Claude</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Gemini" data-fb="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128" src="https://cdn.simpleicons.org/googlegemini/white"/>Gemini</div><div class="logo-tile"><i class="fa-brands fa-meta"></i>Llama</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="DeepSeek" data-fb="https://www.google.com/s2/favicons?domain=deepseek.com&sz=128" src="https://cdn.simpleicons.org/deepseek/white"/>DeepSeek</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Qwen" data-fb="https://www.google.com/s2/favicons?domain=qwen.ai&sz=128" src="https://cdn.simpleicons.org/qwen/white"/>Qwen</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Mistral" data-fb="https://www.google.com/s2/favicons?domain=mistral.ai&sz=128" src="https://cdn.simpleicons.org/mistralai/white"/>Mistral</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Perplexity" data-fb="https://www.google.com/s2/favicons?domain=perplexity.ai&sz=128" src="https://cdn.simpleicons.org/perplexity/white"/>Perplexity</div><div class="logo-tile"><img alt="" class="brand-ico" data-name="Midjourney" data-fb="https://www.google.com/s2/favicons?domain=midjourney.com&sz=128" src="https://cdn.simpleicons.org/midjourney/white"/>Midjourney</div></div></div>
+</div>
+</section>
+
+</div>
+</div>
+<div aria-live="polite" id="fragment-sound-status" style="position:fixed;right:18px;bottom:18px;z-index:9999;padding:8px 12px;border-radius:10px;background:rgba(10,15,30,.88);border:1px solid rgba(125,211,252,.35);color:#e5f7ff;font:12px/1.3 sans-serif;opacity:0;pointer-events:none;transition:opacity .2s;">Fragment sound: ON</div>
+<style>#fragment-sound-status.show{opacity:1!important}</style>
+<script src="dist/reveal.js"></script>
+<script>
+        // A short, soft synthesized sound plays whenever a fragment is revealed.
+        // Varied synthesized sounds for fragments; visual/image fragments are revealed BEFORE text on each slide.
+        (function enableFragmentSounds() {
+            let audioContext = null;
+            let soundEnabled = true;
+            let soundIndex = 0;
+            let lastSoundAt = 0;
+            const soundTypes = ['softChime', 'blip', 'rising', 'woodTap', 'sparkle', 'bassPulse', 'doubleNote'];
+
+            function getAudioContext() {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return null;
+                if (!audioContext) audioContext = new AudioContextClass();
+                if (audioContext.state === 'suspended') audioContext.resume();
+                return audioContext;
+            }
+
+            function tone(ctx, frequency, start, duration, type, volume, endFrequency) {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(frequency, start);
+                if (endFrequency) osc.frequency.exponentialRampToValueAtTime(Math.max(30, endFrequency), start + duration);
+                gain.gain.setValueAtTime(0.0001, start);
+                gain.gain.exponentialRampToValueAtTime(volume, start + Math.min(0.012, duration * 0.25));
+                gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(start); osc.stop(start + duration + 0.01);
+            }
+
+            function playFragmentSound(event) {
+                if (!soundEnabled) return;
+                const nowMs = Date.now();
+                if (nowMs - lastSoundAt < 45) return;
+                lastSoundAt = nowMs;
+                try {
+                    const ctx = getAudioContext();
+                    if (!ctx) return;
+                    const t = ctx.currentTime + 0.005;
+                    const type = soundTypes[soundIndex++ % soundTypes.length];
+                    const imageFragment = event && event.fragment && event.fragment.querySelector && event.fragment.querySelector('img');
+                    const pitch = 1 + ((soundIndex % 5) - 2) * 0.035;
+                    // Slightly richer, longer chime for image reveals.
+                    if (imageFragment) {
+                        tone(ctx, 880 * pitch, t, 0.16, 'sine', 0.055, 1320 * pitch);
+                        tone(ctx, 1320 * pitch, t + 0.045, 0.19, 'triangle', 0.026, 1760 * pitch);
+                        return;
+                    }
+                    switch (type) {
+                        case 'softChime':
+                            tone(ctx, 740 * pitch, t, 0.12, 'sine', 0.045, 560 * pitch); break;
+                        case 'blip':
+                            tone(ctx, 520 * pitch, t, 0.075, 'triangle', 0.04, 760 * pitch); break;
+                        case 'rising':
+                            tone(ctx, 430 * pitch, t, 0.15, 'sine', 0.04, 920 * pitch); break;
+                        case 'woodTap':
+                            tone(ctx, 280 * pitch, t, 0.055, 'triangle', 0.05, 170 * pitch); break;
+                        case 'sparkle':
+                            tone(ctx, 980 * pitch, t, 0.08, 'sine', 0.032, 1450 * pitch);
+                            tone(ctx, 1480 * pitch, t + 0.035, 0.10, 'sine', 0.022, 1180 * pitch); break;
+                        case 'bassPulse':
+                            tone(ctx, 190 * pitch, t, 0.12, 'sine', 0.055, 110 * pitch); break;
+                        case 'doubleNote':
+                            tone(ctx, 620 * pitch, t, 0.07, 'triangle', 0.035, 620 * pitch);
+                            tone(ctx, 820 * pitch, t + 0.065, 0.08, 'triangle', 0.032, 980 * pitch); break;
+                    }
+                } catch (error) { /* Audio is optional; slides remain usable without it. */ }
+            }
+
+            function unlockAudio() { try { getAudioContext(); } catch (error) {} }
+            document.addEventListener('keydown', unlockAudio, { once: true });
+            document.addEventListener('click', unlockAudio, { once: true });
+
+            // Bind directly: this script is at the end of the document, after DOMContentLoaded.
+            if (window.Reveal && typeof Reveal.on === 'function') {
+                Reveal.on('fragmentshown', playFragmentSound);
+            }
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key && event.key.toLowerCase() === 'm' && !event.ctrlKey && !event.altKey && !event.metaKey) {
+                    soundEnabled = !soundEnabled;
+                    const notice = document.getElementById('fragment-sound-status');
+                    if (notice) {
+                        notice.textContent = soundEnabled ? 'Fragment sounds: ON' : 'Fragment sounds: OFF';
+                        notice.classList.add('show');
+                        window.setTimeout(() => notice.classList.remove('show'), 1000);
+                    }
+                }
+            });
+        })();
+
+        // Add a lightweight animated background layer without blocking slide interaction.
+        (function addAmbientLayer() {
+            if (!document.querySelector('.ai-ambient-layer')) {
+                const layer = document.createElement('div');
+                layer.className = 'ai-ambient-layer';
+                layer.setAttribute('aria-hidden', 'true');
+                layer.innerHTML = '<div class="ambient-grid"></div><div class="ambient-orb orb-cyan"></div><div class="ambient-orb orb-violet"></div><div class="ambient-orb orb-pink"></div><div class="ambient-scan"></div>';
+                document.body.prepend(layer);
+            }
+        })();
+
+        // On every slide, reveal the main visual FIRST, then reveal text and other content.
+        // Explicit fragment indexes ensure Reveal.js uses the intended sequence.
+        (function prioritizeImagesBeforeText() {
+            document.querySelectorAll('.reveal .slides section.slide').forEach(function (slide) {
+                const fragments = Array.from(slide.querySelectorAll('.fragment'))
+                    .filter(function (el) { return !el.closest('section.slide section.slide'); });
+                const visualFragments = [];
+                const otherFragments = [];
+                fragments.forEach(function (el) {
+                    const isVisual = el.matches('.visual, .end-orb, .image-fragment') ||
+                        !!el.querySelector('img, video, picture');
+                    (isVisual ? visualFragments : otherFragments).push(el);
+                });
+                visualFragments.concat(otherFragments).forEach(function (el, index) {
+                    el.setAttribute('data-fragment-index', String(index));
+                });
+            });
+        })();
+
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            slideNumber: "c/t",
+            autoPlayMedia: true,
+
+            /*
+             * Use percentage-based dimensions so Reveal's built-in
+             * scale transform fits the presentation to ANY viewport
+             * without stretching or clipping elements.
+             */
+            width: "100%",
+            height: "100%",
+            margin: 0,
+            minScale: 0.2,
+            maxScale: 3,
+
+            center: false,
+            transition: "fade",
+            backgroundTransition: "fade",
+        });
+    </script>
+<script id="enhance-js">
+/* ═══ ENHANCEMENT LAYER ═══ */
+(function () {
+  'use strict';
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[(Math.random() * a.length) | 0];
+
+  /* ── 1. Brand icon fallback chain: Simple Icons → official favicon → letter ── */
+  document.addEventListener('error', function (e) {
+    const t = e.target;
+    if (!t || t.tagName !== 'IMG' || !t.classList.contains('brand-ico')) return;
+    if (t.dataset.fb && !t.dataset.tried) {
+      t.dataset.tried = '1'; t.classList.add('fav'); t.src = t.dataset.fb;
+    } else {
+      const s = document.createElement('span');
+      s.className = 'letter'; s.textContent = (t.dataset.name || '?').trim().charAt(0).toUpperCase();
+      t.replaceWith(s);
+    }
+  }, true);
+
+  /* ── 2. Particle engine (one canvas, moved into the active slide) ── */
+  const PAL = {
+    cyan: ['#22d3ee', '#38bdf8', '#8b5cf6'], mint: ['#34d399', '#a3e635', '#22d3ee'],
+    gold: ['#fbbf24', '#f59e0b', '#fde68a'], pink: ['#f472b6', '#c084fc', '#8b5cf6'],
+    war: ['#fb7185', '#ef4444', '#f97316']
+  };
+  // [from, to, mode, palette] — chosen to match each section's meaning
+  const THEMES = [
+    [1, 1, 'stars', 'cyan'], [2, 3, 'network', 'cyan'], [4, 6, 'binary', 'mint'], [7, 9, 'dust', 'gold'],
+    [10, 12, 'network', 'pink'], [13, 14, 'binary', 'cyan'], [15, 16, 'bubbles', 'mint'], [17, 19, 'stars', 'cyan'],
+    [20, 22, 'leaves', 'mint'], [23, 30, 'network', 'cyan'], [31, 32, 'stars', 'pink'], [33, 35, 'embers', 'war'],
+    [36, 38, 'dust', 'gold'], [39, 41, 'bubbles', 'pink'], [42, 44, 'stars', 'cyan'], [45, 47, 'dust', 'gold'],
+    [48, 48, 'stars', 'cyan'], [49, 49, 'confetti', 'pink']
+  ];
+  const WAVE = { cyan: '#22d3ee', mint: '#34d399', gold: '#fbbf24', pink: '#f472b6', war: '#fb7185' };
+
+  const cv = document.createElement('canvas');
+  cv.id = 'fx-canvas'; cv.setAttribute('aria-hidden', 'true');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0, dpr = 1, P = [], B = [], mode = '', pal = PAL.cyan, raf = 0, lastT = 0, host = null;
+  const mouse = { x: -9999, y: -9999 };
+
+  function spawn(p, first) {
+    const c = pick(pal);
+    switch (mode) {
+      case 'network': return Object.assign(p, { x: rnd(0, W), y: rnd(0, H), vx: rnd(-.3, .3), vy: rnd(-.3, .3), r: rnd(1, 2.5), c });
+      case 'dust': return Object.assign(p, { x: rnd(0, W), y: first ? rnd(0, H) : H + 10, vx: rnd(-.15, .15), vy: -rnd(.1, .45), r: rnd(.7, 2.8), ph: rnd(0, 6.28), c });
+      case 'embers': return Object.assign(p, { x: rnd(0, W), y: first ? rnd(0, H) : H + 10, vx: rnd(-.5, .5), vy: -rnd(.6, 2.3), r: rnd(.8, 2.8), life: first ? rnd(.2, 1) : 1, dec: rnd(.002, .008), ph: rnd(0, 6.28), c });
+      case 'stars': return Object.assign(p, { x: rnd(-1, 1), y: rnd(-1, 1), z: first ? rnd(.05, 1) : 1, c });
+      case 'bubbles': { const r = rnd(7, 28); return Object.assign(p, { x: rnd(0, W), y: first ? rnd(0, H) : H + r, r, vy: -rnd(.2, .7), ph: rnd(0, 6.28), ws: rnd(.01, .03), c }); }
+      case 'leaves': return Object.assign(p, { x: rnd(0, W), y: first ? rnd(0, H) : -20, vy: rnd(.35, 1.1), ph: rnd(0, 6.28), rot: rnd(0, 6.28), vr: rnd(-.02, .02), s: rnd(8, 18), c });
+      case 'confetti': return Object.assign(p, { x: rnd(0, W), y: first ? rnd(0, H) : -12, vx: rnd(-.4, .4), vy: rnd(.8, 2.2), w: rnd(5, 10), h: rnd(3, 6), rot: rnd(0, 6.28), vr: rnd(-.08, .08), c: pick(['#22d3ee', '#f472b6', '#fbbf24', '#8b5cf6', '#a3e635']) });
+      case 'binary': return Object.assign(p, { x: rnd(0, W), y: first ? rnd(-H, H) : rnd(-H * .5, 0), v: rnd(1.2, 3.2), len: 9, ch: Array.from({ length: 9 }, () => Math.random() < .5 ? '0' : '1'), c });
+    }
+    return p;
+  }
+
+  function build() {
+    const area = W * H;
+    const n = { network: Math.min(100, Math.max(45, area / 17000)), dust: 90, embers: 100, stars: 150, bubbles: 28, leaves: 40, confetti: 90, binary: Math.floor(W / 30) }[mode] || 60;
+    P = Array.from({ length: n | 0 }, () => spawn({}, true));
+    B = [];
+    if (mode === 'binary') ctx.font = '15px "Space Grotesk",monospace';
+  }
+
+  function resize() {
+    if (!host) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = host.clientWidth; H = host.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  }
+
+  function repel(p, rad, f) {
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+    if (d2 < rad * rad && d2 > 1) { const d = Math.sqrt(d2), k = (1 - d / rad) * f; p.x += dx / d * k; p.y += dy / d * k; }
+  }
+
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(2.5, (t - lastT) / 16.67 || 1); lastT = t;
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    if (mode === 'network') {
+      for (const p of P) {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        repel(p, 110, 1.6);
+      }
+      ctx.lineWidth = 1;
+      for (let i = 0; i < P.length; i++) {
+        const a = P[i];
+        for (let j = i + 1; j < P.length; j++) {
+          const b = P[j], dx = a.x - b.x, dy = a.y - b.y, d = dx * dx + dy * dy;
+          if (d < 15600) { ctx.strokeStyle = a.c; ctx.globalAlpha = (1 - d / 15600) * .35; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        }
+        const mx = a.x - mouse.x, my = a.y - mouse.y, md = mx * mx + my * my;
+        if (md < 28900) { ctx.strokeStyle = '#fff'; ctx.globalAlpha = (1 - md / 28900) * .5; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        ctx.globalAlpha = .85; ctx.fillStyle = a.c; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
+      }
+    } else if (mode === 'dust') {
+      for (const p of P) {
+        p.x += p.vx * dt + Math.sin(t / 900 + p.ph) * .15; p.y += p.vy * dt; repel(p, 90, 1.2);
+        if (p.y < -10) spawn(p);
+        ctx.globalAlpha = .22 + .4 * Math.abs(Math.sin(t / 1100 + p.ph)); ctx.fillStyle = p.c;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+      }
+    } else if (mode === 'embers') {
+      for (const p of P) {
+        p.x += (p.vx + Math.sin(t / 400 + p.ph) * .4) * dt; p.y += p.vy * dt; p.life -= p.dec * dt;
+        if (p.life <= 0 || p.y < -10) spawn(p);
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+        g.addColorStop(0, p.c); g.addColorStop(1, 'transparent');
+        ctx.globalAlpha = Math.max(0, p.life) * (.6 + .4 * Math.sin(t / 90 + p.ph)); ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, 6.283); ctx.fill();
+      }
+    } else if (mode === 'stars') {
+      const cx = W / 2 + (mouse.x > -999 ? (mouse.x - W / 2) * .06 : 0), cy = H / 2 + (mouse.y > -999 ? (mouse.y - H / 2) * .06 : 0), sc = Math.max(W, H) * .5;
+      ctx.lineCap = 'round';
+      for (const p of P) {
+        const z0 = p.z; p.z -= .0045 * dt;
+        if (p.z <= .02) { spawn(p); continue; }
+        const x0 = cx + p.x / z0 * sc * .45, y0 = cy + p.y / z0 * sc * .45, x1 = cx + p.x / p.z * sc * .45, y1 = cy + p.y / p.z * sc * .45;
+        if (x1 < 0 || x1 > W || y1 < 0 || y1 > H) { spawn(p); continue; }
+        ctx.globalAlpha = Math.min(.9, (1 - p.z) * 1.1); ctx.strokeStyle = p.c; ctx.lineWidth = (1 - p.z) * 2.2 + .3;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      }
+    } else if (mode === 'bubbles') {
+      ctx.globalCompositeOperation = 'source-over';
+      for (const p of P) {
+        p.ph += p.ws * dt; p.x += Math.sin(p.ph) * .5; p.y += p.vy * dt; repel(p, 100, 1.5);
+        if (p.y < -p.r * 2) spawn(p);
+        ctx.strokeStyle = p.c; ctx.fillStyle = p.c; ctx.lineWidth = 1.4;
+        ctx.globalAlpha = .06; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        ctx.globalAlpha = .4; ctx.stroke();
+        ctx.globalAlpha = .55; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * .72, 3.6, 4.5); ctx.stroke();
+      }
+    } else if (mode === 'leaves') {
+      ctx.globalCompositeOperation = 'source-over';
+      for (const p of P) {
+        p.ph += .02 * dt; p.rot += p.vr * dt; p.x += Math.sin(p.ph) * .8 * dt; p.y += p.vy * dt;
+        if (p.y > H + 20) spawn(p);
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot + Math.sin(p.ph) * .6);
+        ctx.fillStyle = p.c; ctx.globalAlpha = .32; ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .45, 0, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = '#d1fae5'; ctx.globalAlpha = .35; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-p.s, 0); ctx.lineTo(p.s, 0); ctx.stroke();
+        ctx.restore();
+      }
+    } else if (mode === 'confetti') {
+      ctx.globalCompositeOperation = 'source-over';
+      for (const p of P) {
+        p.x += (p.vx + Math.sin(t / 700 + p.rot) * .5) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+        if (p.y > H + 12) spawn(p);
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = .75; ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.rot * 2) + .2)); ctx.restore();
+      }
+    } else if (mode === 'binary') {
+      ctx.globalCompositeOperation = 'source-over'; ctx.font = '15px "Space Grotesk",monospace';
+      for (const p of P) {
+        p.y += p.v * dt;
+        if (Math.random() < .03) p.ch[(Math.random() * p.len) | 0] = Math.random() < .5 ? '0' : '1';
+        if (p.y - p.len * 17 > H) { spawn(p); p.y = rnd(-200, 0); }
+        ctx.fillStyle = p.c;
+        for (let j = 0; j < p.len; j++) { ctx.globalAlpha = (1 - j / p.len) * (j === 0 ? .9 : .38); ctx.fillText(p.ch[j], p.x, p.y - j * 17); }
+      }
+    }
+    // sparks released when a fragment is revealed
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = B.length - 1; i >= 0; i--) {
+      const s = B[i]; s.x += s.vx * dt; s.y += s.vy * dt; s.vy += .05 * dt; s.life -= .022 * dt;
+      if (s.life <= 0) { B.splice(i, 1); continue; }
+      ctx.globalAlpha = s.life; ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(s.x, s.y, 2.2 * s.life + .4, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+
+  function start() { if (!raf && !reduce) raf = requestAnimationFrame(frame); }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  window.addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
+  document.addEventListener('mousemove', e => {
+    if (!host) return;
+    const r = host.getBoundingClientRect();
+    mouse.x = (e.clientX - r.left) * (W / r.width); mouse.y = (e.clientY - r.top) * (H / r.height);
+  });
+  document.addEventListener('mouseleave', () => { mouse.x = mouse.y = -9999; });
+
+  function burst(el) {
+    if (!host || reduce) return;
+    const r = el.getBoundingClientRect(), h = host.getBoundingClientRect();
+    const x = (r.left + r.width / 2 - h.left) * (W / h.width), y = (r.top + r.height / 2 - h.top) * (H / h.height);
+    for (let i = 0; i < 18; i++) { const a = rnd(0, 6.283), v = rnd(1.5, 5); B.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, life: 1, c: pick(pal) }); }
+  }
+
+  /* ── 3. Floating icons that match each section's meaning ── */
+  const ICONS = [
+    [1, 1, ['brain', 'microchip', 'robot', 'atom', 'wand-magic-sparkles', 'bolt']],
+    [2, 3, ['lightbulb', 'brain', 'comments', 'book', 'atom']],
+    [4, 6, ['brain', 'circle-nodes', 'eye', 'gears', 'cube']],
+    [7, 9, ['hourglass-half', 'scroll', 'landmark', 'gears', 'clock', 'book-open']],
+    [10, 12, ['graduation-cap', 'flask', 'chess', 'trophy', 'lightbulb', 'microchip']],
+    [13, 14, ['database', 'server', 'microchip', 'chart-line', 'network-wired', 'bolt']],
+    [15, 16, ['stethoscope', 'graduation-cap', 'car', 'language', 'shield-halved', 'cart-shopping', 'heart-pulse']],
+    [17, 19, ['earth-americas', 'microchip', 'server', 'flag', 'chart-line', 'rocket']],
+    [20, 22, ['leaf', 'bolt', 'droplet', 'temperature-half', 'wind', 'seedling', 'solar-panel', 'cloud']],
+    [23, 30, ['cubes', 'robot', 'code', 'music', 'image', 'film', 'microphone', 'language']],
+    [31, 32, ['brain', 'infinity', 'atom', 'star', 'rocket']],
+    [33, 35, ['satellite-dish', 'shield-halved', 'triangle-exclamation', 'crosshairs', 'scale-balanced']],
+    [36, 38, ['briefcase', 'gears', 'user-tie', 'graduation-cap', 'robot', 'handshake']],
+    [39, 41, ['shield-halved', 'scale-balanced', 'lock', 'user-shield', 'eye-slash', 'fingerprint', 'triangle-exclamation']],
+    [42, 44, ['rocket', 'road', 'lightbulb', 'earth-asia', 'seedling', 'star']],
+    [45, 47, ['heart', 'handshake', 'hands-holding', 'seedling', 'lightbulb']],
+    [48, 48, ['brain', 'robot', 'star', 'wand-magic-sparkles']],
+    [49, 49, ['star', 'heart', 'pen-nib', 'lightbulb', 'award']]
+  ];
+  function floaters(slide, idx, col) {
+    slide.querySelectorAll(':scope > .fx-floaters').forEach(n => n.remove());
+    const set = ICONS.find(r => idx >= r[0] && idx <= r[1]); if (!set || reduce) return;
+    const box = document.createElement('div'); box.className = 'fx-floaters'; box.setAttribute('aria-hidden', 'true');
+    const n = Math.min(9, set[2].length + 3);
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('i'); el.className = 'fa-solid fa-' + set[2][i % set[2].length];
+      const left = i % 2 ? rnd(2, 20) : rnd(78, 95);
+      el.style.cssText = `left:${left}%;top:${rnd(6, 88)}%;--s:${rnd(30, 74)}px;--fxc:${col};--d:${rnd(11, 20)}s;--dl:${-rnd(0, 10)}s;--dx:${rnd(-30, 30)}px;--dy:${rnd(-60, -20)}px;--r:${rnd(-20, 20)}deg`;
+      box.appendChild(el);
+    }
+    slide.insertBefore(box, slide.firstChild);
+  }
+
+  /* ── 4. Vector "GIF" scenes on section dividers ── */
+  const C = { cy: '#22d3ee', vi: '#8b5cf6', pk: '#f472b6', go: '#fbbf24', gr: '#34d399', rd: '#fb7185' };
+  const svg = (inner, defs) => `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" stroke-linecap="round" stroke-linejoin="round">${defs ? '<defs>' + defs + '</defs>' : ''}${inner}</svg>`;
+  function neural(layers, col) {
+    const xs = layers.map((_, i) => 22 + i * (156 / (layers.length - 1)));
+    const nodes = layers.map((n, i) => Array.from({ length: n }, (_, j) => [xs[i], 100 + (j - (n - 1) / 2) * 32]));
+    let lines = '', dots = '', k = 0;
+    for (let i = 0; i < nodes.length - 1; i++) nodes[i].forEach(a => nodes[i + 1].forEach(b => { lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" class="sc-wire" style="animation-delay:${(k++ % 7) * .25}s"/>`; }));
+    nodes.flat().forEach((p, i) => { dots += `<circle cx="${p[0]}" cy="${p[1]}" r="6" class="sc-node" style="animation-delay:${(i % 6) * .3}s"/>`; });
+    return svg(`<g stroke="${col}">${lines}</g><g fill="${col}">${dots}</g>`);
+  }
+  function gear(cx, cy, r, n, cls, col) {
+    let d = ''; const R = r + 8;
+    for (let i = 0; i < n * 4; i++) { const a = i / (n * 4) * 6.2832, rr = (i % 4 < 2) ? R : r; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1); }
+    return `<g class="${cls}" style="transform-origin:${cx}px ${cy}px"><path d="${d}Z" stroke="${col}" stroke-width="2.5" fill="${col}" fill-opacity=".1"/><circle cx="${cx}" cy="${cy}" r="${r * .35}" stroke="${col}" stroke-width="2.5"/></g>`;
+  }
+  const SCENES = {
+    2: () => svg(`<g stroke="${C.cy}" stroke-width="2"><ellipse cx="100" cy="100" rx="78" ry="26" class="sc-spin"  style="transform-origin:100px 100px"/><ellipse cx="100" cy="100" rx="78" ry="26" transform="rotate(60 100 100)" class="sc-spin-r" style="transform-origin:100px 100px"/><ellipse cx="100" cy="100" rx="78" ry="26" transform="rotate(120 100 100)"/></g><circle cx="100" cy="100" r="11" fill="${C.pk}" class="sc-beat"/><circle r="5" fill="${C.go}"><animateMotion dur="3s" repeatCount="indefinite" path="M178 100A78 26 0 1 1 22 100A78 26 0 1 1 178 100"/></circle><circle r="5" fill="${C.cy}"><animateMotion dur="4.2s" repeatCount="indefinite" path="M178 100A78 26 0 1 0 22 100A78 26 0 1 0 178 100" rotate="auto"/></circle>`),
+    4: () => neural([1, 3, 5, 3, 1], C.cy),
+    7: () => svg(gear(72, 104, 30, 10, 'sc-spin', C.go) + gear(132, 104, 22, 8, 'sc-spin-r', C.cy) + gear(110, 52, 15, 6, 'sc-spin-s', C.pk) + `<circle cx="100" cy="100" r="86" stroke="${C.go}" stroke-opacity=".3" stroke-dasharray="3 7"/>`),
+    10: () => svg(`<path d="M16 108H184" stroke="${C.cy}" stroke-width="3" class="sc-draw"/>` + [[30, 1956, C.cy], [78, 2012, C.vi], [126, 2016, C.pk], [170, 2017, C.go]].map((m, i) => `<g class="sc-pop" style="animation-delay:${.9 + i * 1.1}s"><circle cx="${m[0]}" cy="108" r="8" fill="${m[2]}"/><circle cx="${m[0]}" cy="108" r="14" stroke="${m[2]}" stroke-opacity=".5"/><path d="M${m[0]} 94V${70 - (i % 2) * 14}" stroke="${m[2]}"/><text x="${m[0]}" y="${64 - (i % 2) * 14}" text-anchor="middle">${m[1]}</text></g>`).join('')),
+    13: () => svg(`<g stroke="${C.cy}" stroke-width="2.5"><ellipse cx="34" cy="78" rx="20" ry="7"/><path d="M14 78V122C14 130 54 130 54 122V78M14 100C14 108 54 108 54 100"/></g><polygon points="100,66 128,82 128,114 100,130 72,114 72,82" stroke="${C.vi}" stroke-width="2.5" fill="${C.vi}" fill-opacity=".15" class="sc-beat"/><circle cx="100" cy="98" r="9" fill="${C.pk}" class="sc-node"/><rect x="146" y="78" width="42" height="40" rx="10" stroke="${C.go}" stroke-width="2.5"/><path d="M158 96H176M158 104H170" stroke="${C.go}" stroke-width="2.5"/><path d="M58 100H70M130 98H144" stroke="${C.cy}" stroke-width="2" class="sc-wire"/>` + [0, .5, 1].map(d => `<circle r="3.4" fill="${C.cy}"><animateMotion dur="1.5s" begin="${d}s" repeatCount="indefinite" path="M54 100H72"/></circle><circle r="3.4" fill="${C.go}"><animateMotion dur="1.5s" begin="${d + .7}s" repeatCount="indefinite" path="M128 98H148"/></circle>`).join('')),
+    15: () => `<div class="sc-orbit"><div class="ring">${[['stethoscope', C.pk], ['graduation-cap', C.go], ['car', C.cy], ['language', C.gr], ['shield-halved', C.vi], ['cart-shopping', C.rd]].map((m, i) => `<span class="pos" style="--a:${i * 60}deg"><i class="fa-solid fa-${m[0]}" style="--c:${m[1]}"></i></span>`).join('')}</div><div class="core"><i class="fa-solid fa-brain"></i></div></div>`,
+    17: () => svg(`<g stroke="${C.cy}" stroke-width="1.6"><circle cx="100" cy="100" r="72"/><ellipse cx="100" cy="100" rx="72" ry="0"><animate attributeName="rx" values="72;0;72" dur="7s" repeatCount="indefinite"/><animate attributeName="ry" values="72;72;72" dur="7s" repeatCount="indefinite"/></ellipse><ellipse cx="100" cy="100" rx="40" ry="72"><animate attributeName="rx" values="40;72;40;0;40" dur="7s" repeatCount="indefinite"/></ellipse><path d="M30 100H170M38 70H162M38 130H162" stroke-opacity=".5"/></g><path d="M64 84Q100 18 142 104" stroke="${C.go}" stroke-width="2.5" stroke-dasharray="5 6" class="sc-wire" style="stroke-opacity:1"/><circle cx="64" cy="84" r="6" fill="${C.cy}" class="sc-node"/><circle cx="142" cy="104" r="6" fill="${C.rd}" class="sc-node"/><circle r="3.5" fill="#fff"><animateMotion dur="2.6s" repeatCount="indefinite" path="M64 84Q100 18 142 104"/></circle>`),
+    20: () => svg(`<rect x="30" y="26" width="22" height="116" rx="11" stroke="${C.rd}" stroke-width="3"/><circle cx="41" cy="154" r="17" stroke="${C.rd}" stroke-width="3" fill="${C.rd}" fill-opacity=".25" class="sc-beat"/><rect x="36" y="60" width="10" height="90" rx="5" fill="${C.rd}" class="sc-rise" style="animation-duration:4s"/><g fill="${C.go}">` + [0, 1, 2, 3].map(i => `<rect x="${80 + i * 24}" y="${150 - (40 + i * 22)}" width="16" height="${40 + i * 22}" rx="4" class="sc-rise" style="animation-delay:${i * .35}s"/>`).join('') + `</g><path d="M150 40C150 40 138 58 138 66A12 12 0 0 0 162 66C162 58 150 40 150 40Z" fill="${C.cy}" class="sc-fall" transform="translate(0 0)"/><path d="M84 170H190" stroke="${C.gr}" stroke-width="3"/>`),
+    31: () => svg(`<g stroke="${C.pk}" stroke-width="2"><circle cx="100" cy="100" r="60" class="sc-ring"/><circle cx="100" cy="100" r="60" class="sc-ring" style="animation-delay:1.2s"/><circle cx="100" cy="100" r="60" class="sc-ring" style="animation-delay:2.4s"/></g><circle cx="100" cy="100" r="30" fill="${C.vi}" fill-opacity=".3" stroke="${C.pk}" stroke-width="2.5" class="sc-beat"/><text x="100" y="105" text-anchor="middle" style="font-size:16px">AGI</text><g class="sc-spin" style="transform-origin:100px 100px"><circle cx="100" cy="26" r="5" fill="${C.cy}"/><circle cx="174" cy="100" r="4" fill="${C.go}"/></g>`),
+    33: () => svg(`<g stroke="${C.rd}" stroke-opacity=".6" stroke-width="1.5"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="86"/><path d="M14 100H186M100 14V186"/></g><g class="sc-spin-s" style="transform-origin:100px 100px;animation-duration:4s"><path d="M100 100L186 100A86 86 0 0 0 160 39Z" fill="url(#rg)" stroke="none"/><path d="M100 100H186" stroke="${C.rd}" stroke-width="2.5"/></g><g fill="${C.rd}"><circle cx="140" cy="62" r="5" class="sc-blink"/><circle cx="68" cy="132" r="5" class="sc-blink" style="animation-delay:1s"/><circle cx="130" cy="140" r="4" class="sc-blink" style="animation-delay:2s"/></g>`, `<linearGradient id="rg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="${C.rd}" stop-opacity=".6"/><stop offset="1" stop-color="${C.rd}" stop-opacity="0"/></linearGradient>`),
+    36: () => svg(gear(58, 92, 26, 9, 'sc-spin', C.go) + gear(112, 92, 18, 7, 'sc-spin-r', C.cy) + [0, 1, 2].map(i => `<rect x="${60}" y="${142 + i * 14}" width="110" height="8" rx="4" fill="${[C.go, C.cy, C.pk][i]}" fill-opacity=".85" class="sc-bar" style="animation-delay:${i * .6}s;transform-origin:left center"/>`).join('')),
+    39: () => svg(`<clipPath id="shc"><path d="M100 24L156 46V102C156 140 130 166 100 178C70 166 44 140 44 102V46Z"/></clipPath><path d="M100 24L156 46V102C156 140 130 166 100 178C70 166 44 140 44 102V46Z" stroke="${C.pk}" stroke-width="3.5" fill="${C.pk}" fill-opacity=".1" class="sc-beat" style="animation-duration:3s"/><g clip-path="url(#shc)"><rect x="40" y="98" width="120" height="6" fill="${C.cy}" fill-opacity=".7" class="sc-scan"/></g><path d="M74 102L94 122L128 80" stroke="${C.gr}" stroke-width="7" class="sc-check"/>`),
+    42: () => svg(`<path d="M16 176C60 164 78 96 118 84S172 34 186 20" stroke="${C.cy}" stroke-width="2.5" stroke-dasharray="4 7" class="sc-wire" style="stroke-opacity:.8"/><g fill="${C.go}"><circle cx="40" cy="40" r="2" class="sc-node"/><circle cx="150" cy="150" r="2.4" class="sc-node" style="animation-delay:.6s"/><circle cx="170" cy="70" r="2" class="sc-node" style="animation-delay:1.1s"/><circle cx="90" cy="30" r="1.8" class="sc-node" style="animation-delay:1.6s"/></g><g><polygon points="-9,-6 11,0 -9,6 -5,0" fill="${C.pk}" stroke="#fff" stroke-width="1.2"/><animateMotion dur="4.4s" repeatCount="indefinite" rotate="auto" path="M16 176C60 164 78 96 118 84S172 34 186 20"/></g><circle cx="186" cy="20" r="7" fill="${C.go}" class="sc-beat"/>`),
+    45: () => svg(`<g stroke="${C.cy}" stroke-width="2.8"><circle cx="48" cy="82" r="16"/><path d="M20 140C20 116 76 116 76 140"/></g><g stroke="${C.go}" stroke-width="2.8"><rect x="126" y="66" width="52" height="52" rx="10"/><rect x="138" y="78" width="28" height="28" rx="4" fill="${C.go}" fill-opacity=".25"/><path d="M138 66V56M152 66V56M166 66V56M138 118V128M152 118V128M166 118V128M126 80H116M126 92H116M126 106H116M178 80H188M178 92H188M178 106H188"/></g><path d="M80 98H124" stroke="${C.pk}" stroke-width="2.4" class="sc-wire" style="stroke-opacity:1"/><path d="M101 112C101 112 84 100 84 90A9 9 0 0 1 101 86A9 9 0 0 1 118 90C118 100 101 112 101 112Z" fill="${C.pk}" class="sc-beat" transform="translate(0 -4)"/>`)
+  };
+  function scenes() {
+    document.querySelectorAll('.reveal .slides > section.slide').forEach((s, i) => {
+      const fn = SCENES[i + 1]; if (!fn || s.querySelector('.fx-scene')) return;
+      const d = document.createElement('div'); d.className = 'fx-scene'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = fn(); s.appendChild(d);
+    });
+  }
+
+  /* ── 5. Cursor light, 3D tilt, sheen, slide shockwave ── */
+  function pointerFx() {
+    const cur = document.createElement('div'); cur.className = 'fx-cursor'; document.body.appendChild(cur);
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; cur.classList.add('on'); });
+    document.addEventListener('mouseleave', () => cur.classList.remove('on'));
+    (function tick() { cx += (tx - cx) * .14; cy += (ty - cy) * .14; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(tick); })();
+
+    const TILT = '.media-frame,.cat-banner,.photo-ring'; let last = null;
+    document.addEventListener('mousemove', e => {
+      const t = e.target.closest && e.target.closest(TILT);
+      if (last && last !== t) { last.style.transform = ''; last.style.transition = 'transform .5s'; }
+      if (!t) { last = null; return; }
+      const r = t.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      t.style.transition = 'transform .08s'; t.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) scale(1.03)`; last = t;
+    });
+    document.querySelectorAll('.media-frame,.cat-banner').forEach(el => {
+      const i = document.createElement('i'); i.className = 'fx-sheen'; i.style.animationDelay = (-Math.random() * 6) + 's'; el.appendChild(i);
+    });
+  }
+  const wave = document.createElement('div'); wave.className = 'fx-wave'; wave.innerHTML = '<i></i><i class="b"></i>';
+  function shock(col) {
+    wave.style.setProperty('--wave', col);
+    wave.classList.remove('go'); wave.querySelectorAll('i').forEach(i => i.classList.remove('go')); void wave.offsetWidth;
+    wave.classList.add('go'); wave.querySelectorAll('i').forEach(i => i.classList.add('go'));
+  }
+
+  /* ── 6. Authors slide (click photo / name to edit — saved in this browser) ── */
+  function authors() {
+    const slide = document.querySelector('.authors-slide'); if (!slide) return;
+    const KEY = 'ai_deck_authors_v1'; let store = {};
+    try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { } };
+    const cards = slide.querySelectorAll('.author-card');
+    const refresh = () => slide.classList.toggle('has-empty', [...cards].some(c => !c.classList.contains('has-photo') || !c.querySelector('.a-name').textContent.trim()));
+    const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*'; input.hidden = true; document.body.appendChild(input);
+    let target = null;
+    cards.forEach((card, i) => {
+      const img = card.querySelector('img'), nm = card.querySelector('.a-name'), rl = card.querySelector('.a-role'), wrap = card.querySelector('.photo-wrap');
+      const st = store[i] = store[i] || {};
+      const fixed = { name: card.dataset.name, role: card.dataset.role, photo: card.dataset.photo };
+      nm.textContent = fixed.name || st.name || ''; rl.textContent = fixed.role || st.role || '';
+      const photo = fixed.photo || st.photo; if (photo) { img.src = photo; card.classList.add('has-photo'); }
+      [[nm, 'name'], [rl, 'role']].forEach(([el, k]) => {
+        el.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
+        el.addEventListener('input', () => { st[k] = el.textContent.trim(); save(); refresh(); });
+        el.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData.getData('text') || '').replace(/\s+/g, ' ')); });
+      });
+      const open = () => { target = card; input.value = ''; input.click(); };
+      wrap.addEventListener('click', open);
+      wrap.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); open(); } });
+    });
+    input.addEventListener('change', () => {
+      const f = input.files[0]; if (!f || !target) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const s = Math.min(1, 480 / Math.min(im.width, im.height)), c = document.createElement('canvas');
+          const sw = Math.min(im.width, im.height); c.width = c.height = Math.round(sw * s);
+          c.getContext('2d').drawImage(im, (im.width - sw) / 2, (im.height - sw) / 2, sw, sw, 0, 0, c.width, c.height);
+          const url = c.toDataURL('image/jpeg', .85), idx = [...cards].indexOf(target);
+          target.querySelector('img').src = url; target.classList.add('has-photo'); store[idx].photo = url; save(); refresh();
+        };
+        im.src = rd.result;
+      };
+      rd.readAsDataURL(f);
+    });
+    refresh();
+  }
+
+  /* ── 7. Wire everything to Reveal ── */
+  function attach(slide) {
+    if (!slide) return;
+    const idx = [...document.querySelectorAll('.reveal .slides > section.slide')].indexOf(slide) + 1;
+    const th = THEMES.find(t => idx >= t[0] && idx <= t[1]) || [0, 0, 'network', 'cyan'];
+    mode = th[2]; pal = PAL[th[3]]; host = slide;
+    slide.insertBefore(cv, slide.firstChild);
+    cv.style.animation = 'none'; void cv.offsetWidth; cv.style.animation = '';
+    resize(); start();
+    floaters(slide, idx, pal[0]);
+    shock(WAVE[th[3]]);
+  }
+  function boot() {
+    scenes(); pointerFx(); authors(); document.body.appendChild(wave);
+    attach(Reveal.getCurrentSlide());
+    Reveal.on('slidechanged', e => attach(e.currentSlide));
+    Reveal.on('fragmentshown', e => {
+      const f = e.fragment;
+      if (f && f.matches && f.matches('.visual,.model-cat,.author-card,.logo-tile,.end-orb,.hero-art')) burst(f);
+    });
+  }
+  if (window.Reveal) { (Reveal.isReady && Reveal.isReady()) ? boot() : Reveal.on('ready', boot); }
+})();
+
+</script>
+</body>
+</html>
